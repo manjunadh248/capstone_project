@@ -11,9 +11,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# OpenMP runtime needed by xgboost / scikit-learn, plus curl for container healthcheck
+# Runtime libraries needed by xgboost / scikit-learn (libgomp1), rasterio / GDAL (libexpat1, libsqlite3-0), plus curl for healthcheck
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \
+    libexpat1 \
+    libsqlite3-0 \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
