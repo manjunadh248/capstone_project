@@ -1,0 +1,38 @@
+{
+  "model_id": "logreg",
+  "model_name": "Logistic Regression",
+  "version": "logreg-v2.0",
+  "status": "trained",
+  "algorithm_family": "Logistic Regression",
+  "dataset_version": "d6-manganese-ai-v2.0",
+  "last_trained": "2026-11-20T07:37:48.853198+00:00",
+  "is_selected": false,
+  "metrics": {
+    "model_id": "logreg",
+    "model_name": "Logistic Regression",
+    "train_accuracy": 0.6216216216216216,
+    "test_accuracy": 0.49122807017543857,
+    "balanced_accuracy": 0.47368421052631576,
+    "precision": 0.3076923076923077,
+    "recall": 0.42105263157894735,
+    "f1_score": 0.35555555555555557,
+    "roc_auc": 0.5096952908587258,
+    "pr_auc": 0.3271561756581636,
+    "false_positive_rate": 0.47368421052631576,
+    "false_negative_rate": 0.5789473684210527,
+    "confusion_matrix": {
+      "true_negative": 60,
+      "false_positive": 54,
+      "false_negative": 33,
+      "true_positive": 24
+    },
+    "spatial_holdout_auc_vs_other": 0.5601039636127355,
+    "spatial_holdout_auc_vs_ground": 0.464327485380117,
+    "india_holdout_auc": 0.64375,
+    "n_train": 518,
+    "n_test": 171,
+    "sample_split_type": "70/30 spatially independent group split"
+  },
+  "description": "Standardized L2-regularized Logistic Regression (interpretable linear baseline).",
+  "data_requirements_met": true
+}

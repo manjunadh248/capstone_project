@@ -1,0 +1,1001 @@
+site_id,lat,lon,label,kind,country,group,name
+WR_0000,33.4876,-98.9254,0,world,United States of America,United States of America|7_-20,random place on Earth
+WR_0001,-17.1403,134.4792,0,world,Australia,Australia|-3_27,random place on Earth
+WR_0002,3.9626,19.259,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|1_4,random place on Earth
+WR_0003,70.5697,105.3583,0,world,Russia,Russia|14_21,random place on Earth
+WR_0004,16.9205,5.0824,0,world,Niger,Niger|3_1,random place on Earth
+WR_0005,40.4305,-124.394,0,world,United States of America,United States of America|8_-25,random place on Earth
+WR_0006,-20.6517,136.9196,0,world,Australia,Australia|-4_27,random place on Earth
+WR_0007,-10.7167,35.3463,0,world,United Republic of Tanzania,United Republic of Tanzania|-2_7,random place on Earth
+WR_0008,65.955,32.397,0,world,Russia,Russia|13_6,random place on Earth
+WR_0009,63.3531,-102.5985,0,world,Canada,Canada|13_-21,random place on Earth
+WR_0010,46.6273,58.3973,0,world,Kazakhstan,Kazakhstan|9_12,random place on Earth
+WR_0011,48.1305,50.9658,0,world,Kazakhstan,Kazakhstan|10_10,random place on Earth
+WR_0012,0.2043,17.1487,0,world,Republic of the Congo,Republic of the Congo|0_3,random place on Earth
+WR_0013,63.1989,56.7939,0,world,Russia,Russia|13_11,random place on Earth
+WR_0014,35.635,4.6813,0,world,Algeria,Algeria|7_1,random place on Earth
+WR_0015,27.5836,-98.4875,0,world,United States of America,United States of America|6_-20,random place on Earth
+WR_0016,-28.4018,-49.2743,0,world,Brazil,Brazil|-6_-10,random place on Earth
+WR_0017,-30.6424,-55.4179,0,world,Brazil,Brazil|-6_-11,random place on Earth
+WR_0018,59.1723,26.3998,0,world,Estonia,Estonia|12_5,random place on Earth
+WR_0019,29.5484,29.035,0,world,Egypt,Egypt|6_6,random place on Earth
+WR_0020,-3.9888,136.1476,0,world,Indonesia,Indonesia|-1_27,random place on Earth
+WR_0021,22.0333,78.1509,0,world,India,India|4_16,random place on Earth
+WR_0022,-26.7463,149.5672,0,world,Australia,Australia|-5_30,random place on Earth
+WR_0023,14.2259,-7.4893,0,world,Mali,Mali|3_-1,random place on Earth
+WR_0024,32.0736,113.4798,0,world,China,China|6_23,random place on Earth
+WR_0025,52.8275,108.7332,0,world,Russia,Russia|11_22,random place on Earth
+WR_0026,47.1668,8.3895,0,world,Switzerland,Switzerland|9_2,random place on Earth
+WR_0027,-29.6872,24.1401,0,world,South Africa,South Africa|-6_5,random place on Earth
+WR_0028,57.2775,13.8227,0,world,Sweden,Sweden|11_3,random place on Earth
+WR_0029,38.0002,56.8894,0,world,Iran,Iran|8_11,random place on Earth
+WR_0030,-13.0729,-65.5188,0,world,Bolivia,Bolivia|-3_-13,random place on Earth
+WR_0031,44.9787,106.9657,0,world,Mongolia,Mongolia|9_21,random place on Earth
+WR_0032,47.9115,-108.9783,0,world,United States of America,United States of America|10_-22,random place on Earth
+WR_0033,11.0752,49.95,0,world,Somalia,Somalia|2_10,random place on Earth
+WR_0034,20.3617,47.5037,0,world,Saudi Arabia,Saudi Arabia|4_10,random place on Earth
+WR_0035,39.6098,109.2646,0,world,China,China|8_22,random place on Earth
+WR_0036,19.2361,-102.7165,0,world,Mexico,Mexico|4_-21,random place on Earth
+WR_0037,-9.6328,14.2278,0,world,Angola,Angola|-2_3,random place on Earth
+WR_0038,11.6384,-72.1102,0,world,Colombia,Colombia|2_-14,random place on Earth
+WR_0039,51.6676,-83.0721,0,world,Canada,Canada|10_-17,random place on Earth
+WR_0040,-3.1545,138.2121,0,world,Indonesia,Indonesia|-1_28,random place on Earth
+WR_0041,33.584,117.276,0,world,China,China|7_23,random place on Earth
+WR_0042,31.2861,-111.2982,0,world,Mexico,Mexico|6_-22,random place on Earth
+WR_0043,36.4566,52.0278,0,world,Iran,Iran|7_10,random place on Earth
+WR_0044,57.436,123.489,0,world,Russia,Russia|11_25,random place on Earth
+WR_0045,31.5293,92.7686,0,world,China,China|6_19,random place on Earth
+WR_0046,-8.627,119.0306,0,world,Indonesia,Indonesia|-2_24,random place on Earth
+WR_0047,26.0779,117.1164,0,world,China,China|5_23,random place on Earth
+WR_0048,30.4463,-111.3994,0,world,Mexico,Mexico|6_-22,random place on Earth
+WR_0049,53.009,-101.8099,0,world,Canada,Canada|11_-20,random place on Earth
+WR_0050,-15.6896,-67.597,0,world,Bolivia,Bolivia|-3_-14,random place on Earth
+WR_0051,16.8467,13.0349,0,world,Niger,Niger|3_3,random place on Earth
+WR_0052,46.5324,-115.4263,0,world,United States of America,United States of America|9_-23,random place on Earth
+WR_0053,66.1684,158.9729,0,world,Russia,Russia|13_32,random place on Earth
+WR_0054,47.6438,93.9454,0,world,Mongolia,Mongolia|10_19,random place on Earth
+WR_0055,40.2877,93.9851,0,world,China,China|8_19,random place on Earth
+WR_0056,22.5851,84.8459,0,world,India,India|5_17,random place on Earth
+WR_0057,53.8699,34.7914,0,world,Russia,Russia|11_7,random place on Earth
+WR_0058,21.2855,-104.7465,0,world,Mexico,Mexico|4_-21,random place on Earth
+WR_0059,26.9634,8.3876,0,world,Algeria,Algeria|5_2,random place on Earth
+WR_0060,9.9498,20.9191,0,world,Chad,Chad|2_4,random place on Earth
+WR_0061,-28.7469,136.3287,0,world,Australia,Australia|-6_27,random place on Earth
+WR_0062,30.4339,74.6335,0,world,India,India|6_15,random place on Earth
+WR_0063,38.9551,64.113,0,world,Turkmenistan,Turkmenistan|8_13,random place on Earth
+WR_0064,3.8714,-58.3083,0,world,Guyana,Guyana|1_-12,random place on Earth
+WR_0065,42.4277,102.6865,0,world,Mongolia,Mongolia|8_21,random place on Earth
+WR_0066,44.6229,28.6342,0,world,Romania,Romania|9_6,random place on Earth
+WR_0067,22.1654,30.0954,0,world,Egypt,Egypt|4_6,random place on Earth
+WR_0068,-9.6428,29.314,0,world,Zambia,Zambia|-2_6,random place on Earth
+WR_0069,59.1275,140.0662,0,world,Russia,Russia|12_28,random place on Earth
+WR_0070,48.1827,-2.22,0,world,France,France|10_0,random place on Earth
+WR_0071,45.5218,-67.3325,0,world,Canada,Canada|9_-13,random place on Earth
+WR_0072,-9.464,16.52,0,world,Angola,Angola|-2_3,random place on Earth
+WR_0073,-28.0753,-66.0379,0,world,Argentina,Argentina|-6_-13,random place on Earth
+WR_0074,25.3819,97.385,0,world,Myanmar,Myanmar|5_19,random place on Earth
+WR_0075,6.0233,47.1647,0,world,Somalia,Somalia|1_9,random place on Earth
+WR_0076,-18.3213,-69.8328,0,world,Chile,Chile|-4_-14,random place on Earth
+WR_0077,-35.8232,-64.2859,0,world,Argentina,Argentina|-7_-13,random place on Earth
+WR_0078,32.5835,-4.2919,0,world,Morocco,Morocco|7_-1,random place on Earth
+WR_0079,54.5199,56.2982,0,world,Russia,Russia|11_11,random place on Earth
+WR_0080,38.684,-122.0706,0,world,United States of America,United States of America|8_-24,random place on Earth
+WR_0081,20.5922,36.1252,0,world,Sudan,Sudan|4_7,random place on Earth
+WR_0082,33.063,-103.0206,0,world,United States of America,United States of America|7_-21,random place on Earth
+WR_0083,60.23,139.031,0,world,Russia,Russia|12_28,random place on Earth
+WR_0084,-38.7168,-66.5273,0,world,Argentina,Argentina|-8_-13,random place on Earth
+WR_0085,22.2463,25.2534,0,world,Egypt,Egypt|4_5,random place on Earth
+WR_0086,60.0389,38.83,0,world,Russia,Russia|12_8,random place on Earth
+WR_0087,43.3678,91.9894,0,world,China,China|9_18,random place on Earth
+WR_0088,50.4015,64.9664,0,world,Kazakhstan,Kazakhstan|10_13,random place on Earth
+WR_0089,36.4508,67.0783,0,world,Afghanistan,Afghanistan|7_13,random place on Earth
+WR_0090,8.6359,124.7838,0,world,Philippines,Philippines|2_25,random place on Earth
+WR_0091,32.1534,38.9154,0,world,Jordan,Jordan|6_8,random place on Earth
+WR_0092,-15.797,46.4054,0,world,Madagascar,Madagascar|-3_9,random place on Earth
+WR_0093,26.1829,-106.2941,0,world,Mexico,Mexico|5_-21,random place on Earth
+WR_0094,-1.8009,-76.3176,0,world,Ecuador,Ecuador|0_-15,random place on Earth
+WR_0095,-20.0658,26.0094,0,world,Botswana,Botswana|-4_5,random place on Earth
+WR_0096,0.8593,109.6596,0,world,Indonesia,Indonesia|0_22,random place on Earth
+WR_0097,45.3407,132.1438,0,world,China,China|9_26,random place on Earth
+WR_0098,12.7058,109.0002,0,world,Vietnam,Vietnam|3_22,random place on Earth
+WR_0099,12.021,-3.2631,0,world,Burkina Faso,Burkina Faso|2_-1,random place on Earth
+WR_0100,-9.5753,15.0115,0,world,Angola,Angola|-2_3,random place on Earth
+WR_0101,23.1589,21.3031,0,world,Libya,Libya|5_4,random place on Earth
+WR_0102,46.212,-121.5683,0,world,United States of America,United States of America|9_-24,random place on Earth
+WR_0103,-11.2106,31.2596,0,world,Zambia,Zambia|-2_6,random place on Earth
+WR_0104,-2.8412,36.8901,0,world,United Republic of Tanzania,United Republic of Tanzania|-1_7,random place on Earth
+WR_0105,56.7621,-127.4755,0,world,Canada,Canada|11_-25,random place on Earth
+WR_0106,26.0423,-8.8328,0,world,Western Sahara,Western Sahara|5_-2,random place on Earth
+WR_0107,53.6545,40.1802,0,world,Russia,Russia|11_8,random place on Earth
+WR_0108,-0.7074,23.0344,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|0_5,random place on Earth
+WR_0109,28.8981,64.3029,0,world,Pakistan,Pakistan|6_13,random place on Earth
+WR_0110,69.523,-84.2249,0,world,Canada,Canada|14_-17,random place on Earth
+WR_0111,30.8733,23.22,0,world,Libya,Libya|6_5,random place on Earth
+WR_0112,-14.6984,49.0686,0,world,Madagascar,Madagascar|-3_10,random place on Earth
+WR_0113,24.3258,92.3203,0,world,India,India|5_18,random place on Earth
+WR_0114,-17.5466,48.9748,0,world,Madagascar,Madagascar|-4_10,random place on Earth
+WR_0115,-12.0744,39.4378,0,world,Mozambique,Mozambique|-2_8,random place on Earth
+WR_0116,63.7877,-107.1497,0,world,Canada,Canada|13_-21,random place on Earth
+WR_0117,69.3779,-76.8258,0,world,Canada,Canada|14_-15,random place on Earth
+WR_0118,5.6654,36.4697,0,world,Ethiopia,Ethiopia|1_7,random place on Earth
+WR_0119,50.2584,48.9331,0,world,Kazakhstan,Kazakhstan|10_10,random place on Earth
+WR_0120,-41.5389,-65.5017,0,world,Argentina,Argentina|-8_-13,random place on Earth
+WR_0121,-33.4882,145.0109,0,world,Australia,Australia|-7_29,random place on Earth
+WR_0122,-13.409,-60.1211,0,world,Brazil,Brazil|-3_-12,random place on Earth
+WR_0123,22.0229,16.9678,0,world,Chad,Chad|4_3,random place on Earth
+WR_0124,-21.4487,30.1109,0,world,Zimbabwe,Zimbabwe|-4_6,random place on Earth
+WR_0125,59.9999,114.1675,0,world,Russia,Russia|12_23,random place on Earth
+WR_0126,18.1506,6.7747,0,world,Niger,Niger|4_1,random place on Earth
+WR_0127,23.872,112.3718,0,world,China,China|5_22,random place on Earth
+WR_0128,-23.2319,131.7875,0,world,Australia,Australia|-5_26,random place on Earth
+WR_0129,-6.4591,-67.9162,0,world,Brazil,Brazil|-1_-14,random place on Earth
+WR_0130,26.0531,0.9257,0,world,Algeria,Algeria|5_0,random place on Earth
+WR_0131,69.0693,28.4989,0,world,Finland,Finland|14_6,random place on Earth
+WR_0132,59.8064,161.5579,0,world,Russia,Russia|12_32,random place on Earth
+WR_0133,-31.3945,146.3947,0,world,Australia,Australia|-6_29,random place on Earth
+WR_0134,-13.5601,36.9366,0,world,Mozambique,Mozambique|-3_7,random place on Earth
+WR_0135,37.4415,15.0644,0,world,Italy,Italy|7_3,random place on Earth
+WR_0136,-8.874,-53.9008,0,world,Brazil,Brazil|-2_-11,random place on Earth
+WR_0137,66.4678,140.1268,0,world,Russia,Russia|13_28,random place on Earth
+WR_0138,37.3589,-115.9368,0,world,United States of America,United States of America|7_-23,random place on Earth
+WR_0139,63.8875,-107.0196,0,world,Canada,Canada|13_-21,random place on Earth
+WR_0140,45.8857,136.0345,0,world,Russia,Russia|9_27,random place on Earth
+WR_0141,16.1419,7.6704,0,world,Niger,Niger|3_2,random place on Earth
+WR_0142,54.3829,-128.9272,0,world,Canada,Canada|11_-26,random place on Earth
+WR_0143,20.7317,-75.7763,0,world,Cuba,Cuba|4_-15,random place on Earth
+WR_0144,51.3452,-91.3119,0,world,Canada,Canada|10_-18,random place on Earth
+WR_0145,-51.0074,-71.6861,0,world,Argentina,Argentina|-10_-14,random place on Earth
+WR_0146,37.0849,22.356,0,world,Greece,Greece|7_4,random place on Earth
+WR_0147,69.4845,79.1763,0,world,Russia,Russia|14_16,random place on Earth
+WR_0148,33.9338,-116.7544,0,world,United States of America,United States of America|7_-23,random place on Earth
+WR_0149,18.0327,78.7822,0,world,India,India|4_16,random place on Earth
+WR_0150,-16.6571,36.7963,0,world,Mozambique,Mozambique|-3_7,random place on Earth
+WR_0151,-14.1014,25.0884,0,world,Zambia,Zambia|-3_5,random place on Earth
+WR_0152,61.776,-137.2181,0,world,Canada,Canada|12_-27,random place on Earth
+WR_0153,45.9998,54.9019,0,world,Kazakhstan,Kazakhstan|9_11,random place on Earth
+WR_0154,-18.3059,142.1334,0,world,Australia,Australia|-4_28,random place on Earth
+WR_0155,-17.4819,17.7535,0,world,Namibia,Namibia|-3_4,random place on Earth
+WR_0156,46.5428,29.539,0,world,Moldova,Moldova|9_6,random place on Earth
+WR_0157,48.7774,103.3624,0,world,Mongolia,Mongolia|10_21,random place on Earth
+WR_0158,26.4018,-109.0869,0,world,Mexico,Mexico|5_-22,random place on Earth
+WR_0159,-20.8468,-63.0782,0,world,Bolivia,Bolivia|-4_-13,random place on Earth
+WR_0160,-28.9927,-49.6791,0,world,Brazil,Brazil|-6_-10,random place on Earth
+WR_0161,47.5394,35.3308,0,world,Ukraine,Ukraine|10_7,random place on Earth
+WR_0162,-8.3021,29.673,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|-2_6,random place on Earth
+WR_0163,25.3385,-10.4812,0,world,Mauritania,Mauritania|5_-2,random place on Earth
+WR_0164,38.3868,-5.2898,0,world,Spain,Spain|8_-1,random place on Earth
+WR_0165,-17.4466,125.0627,0,world,Australia,Australia|-3_25,random place on Earth
+WR_0166,14.8186,3.2254,0,world,Niger,Niger|3_1,random place on Earth
+WR_0167,-45.3723,167.4544,0,world,New Zealand,New Zealand|-9_33,random place on Earth
+WR_0168,47.0593,-70.9313,0,world,Canada,Canada|9_-14,random place on Earth
+WR_0169,53.1681,108.3347,0,world,Russia,Russia|11_22,random place on Earth
+WR_0170,-21.2941,20.1361,0,world,Namibia,Namibia|-4_4,random place on Earth
+WR_0171,-17.8916,144.0608,0,world,Australia,Australia|-4_29,random place on Earth
+WR_0172,63.3285,77.7559,0,world,Russia,Russia|13_16,random place on Earth
+WR_0173,45.0056,123.0128,0,world,China,China|9_25,random place on Earth
+WR_0174,9.6386,7.8264,0,world,Nigeria,Nigeria|2_2,random place on Earth
+WR_0175,59.1238,-77.7456,0,world,Canada,Canada|12_-16,random place on Earth
+WR_0176,71.8131,148.3127,0,world,Russia,Russia|14_30,random place on Earth
+WR_0177,-10.4428,-62.1937,0,world,Brazil,Brazil|-2_-12,random place on Earth
+WR_0178,-37.1384,149.6304,0,world,Australia,Australia|-7_30,random place on Earth
+WR_0179,49.0588,35.3214,0,world,Ukraine,Ukraine|10_7,random place on Earth
+WR_0180,21.5256,83.9308,0,world,India,India|4_17,random place on Earth
+WR_0181,19.9508,41.9932,0,world,Saudi Arabia,Saudi Arabia|4_8,random place on Earth
+WR_0182,57.4403,-118.2372,0,world,Canada,Canada|11_-24,random place on Earth
+WR_0183,-5.6908,16.8412,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|-1_3,random place on Earth
+WR_0184,64.4385,-173.8742,0,world,Russia,Russia|13_-35,random place on Earth
+WR_0185,33.3646,-116.5889,0,world,United States of America,United States of America|7_-23,random place on Earth
+WR_0186,26.3445,-11.9767,0,world,Morocco,Morocco|5_-2,random place on Earth
+WR_0187,-5.3733,-48.3648,0,world,Brazil,Brazil|-1_-10,random place on Earth
+WR_0188,-2.6019,-74.4259,0,world,Peru,Peru|-1_-15,random place on Earth
+WR_0189,41.3607,125.2419,0,world,China,China|8_25,random place on Earth
+WR_0190,20.8566,106.5134,0,world,Vietnam,Vietnam|4_21,random place on Earth
+WR_0191,37.6592,59.6393,0,world,Turkmenistan,Turkmenistan|8_12,random place on Earth
+WR_0192,11.3411,42.1936,0,world,Djibouti,Djibouti|2_8,random place on Earth
+WR_0193,27.5868,-12.9131,0,world,Morocco,Morocco|6_-3,random place on Earth
+WR_0194,33.0186,-85.9094,0,world,United States of America,United States of America|7_-17,random place on Earth
+WR_0195,-12.3695,38.712,0,world,Mozambique,Mozambique|-2_8,random place on Earth
+WR_0196,-0.6317,22.6075,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|0_5,random place on Earth
+WR_0197,-37.0779,140.9837,0,world,Australia,Australia|-7_28,random place on Earth
+WR_0198,-3.3691,-76.2538,0,world,Peru,Peru|-1_-15,random place on Earth
+WR_0199,39.3225,88.7118,0,world,China,China|8_18,random place on Earth
+WR_0200,67.3641,86.5964,0,world,Russia,Russia|13_17,random place on Earth
+WR_0201,18.5811,-100.3539,0,world,Mexico,Mexico|4_-20,random place on Earth
+WR_0202,55.0892,-71.335,0,world,Canada,Canada|11_-14,random place on Earth
+WR_0203,36.228,-95.8842,0,world,United States of America,United States of America|7_-19,random place on Earth
+WR_0204,36.5853,114.2086,0,world,China,China|7_23,random place on Earth
+WR_0205,58.611,122.3145,0,world,Russia,Russia|12_24,random place on Earth
+WR_0206,39.4936,82.114,0,world,China,China|8_16,random place on Earth
+WR_0207,30.0301,71.0761,0,world,Pakistan,Pakistan|6_14,random place on Earth
+WR_0208,21.5916,6.2277,0,world,Algeria,Algeria|4_1,random place on Earth
+WR_0209,-13.1584,-62.3378,0,world,Bolivia,Bolivia|-3_-12,random place on Earth
+WR_0210,43.394,65.3443,0,world,Kazakhstan,Kazakhstan|9_13,random place on Earth
+WR_0211,-2.5181,-52.7924,0,world,Brazil,Brazil|-1_-11,random place on Earth
+WR_0212,-16.3607,-70.0646,0,world,Peru,Peru|-3_-14,random place on Earth
+WR_0213,43.6251,52.9411,0,world,Kazakhstan,Kazakhstan|9_11,random place on Earth
+WR_0214,69.128,79.5197,0,world,Russia,Russia|14_16,random place on Earth
+WR_0215,19.3801,-13.9863,0,world,Mauritania,Mauritania|4_-3,random place on Earth
+WR_0216,2.3341,12.8092,0,world,Cameroon,Cameroon|0_3,random place on Earth
+WR_0217,68.961,107.2341,0,world,Russia,Russia|14_21,random place on Earth
+WR_0218,61.5663,88.1513,0,world,Russia,Russia|12_18,random place on Earth
+WR_0219,43.5769,71.576,0,world,Kazakhstan,Kazakhstan|9_14,random place on Earth
+WR_0220,-15.4944,-39.202,0,world,Brazil,Brazil|-3_-8,random place on Earth
+WR_0221,-2.5553,-74.3733,0,world,Peru,Peru|-1_-15,random place on Earth
+WR_0222,18.7098,80.9948,0,world,India,India|4_16,random place on Earth
+WR_0223,54.7235,34.1684,0,world,Russia,Russia|11_7,random place on Earth
+WR_0224,-12.0111,-52.1574,0,world,Brazil,Brazil|-2_-10,random place on Earth
+WR_0225,43.3267,44.8505,0,world,Russia,Russia|9_9,random place on Earth
+WR_0226,69.1298,-154.9938,0,world,United States of America,United States of America|14_-31,random place on Earth
+WR_0227,-5.1951,-64.1889,0,world,Brazil,Brazil|-1_-13,random place on Earth
+WR_0228,44.3408,116.6543,0,world,China,China|9_23,random place on Earth
+WR_0229,48.6853,-72.4782,0,world,Canada,Canada|10_-14,random place on Earth
+WR_0230,1.5545,-59.2581,0,world,Guyana,Guyana|0_-12,random place on Earth
+WR_0231,32.4495,119.4152,0,world,China,China|6_24,random place on Earth
+WR_0232,63.1746,82.712,0,world,Russia,Russia|13_17,random place on Earth
+WR_0233,40.8212,-80.6094,0,world,United States of America,United States of America|8_-16,random place on Earth
+WR_0234,-43.4649,-66.3872,0,world,Argentina,Argentina|-9_-13,random place on Earth
+WR_0235,50.064,127.7554,0,world,Russia,Russia|10_26,random place on Earth
+WR_0236,16.8997,21.222,0,world,Chad,Chad|3_4,random place on Earth
+WR_0237,-25.6427,135.0351,0,world,Australia,Australia|-5_27,random place on Earth
+WR_0238,31.6762,4.6558,0,world,Algeria,Algeria|6_1,random place on Earth
+WR_0239,-8.8507,-60.7951,0,world,Brazil,Brazil|-2_-12,random place on Earth
+WR_0240,-1.7351,-76.6513,0,world,Ecuador,Ecuador|0_-15,random place on Earth
+WR_0241,-8.3339,-60.344,0,world,Brazil,Brazil|-2_-12,random place on Earth
+WR_0242,35.9161,4.7471,0,world,Algeria,Algeria|7_1,random place on Earth
+WR_0243,37.9561,60.8455,0,world,Turkmenistan,Turkmenistan|8_12,random place on Earth
+WR_0244,18.1893,121.7856,0,world,Philippines,Philippines|4_24,random place on Earth
+WR_0245,28.5995,79.9083,0,world,India,India|6_16,random place on Earth
+WR_0246,-20.9391,-49.1083,0,world,Brazil,Brazil|-4_-10,random place on Earth
+WR_0247,56.7745,-112.8842,0,world,Canada,Canada|11_-23,random place on Earth
+WR_0248,-4.8739,-45.4893,0,world,Brazil,Brazil|-1_-9,random place on Earth
+WR_0249,34.2628,93.4913,0,world,China,China|7_19,random place on Earth
+WR_0250,-33.7755,122.2901,0,world,Australia,Australia|-7_24,random place on Earth
+WR_0251,-32.752,137.4211,0,world,Australia,Australia|-7_27,random place on Earth
+WR_0252,41.5993,-88.2193,0,world,United States of America,United States of America|8_-18,random place on Earth
+WR_0253,20.4476,32.2425,0,world,Sudan,Sudan|4_6,random place on Earth
+WR_0254,-5.7489,34.6513,0,world,United Republic of Tanzania,United Republic of Tanzania|-1_7,random place on Earth
+WR_0255,51.2719,117.9335,0,world,Russia,Russia|10_24,random place on Earth
+WR_0256,41.9919,106.8687,0,world,China,China|8_21,random place on Earth
+WR_0257,55.6268,43.161,0,world,Russia,Russia|11_9,random place on Earth
+WR_0258,10.3783,-69.0503,0,world,Venezuela,Venezuela|2_-14,random place on Earth
+WR_0259,13.026,19.9794,0,world,Chad,Chad|3_4,random place on Earth
+WR_0260,51.3417,139.4727,0,world,Russia,Russia|10_28,random place on Earth
+WR_0261,-12.7798,28.3199,0,world,Zambia,Zambia|-3_6,random place on Earth
+WR_0262,58.5761,-72.8662,0,world,Canada,Canada|12_-15,random place on Earth
+WR_0263,28.4479,110.4076,0,world,China,China|6_22,random place on Earth
+WR_0264,49.7071,85.1173,0,world,Kazakhstan,Kazakhstan|10_17,random place on Earth
+WR_0265,37.1916,101.5234,0,world,China,China|7_20,random place on Earth
+WR_0266,6.7529,38.1744,0,world,Ethiopia,Ethiopia|1_8,random place on Earth
+WR_0267,69.3639,167.9777,0,world,Russia,Russia|14_34,random place on Earth
+WR_0268,26.1364,117.8004,0,world,China,China|5_24,random place on Earth
+WR_0269,39.4228,69.8538,0,world,Tajikistan,Tajikistan|8_14,random place on Earth
+WR_0270,52.2884,-82.7506,0,world,Canada,Canada|10_-17,random place on Earth
+WR_0271,-24.6355,-60.6469,0,world,Argentina,Argentina|-5_-12,random place on Earth
+WR_0272,-3.9578,24.5571,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|-1_5,random place on Earth
+WR_0273,-18.8088,-50.2746,0,world,Brazil,Brazil|-4_-10,random place on Earth
+WR_0274,38.5189,47.0231,0,world,Iran,Iran|8_9,random place on Earth
+WR_0275,53.4161,50.9208,0,world,Russia,Russia|11_10,random place on Earth
+WR_0276,10.8642,19.7269,0,world,Chad,Chad|2_4,random place on Earth
+WR_0277,51.4433,117.7564,0,world,Russia,Russia|10_24,random place on Earth
+WR_0278,43.3707,-82.788,0,world,United States of America,United States of America|9_-17,random place on Earth
+WR_0279,39.5025,-91.964,0,world,United States of America,United States of America|8_-18,random place on Earth
+WR_0280,-16.8221,19.3745,0,world,Angola,Angola|-3_4,random place on Earth
+WR_0281,47.4338,-89.9418,0,world,United States of America,United States of America|9_-18,random place on Earth
+WR_0282,-16.5664,30.7317,0,world,Zimbabwe,Zimbabwe|-3_6,random place on Earth
+WR_0283,30.9019,86.9157,0,world,China,China|6_17,random place on Earth
+WR_0284,46.0384,0.6703,0,world,France,France|9_0,random place on Earth
+WR_0285,48.3967,48.1506,0,world,Kazakhstan,Kazakhstan|10_10,random place on Earth
+WR_0286,36.3726,-77.5874,0,world,United States of America,United States of America|7_-16,random place on Earth
+WR_0287,13.7026,2.4449,0,world,Niger,Niger|3_0,random place on Earth
+WR_0288,-51.8598,-72.4518,0,world,Chile,Chile|-10_-14,random place on Earth
+WR_0289,-25.9195,126.8469,0,world,Australia,Australia|-5_25,random place on Earth
+WR_0290,58.0049,82.3867,0,world,Russia,Russia|12_16,random place on Earth
+WR_0291,10.072,7.6389,0,world,Nigeria,Nigeria|2_2,random place on Earth
+WR_0292,23.9106,45.528,0,world,Saudi Arabia,Saudi Arabia|5_9,random place on Earth
+WR_0293,13.2536,17.0326,0,world,Chad,Chad|3_3,random place on Earth
+WR_0294,38.8451,45.1553,0,world,Iran,Iran|8_9,random place on Earth
+WR_0295,69.0242,21.2984,0,world,Finland,Finland|14_4,random place on Earth
+WR_0296,-30.223,-63.5991,0,world,Argentina,Argentina|-6_-13,random place on Earth
+WR_0297,34.7557,60.2753,0,world,Iran,Iran|7_12,random place on Earth
+WR_0298,28.649,62.3416,0,world,Pakistan,Pakistan|6_12,random place on Earth
+WR_0299,-15.7233,130.0644,0,world,Australia,Australia|-3_26,random place on Earth
+WR_0300,32.3533,0.0859,0,world,Algeria,Algeria|6_0,random place on Earth
+WR_0301,20.4353,84.2231,0,world,India,India|4_17,random place on Earth
+WR_0302,-9.7397,-39.6524,0,world,Brazil,Brazil|-2_-8,random place on Earth
+WR_0303,27.5788,116.9441,0,world,China,China|6_23,random place on Earth
+WR_0304,29.9059,68.9605,0,world,Pakistan,Pakistan|6_14,random place on Earth
+WR_0305,17.61,0.7176,0,world,Mali,Mali|4_0,random place on Earth
+WR_0306,43.2681,87.3355,0,world,China,China|9_17,random place on Earth
+WR_0307,41.1102,28.1108,0,world,Turkey,Turkey|8_6,random place on Earth
+WR_0308,11.3215,11.0079,0,world,Nigeria,Nigeria|2_2,random place on Earth
+WR_0309,20.4102,-102.1641,0,world,Mexico,Mexico|4_-20,random place on Earth
+WR_0310,-30.6618,128.6081,0,world,Australia,Australia|-6_26,random place on Earth
+WR_0311,26.5514,89.9896,0,world,India,India|5_18,random place on Earth
+WR_0312,-0.0463,130.6753,0,world,Indonesia,Indonesia|0_26,random place on Earth
+WR_0313,4.4337,47.4613,0,world,Somalia,Somalia|1_9,random place on Earth
+WR_0314,16.6438,-5.4081,0,world,Mali,Mali|3_-1,random place on Earth
+WR_0315,26.7276,85.0794,0,world,India,India|5_17,random place on Earth
+WR_0316,49.9736,57.2849,0,world,Kazakhstan,Kazakhstan|10_11,random place on Earth
+WR_0317,40.6205,15.8556,0,world,Italy,Italy|8_3,random place on Earth
+WR_0318,68.5501,108.076,0,world,Russia,Russia|14_22,random place on Earth
+WR_0319,30.7062,-5.2121,0,world,Morocco,Morocco|6_-1,random place on Earth
+WR_0320,53.7627,-124.2004,0,world,Canada,Canada|11_-25,random place on Earth
+WR_0321,44.6889,73.3288,0,world,Kazakhstan,Kazakhstan|9_15,random place on Earth
+WR_0322,7.2544,2.4365,0,world,Benin,Benin|1_0,random place on Earth
+WR_0323,50.8052,-122.2039,0,world,Canada,Canada|10_-24,random place on Earth
+WR_0324,33.0586,-80.8159,0,world,United States of America,United States of America|7_-16,random place on Earth
+WR_0325,70.2161,126.1106,0,world,Russia,Russia|14_25,random place on Earth
+WR_0326,-25.3418,15.7654,0,world,Namibia,Namibia|-5_3,random place on Earth
+WR_0327,24.2296,-6.4054,0,world,Mali,Mali|5_-1,random place on Earth
+WR_0328,21.1091,74.8173,0,world,India,India|4_15,random place on Earth
+WR_0329,28.5916,-2.9784,0,world,Algeria,Algeria|6_-1,random place on Earth
+WR_0330,63.9478,131.8736,0,world,Russia,Russia|13_26,random place on Earth
+WR_0331,23.187,73.1981,0,world,India,India|5_15,random place on Earth
+WR_0332,30.1843,77.0477,0,world,India,India|6_15,random place on Earth
+WR_0333,33.1356,40.2374,0,world,Iraq,Iraq|7_8,random place on Earth
+WR_0334,58.0639,-73.0383,0,world,Canada,Canada|12_-15,random place on Earth
+WR_0335,67.4012,-157.5061,0,world,United States of America,United States of America|13_-32,random place on Earth
+WR_0336,19.1996,73.5779,0,world,India,India|4_15,random place on Earth
+WR_0337,39.2488,-85.2411,0,world,United States of America,United States of America|8_-17,random place on Earth
+WR_0338,53.9094,45.5709,0,world,Russia,Russia|11_9,random place on Earth
+WR_0339,31.7394,11.8819,0,world,Libya,Libya|6_2,random place on Earth
+WR_0340,59.7121,153.7708,0,world,Russia,Russia|12_31,random place on Earth
+WR_0341,24.339,100.7809,0,world,China,China|5_20,random place on Earth
+WR_0342,41.1385,41.6986,0,world,Turkey,Turkey|8_8,random place on Earth
+WR_0343,42.7058,57.1931,0,world,Uzbekistan,Uzbekistan|9_11,random place on Earth
+WR_0344,-30.9409,134.4504,0,world,Australia,Australia|-6_27,random place on Earth
+WR_0345,31.6189,-99.6081,0,world,United States of America,United States of America|6_-20,random place on Earth
+WR_0346,66.5669,104.7881,0,world,Russia,Russia|13_21,random place on Earth
+WR_0347,-52.5581,-73.5531,0,world,Chile,Chile|-11_-15,random place on Earth
+WR_0348,22.7725,89.2391,0,world,Bangladesh,Bangladesh|5_18,random place on Earth
+WR_0349,-28.8541,-52.4656,0,world,Brazil,Brazil|-6_-10,random place on Earth
+WR_0350,-0.3884,-79.7345,0,world,Ecuador,Ecuador|0_-16,random place on Earth
+WR_0351,46.1109,103.7114,0,world,Mongolia,Mongolia|9_21,random place on Earth
+WR_0352,-5.7759,22.7383,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|-1_5,random place on Earth
+WR_0353,36.1927,110.0921,0,world,China,China|7_22,random place on Earth
+WR_0354,-26.265,119.7813,0,world,Australia,Australia|-5_24,random place on Earth
+WR_0355,53.9013,137.2518,0,world,Russia,Russia|11_27,random place on Earth
+WR_0356,53.4347,-7.5066,0,world,Ireland,Ireland|11_-2,random place on Earth
+WR_0357,37.3575,59.8791,0,world,Turkmenistan,Turkmenistan|7_12,random place on Earth
+WR_0358,56.7732,51.6608,0,world,Russia,Russia|11_10,random place on Earth
+WR_0359,54.2705,74.266,0,world,Russia,Russia|11_15,random place on Earth
+WR_0360,-7.3769,-77.5959,0,world,Peru,Peru|-1_-16,random place on Earth
+WR_0361,15.2936,-87.7529,0,world,Honduras,Honduras|3_-18,random place on Earth
+WR_0362,58.7569,-114.7674,0,world,Canada,Canada|12_-23,random place on Earth
+WR_0363,44.5191,38.7338,0,world,Russia,Russia|9_8,random place on Earth
+WR_0364,38.6934,33.9336,0,world,Turkey,Turkey|8_7,random place on Earth
+WR_0365,51.4085,-92.3956,0,world,Canada,Canada|10_-18,random place on Earth
+WR_0366,58.1896,46.1624,0,world,Russia,Russia|12_9,random place on Earth
+WR_0367,49.3042,135.8332,0,world,Russia,Russia|10_27,random place on Earth
+WR_0368,40.9319,-103.5812,0,world,United States of America,United States of America|8_-21,random place on Earth
+WR_0369,5.4593,31.0586,0,world,South Sudan,South Sudan|1_6,random place on Earth
+WR_0370,47.0852,127.7123,0,world,China,China|9_26,random place on Earth
+WR_0371,63.5612,138.3366,0,world,Russia,Russia|13_28,random place on Earth
+WR_0372,60.7319,-97.6456,0,world,Canada,Canada|12_-20,random place on Earth
+WR_0373,38.6813,-107.7213,0,world,United States of America,United States of America|8_-22,random place on Earth
+WR_0374,44.6561,42.9922,0,world,Russia,Russia|9_9,random place on Earth
+WR_0375,-30.9885,128.6415,0,world,Australia,Australia|-6_26,random place on Earth
+WR_0376,32.1422,84.4003,0,world,China,China|6_17,random place on Earth
+WR_0377,-0.6531,22.8699,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|0_5,random place on Earth
+WR_0378,54.2034,111.6723,0,world,Russia,Russia|11_22,random place on Earth
+WR_0379,44.6499,98.6318,0,world,Mongolia,Mongolia|9_20,random place on Earth
+WR_0380,59.1079,-113.4499,0,world,Canada,Canada|12_-23,random place on Earth
+WR_0381,56.8898,-101.0054,0,world,Canada,Canada|11_-20,random place on Earth
+WR_0382,14.4244,101.2841,0,world,Thailand,Thailand|3_20,random place on Earth
+WR_0383,1.4399,40.952,0,world,Kenya,Kenya|0_8,random place on Earth
+WR_0384,-1.8928,17.404,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|0_3,random place on Earth
+WR_0385,-13.7186,-46.7503,0,world,Brazil,Brazil|-3_-9,random place on Earth
+WR_0386,38.5743,-88.6875,0,world,United States of America,United States of America|8_-18,random place on Earth
+WR_0387,63.2203,147.7393,0,world,Russia,Russia|13_30,random place on Earth
+WR_0388,-12.7152,30.8158,0,world,Zambia,Zambia|-3_6,random place on Earth
+WR_0389,-37.732,-71.4843,0,world,Chile,Chile|-8_-14,random place on Earth
+WR_0390,25.8239,79.2501,0,world,India,India|5_16,random place on Earth
+WR_0391,20.5503,18.9337,0,world,Chad,Chad|4_4,random place on Earth
+WR_0392,40.9862,57.8304,0,world,Turkmenistan,Turkmenistan|8_12,random place on Earth
+WR_0393,37.1548,56.5281,0,world,Iran,Iran|7_11,random place on Earth
+WR_0394,-2.6301,132.9381,0,world,Indonesia,Indonesia|-1_27,random place on Earth
+WR_0395,0.8666,38.017,0,world,Kenya,Kenya|0_8,random place on Earth
+WR_0396,-32.7795,118.0747,0,world,Australia,Australia|-7_24,random place on Earth
+WR_0397,64.8961,-144.9217,0,world,United States of America,United States of America|13_-29,random place on Earth
+WR_0398,45.269,24.4086,0,world,Romania,Romania|9_5,random place on Earth
+WR_0399,19.6606,46.5591,0,world,Saudi Arabia,Saudi Arabia|4_9,random place on Earth
+WR_0400,-15.234,-59.753,0,world,Brazil,Brazil|-3_-12,random place on Earth
+WR_0401,18.164,22.3607,0,world,Chad,Chad|4_4,random place on Earth
+WR_0402,-30.3279,-63.9667,0,world,Argentina,Argentina|-6_-13,random place on Earth
+WR_0403,31.2232,59.7107,0,world,Iran,Iran|6_12,random place on Earth
+WR_0404,-18.1441,130.6723,0,world,Australia,Australia|-4_26,random place on Earth
+WR_0405,-2.4585,115.4532,0,world,Indonesia,Indonesia|0_23,random place on Earth
+WR_0406,60.6288,-150.6792,0,world,United States of America,United States of America|12_-30,random place on Earth
+WR_0407,71.7906,-86.1529,0,world,Canada,Canada|14_-17,random place on Earth
+WR_0408,-2.4845,-43.4036,0,world,Brazil,Brazil|0_-9,random place on Earth
+WR_0409,32.6096,75.4881,0,world,India,India|7_15,random place on Earth
+WR_0410,9.8498,43.7253,0,world,Somaliland,Somaliland|2_9,random place on Earth
+WR_0411,55.3405,160.8006,0,world,Russia,Russia|11_32,random place on Earth
+WR_0412,66.1428,129.499,0,world,Russia,Russia|13_26,random place on Earth
+WR_0413,-24.7978,130.2389,0,world,Australia,Australia|-5_26,random place on Earth
+WR_0414,-15.1604,-42.9387,0,world,Brazil,Brazil|-3_-9,random place on Earth
+WR_0415,-22.7691,44.2564,0,world,Madagascar,Madagascar|-5_9,random place on Earth
+WR_0416,9.578,48.1492,0,world,Somaliland,Somaliland|2_10,random place on Earth
+WR_0417,-16.3369,136.3395,0,world,Australia,Australia|-3_27,random place on Earth
+WR_0418,45.0498,70.5458,0,world,Kazakhstan,Kazakhstan|9_14,random place on Earth
+WR_0419,-26.2823,149.6998,0,world,Australia,Australia|-5_30,random place on Earth
+WR_0420,66.0053,117.8825,0,world,Russia,Russia|13_24,random place on Earth
+WR_0421,50.9388,62.9885,0,world,Kazakhstan,Kazakhstan|10_13,random place on Earth
+WR_0422,12.6835,29.4639,0,world,Sudan,Sudan|3_6,random place on Earth
+WR_0423,13.9585,-12.6091,0,world,Senegal,Senegal|3_-3,random place on Earth
+WR_0424,19.3439,20.1999,0,world,Chad,Chad|4_4,random place on Earth
+WR_0425,5.5763,-73.0549,0,world,Colombia,Colombia|1_-15,random place on Earth
+WR_0426,-6.5597,13.1754,0,world,Angola,Angola|-1_3,random place on Earth
+WR_0427,29.0622,11.8443,0,world,Libya,Libya|6_2,random place on Earth
+WR_0428,23.1907,85.5752,0,world,India,India|5_17,random place on Earth
+WR_0429,26.3279,-0.8012,0,world,Algeria,Algeria|5_0,random place on Earth
+WR_0430,-26.5681,149.4865,0,world,Australia,Australia|-5_30,random place on Earth
+WR_0431,-14.327,30.3013,0,world,Zambia,Zambia|-3_6,random place on Earth
+WR_0432,25.185,-3.748,0,world,Algeria,Algeria|5_-1,random place on Earth
+WR_0433,6.8572,46.2753,0,world,Ethiopia,Ethiopia|1_9,random place on Earth
+WR_0434,54.7613,-94.7812,0,world,Canada,Canada|11_-19,random place on Earth
+WR_0435,13.3416,29.8544,0,world,Sudan,Sudan|3_6,random place on Earth
+WR_0436,17.8363,80.9875,0,world,India,India|4_16,random place on Earth
+WR_0437,-31.4329,-70.4575,0,world,Argentina,Argentina|-6_-14,random place on Earth
+WR_0438,68.9557,63.0918,0,world,Russia,Russia|14_13,random place on Earth
+WR_0439,8.2204,124.6018,0,world,Philippines,Philippines|2_25,random place on Earth
+WR_0440,-20.1211,34.1016,0,world,Mozambique,Mozambique|-4_7,random place on Earth
+WR_0441,59.197,38.5688,0,world,Russia,Russia|12_8,random place on Earth
+WR_0442,-35.8345,147.7946,0,world,Australia,Australia|-7_30,random place on Earth
+WR_0443,36.1587,-88.8874,0,world,United States of America,United States of America|7_-18,random place on Earth
+WR_0444,41.3797,-120.7096,0,world,United States of America,United States of America|8_-24,random place on Earth
+WR_0445,51.1177,21.2144,0,world,Poland,Poland|10_4,random place on Earth
+WR_0446,30.5481,118.1359,0,world,China,China|6_24,random place on Earth
+WR_0447,28.338,-13.9587,0,world,Spain,Spain|6_-3,random place on Earth
+WR_0448,7.7873,-69.5469,0,world,Venezuela,Venezuela|2_-14,random place on Earth
+WR_0449,-12.0018,40.0348,0,world,Mozambique,Mozambique|-2_8,random place on Earth
+WR_0450,36.3844,1.5163,0,world,Algeria,Algeria|7_0,random place on Earth
+WR_0451,-25.4255,149.3397,0,world,Australia,Australia|-5_30,random place on Earth
+WR_0452,14.8012,43.5484,0,world,Yemen,Yemen|3_9,random place on Earth
+WR_0453,46.7509,-106.6546,0,world,United States of America,United States of America|9_-21,random place on Earth
+WR_0454,-13.9812,-48.2471,0,world,Brazil,Brazil|-3_-10,random place on Earth
+WR_0455,52.128,-105.6711,0,world,Canada,Canada|10_-21,random place on Earth
+WR_0456,-23.5604,139.2233,0,world,Australia,Australia|-5_28,random place on Earth
+WR_0457,-19.8216,-60.9823,0,world,Paraguay,Paraguay|-4_-12,random place on Earth
+WR_0458,71.028,115.6611,0,world,Russia,Russia|14_23,random place on Earth
+WR_0459,42.6965,-98.7562,0,world,United States of America,United States of America|9_-20,random place on Earth
+WR_0460,39.9874,-99.1646,0,world,United States of America,United States of America|8_-20,random place on Earth
+WR_0461,3.7954,46.14,0,world,Somalia,Somalia|1_9,random place on Earth
+WR_0462,35.8095,53.3555,0,world,Iran,Iran|7_11,random place on Earth
+WR_0463,36.9402,-3.8179,0,world,Spain,Spain|7_-1,random place on Earth
+WR_0464,44.8525,54.7916,0,world,Kazakhstan,Kazakhstan|9_11,random place on Earth
+WR_0465,52.6852,108.0891,0,world,Russia,Russia|11_22,random place on Earth
+WR_0466,50.5096,116.186,0,world,Russia,Russia|10_23,random place on Earth
+WR_0467,62.8899,136.6018,0,world,Russia,Russia|13_27,random place on Earth
+WR_0468,27.251,-103.9846,0,world,Mexico,Mexico|5_-21,random place on Earth
+WR_0469,9.1139,22.2279,0,world,Central African Republic,Central African Republic|2_4,random place on Earth
+WR_0470,21.6473,56.5246,0,world,Oman,Oman|4_11,random place on Earth
+WR_0471,4.5007,31.2717,0,world,South Sudan,South Sudan|1_6,random place on Earth
+WR_0472,58.5907,46.1649,0,world,Russia,Russia|12_9,random place on Earth
+WR_0473,42.3466,-8.2743,0,world,Spain,Spain|8_-2,random place on Earth
+WR_0474,-2.5761,-62.6442,0,world,Brazil,Brazil|-1_-13,random place on Earth
+WR_0475,-22.0539,141.3911,0,world,Australia,Australia|-4_28,random place on Earth
+WR_0476,0.0209,112.3173,0,world,Indonesia,Indonesia|0_22,random place on Earth
+WR_0477,40.5303,-107.4576,0,world,United States of America,United States of America|8_-21,random place on Earth
+WR_0478,-12.2843,-76.4601,0,world,Peru,Peru|-2_-15,random place on Earth
+WR_0479,37.4964,38.7318,0,world,Turkey,Turkey|7_8,random place on Earth
+WR_0480,48.1197,18.9422,0,world,Slovakia,Slovakia|10_4,random place on Earth
+WR_0481,27.8748,97.5456,0,world,Myanmar,Myanmar|6_20,random place on Earth
+WR_0482,58.6777,24.139,0,world,Estonia,Estonia|12_5,random place on Earth
+WR_0483,39.1586,-105.7887,0,world,United States of America,United States of America|8_-21,random place on Earth
+WR_0484,62.4981,104.931,0,world,Russia,Russia|12_21,random place on Earth
+WR_0485,53.3089,35.8712,0,world,Russia,Russia|11_7,random place on Earth
+WR_0486,51.7405,88.7938,0,world,Russia,Russia|10_18,random place on Earth
+WR_0487,5.2125,46.6499,0,world,Somalia,Somalia|1_9,random place on Earth
+WR_0488,28.0714,24.9584,0,world,Libya,Libya|6_5,random place on Earth
+WR_0489,36.4397,105.4871,0,world,China,China|7_21,random place on Earth
+WR_0490,63.3749,46.8301,0,world,Russia,Russia|13_9,random place on Earth
+WR_0491,45.0949,-114.5942,0,world,United States of America,United States of America|9_-23,random place on Earth
+WR_0492,43.5165,-82.3479,0,world,United States of America,United States of America|9_-16,random place on Earth
+WR_0493,61.1688,169.1971,0,world,Russia,Russia|12_34,random place on Earth
+WR_0494,37.722,-85.7875,0,world,United States of America,United States of America|8_-17,random place on Earth
+WR_0495,18.629,12.9091,0,world,Niger,Niger|4_3,random place on Earth
+WR_0496,30.1517,110.5633,0,world,China,China|6_22,random place on Earth
+WR_0497,-22.7856,148.4847,0,world,Australia,Australia|-5_30,random place on Earth
+WR_0498,24.4725,67.8245,0,world,Pakistan,Pakistan|5_14,random place on Earth
+WR_0499,23.9121,44.495,0,world,Saudi Arabia,Saudi Arabia|5_9,random place on Earth
+WR_0500,4.3802,96.1289,0,world,Indonesia,Indonesia|1_19,random place on Earth
+WR_0501,52.1105,124.5546,0,world,China,China|10_25,random place on Earth
+WR_0502,-31.2396,-54.2728,0,world,Brazil,Brazil|-6_-11,random place on Earth
+WR_0503,9.3118,39.6669,0,world,Ethiopia,Ethiopia|2_8,random place on Earth
+WR_0504,9.3533,33.3348,0,world,South Sudan,South Sudan|2_7,random place on Earth
+WR_0505,7.1008,14.3006,0,world,Cameroon,Cameroon|1_3,random place on Earth
+WR_0506,67.7202,-147.4766,0,world,United States of America,United States of America|14_-29,random place on Earth
+WR_0507,45.4766,-93.8811,0,world,United States of America,United States of America|9_-19,random place on Earth
+WR_0508,63.7468,149.3189,0,world,Russia,Russia|13_30,random place on Earth
+WR_0509,42.9426,-108.9944,0,world,United States of America,United States of America|9_-22,random place on Earth
+WR_0510,63.728,-143.4921,0,world,United States of America,United States of America|13_-29,random place on Earth
+WR_0511,52.6809,-120.3457,0,world,Canada,Canada|11_-24,random place on Earth
+WR_0512,68.3694,-146.5495,0,world,United States of America,United States of America|14_-29,random place on Earth
+WR_0513,44.743,-71.8369,0,world,United States of America,United States of America|9_-14,random place on Earth
+WR_0514,60.012,90.1211,0,world,Russia,Russia|12_18,random place on Earth
+WR_0515,-37.3514,-62.0174,0,world,Argentina,Argentina|-7_-12,random place on Earth
+WR_0516,34.7317,-79.587,0,world,United States of America,United States of America|7_-16,random place on Earth
+WR_0517,40.4473,-101.2683,0,world,United States of America,United States of America|8_-20,random place on Earth
+WR_0518,47.7059,31.9649,0,world,Ukraine,Ukraine|10_6,random place on Earth
+WR_0519,23.3325,70.8431,0,world,India,India|5_14,random place on Earth
+WR_0520,-16.1453,-71.8462,0,world,Peru,Peru|-3_-14,random place on Earth
+WR_0521,7.8222,37.6287,0,world,Ethiopia,Ethiopia|2_8,random place on Earth
+WR_0522,-7.6658,-70.7893,0,world,Brazil,Brazil|-2_-14,random place on Earth
+WR_0523,47.1229,-119.0583,0,world,United States of America,United States of America|9_-24,random place on Earth
+WR_0524,63.294,43.3292,0,world,Russia,Russia|13_9,random place on Earth
+WR_0525,37.7934,112.8487,0,world,China,China|8_23,random place on Earth
+WR_0526,66.2104,19.0563,0,world,Sweden,Sweden|13_4,random place on Earth
+WR_0527,11.562,103.3569,0,world,Cambodia,Cambodia|2_21,random place on Earth
+WR_0528,47.8258,92.4673,0,world,Mongolia,Mongolia|10_18,random place on Earth
+WR_0529,62.2445,-125.1798,0,world,Canada,Canada|12_-25,random place on Earth
+WR_0530,15.3074,-84.1033,0,world,Honduras,Honduras|3_-17,random place on Earth
+WR_0531,-36.6309,-60.8842,0,world,Argentina,Argentina|-7_-12,random place on Earth
+WR_0532,11.6037,-72.3729,0,world,Colombia,Colombia|2_-14,random place on Earth
+WR_0533,61.5821,-108.7833,0,world,Canada,Canada|12_-22,random place on Earth
+WR_0534,-0.8772,-77.9883,0,world,Ecuador,Ecuador|0_-16,random place on Earth
+WR_0535,-5.617,-41.486,0,world,Brazil,Brazil|-1_-8,random place on Earth
+WR_0536,-18.0189,36.2495,0,world,Mozambique,Mozambique|-4_7,random place on Earth
+WR_0537,25.7097,112.52,0,world,China,China|5_23,random place on Earth
+WR_0538,69.7573,-93.9586,0,world,Canada,Canada|14_-19,random place on Earth
+WR_0539,-3.4329,120.0272,0,world,Indonesia,Indonesia|-1_24,random place on Earth
+WR_0540,5.2759,32.1324,0,world,South Sudan,South Sudan|1_6,random place on Earth
+WR_0541,-15.9523,-59.2413,0,world,Brazil,Brazil|-3_-12,random place on Earth
+WR_0542,-3.564,152.2905,0,world,Papua New Guinea,Papua New Guinea|-1_30,random place on Earth
+WR_0543,-10.6715,-60.6732,0,world,Brazil,Brazil|-2_-12,random place on Earth
+WR_0544,-27.8624,130.1019,0,world,Australia,Australia|-6_26,random place on Earth
+WR_0545,2.9516,37.5207,0,world,Kenya,Kenya|1_8,random place on Earth
+WR_0546,59.6061,-119.2058,0,world,Canada,Canada|12_-24,random place on Earth
+WR_0547,-5.6664,-66.4609,0,world,Brazil,Brazil|-1_-13,random place on Earth
+WR_0548,48.1021,75.579,0,world,Kazakhstan,Kazakhstan|10_15,random place on Earth
+WR_0549,-28.7388,27.095,0,world,South Africa,South Africa|-6_5,random place on Earth
+WR_0550,-27.9981,28.5292,0,world,South Africa,South Africa|-6_6,random place on Earth
+WR_0551,31.4409,-2.0011,0,world,Algeria,Algeria|6_0,random place on Earth
+WR_0552,-18.0058,-52.172,0,world,Brazil,Brazil|-4_-10,random place on Earth
+WR_0553,45.8167,18.1248,0,world,Hungary,Hungary|9_4,random place on Earth
+WR_0554,1.5476,-56.7353,0,world,Brazil,Brazil|0_-11,random place on Earth
+WR_0555,39.9186,-91.3403,0,world,United States of America,United States of America|8_-18,random place on Earth
+WR_0556,-25.8779,-56.07,0,world,Paraguay,Paraguay|-5_-11,random place on Earth
+WR_0557,39.7974,-0.8532,0,world,Spain,Spain|8_0,random place on Earth
+WR_0558,16.3732,4.7796,0,world,Niger,Niger|3_1,random place on Earth
+WR_0559,68.1773,25.1551,0,world,Finland,Finland|14_5,random place on Earth
+WR_0560,46.0422,-89.0739,0,world,United States of America,United States of America|9_-18,random place on Earth
+WR_0561,-20.9334,-51.3332,0,world,Brazil,Brazil|-4_-10,random place on Earth
+WR_0562,-32.6198,-59.4468,0,world,Argentina,Argentina|-7_-12,random place on Earth
+WR_0563,-28.5633,132.0071,0,world,Australia,Australia|-6_26,random place on Earth
+WR_0564,19.7506,74.3774,0,world,India,India|4_15,random place on Earth
+WR_0565,-15.8854,-65.4288,0,world,Bolivia,Bolivia|-3_-13,random place on Earth
+WR_0566,-8.0934,-53.3446,0,world,Brazil,Brazil|-2_-11,random place on Earth
+WR_0567,30.2076,52.4321,0,world,Iran,Iran|6_10,random place on Earth
+WR_0568,58.6313,81.7698,0,world,Russia,Russia|12_16,random place on Earth
+WR_0569,-33.6438,-56.1954,0,world,Uruguay,Uruguay|-7_-11,random place on Earth
+WR_0570,-33.0422,24.9954,0,world,South Africa,South Africa|-7_5,random place on Earth
+WR_0571,-10.4254,-63.3813,0,world,Brazil,Brazil|-2_-13,random place on Earth
+WR_0572,38.4368,-95.7199,0,world,United States of America,United States of America|8_-19,random place on Earth
+WR_0573,7.6077,30.813,0,world,South Sudan,South Sudan|2_6,random place on Earth
+WR_0574,-13.7569,-62.5713,0,world,Bolivia,Bolivia|-3_-13,random place on Earth
+WR_0575,23.8203,-4.4109,0,world,Mali,Mali|5_-1,random place on Earth
+WR_0576,32.7417,-84.4379,0,world,United States of America,United States of America|7_-17,random place on Earth
+WR_0577,65.5062,-72.284,0,world,Canada,Canada|13_-14,random place on Earth
+WR_0578,46.9453,18.3823,0,world,Hungary,Hungary|9_4,random place on Earth
+WR_0579,53.5032,30.3917,0,world,Belarus,Belarus|11_6,random place on Earth
+WR_0580,-0.6641,38.9143,0,world,Kenya,Kenya|0_8,random place on Earth
+WR_0581,8.6856,44.5079,0,world,Ethiopia,Ethiopia|2_9,random place on Earth
+WR_0582,12.2935,-0.0719,0,world,Burkina Faso,Burkina Faso|2_0,random place on Earth
+WR_0583,50.866,-103.2462,0,world,Canada,Canada|10_-21,random place on Earth
+WR_0584,3.277,-75.1557,0,world,Colombia,Colombia|1_-15,random place on Earth
+WR_0585,-25.6369,137.6341,0,world,Australia,Australia|-5_28,random place on Earth
+WR_0586,-35.7856,-71.0752,0,world,Chile,Chile|-7_-14,random place on Earth
+WR_0587,13.929,-83.7681,0,world,Nicaragua,Nicaragua|3_-17,random place on Earth
+WR_0588,-18.602,135.0998,0,world,Australia,Australia|-4_27,random place on Earth
+WR_0589,7.3953,0.1766,0,world,Ghana,Ghana|1_0,random place on Earth
+WR_0590,7.3628,44.8958,0,world,Ethiopia,Ethiopia|1_9,random place on Earth
+WR_0591,-14.9725,26.2086,0,world,Zambia,Zambia|-3_5,random place on Earth
+WR_0592,-30.4946,127.5351,0,world,Australia,Australia|-6_26,random place on Earth
+WR_0593,-16.7405,124.7008,0,world,Australia,Australia|-3_25,random place on Earth
+WR_0594,23.7294,79.7312,0,world,India,India|5_16,random place on Earth
+WR_0595,49.0748,111.6025,0,world,Mongolia,Mongolia|10_22,random place on Earth
+WR_0596,-14.0595,24.8417,0,world,Zambia,Zambia|-3_5,random place on Earth
+WR_0597,-25.7453,20.5089,0,world,South Africa,South Africa|-5_4,random place on Earth
+WR_0598,45.6181,-70.8165,0,world,Canada,Canada|9_-14,random place on Earth
+WR_0599,41.547,-109.7925,0,world,United States of America,United States of America|8_-22,random place on Earth
+WR_0600,1.8465,17.4201,0,world,Republic of the Congo,Republic of the Congo|0_3,random place on Earth
+WR_0601,28.4144,-99.2357,0,world,United States of America,United States of America|6_-20,random place on Earth
+WR_0602,-2.5434,-72.7327,0,world,Peru,Peru|-1_-15,random place on Earth
+WR_0603,-7.9899,-49.3141,0,world,Brazil,Brazil|-2_-10,random place on Earth
+WR_0604,-18.5688,128.7847,0,world,Australia,Australia|-4_26,random place on Earth
+WR_0605,58.5099,-3.846,0,world,United Kingdom,United Kingdom|12_-1,random place on Earth
+WR_0606,42.3373,-4.0975,0,world,Spain,Spain|8_-1,random place on Earth
+WR_0607,6.6961,0.0857,0,world,Ghana,Ghana|1_0,random place on Earth
+WR_0608,49.9953,-90.7678,0,world,Canada,Canada|10_-18,random place on Earth
+WR_0609,24.3243,-98.5272,0,world,Mexico,Mexico|5_-20,random place on Earth
+WR_0610,41.1946,-121.1734,0,world,United States of America,United States of America|8_-24,random place on Earth
+WR_0611,44.261,74.3725,0,world,Kazakhstan,Kazakhstan|9_15,random place on Earth
+WR_0612,22.726,0.93,0,world,Algeria,Algeria|5_0,random place on Earth
+WR_0613,48.2134,-105.3585,0,world,United States of America,United States of America|10_-21,random place on Earth
+WR_0614,52.9074,-97.5252,0,world,Canada,Canada|11_-20,random place on Earth
+WR_0615,-43.4961,-65.2289,0,world,Argentina,Argentina|-9_-13,random place on Earth
+WR_0616,45.94,126.5867,0,world,China,China|9_25,random place on Earth
+WR_0617,46.3247,-98.428,0,world,United States of America,United States of America|9_-20,random place on Earth
+WR_0618,-3.5423,27.4079,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|-1_5,random place on Earth
+WR_0619,-38.5061,-65.2738,0,world,Argentina,Argentina|-8_-13,random place on Earth
+WR_0620,32.4364,-88.9011,0,world,United States of America,United States of America|6_-18,random place on Earth
+WR_0621,43.4894,114.9027,0,world,China,China|9_23,random place on Earth
+WR_0622,-3.6757,-52.3469,0,world,Brazil,Brazil|-1_-10,random place on Earth
+WR_0623,49.4185,-124.9384,0,world,Canada,Canada|10_-25,random place on Earth
+WR_0624,35.2766,96.6521,0,world,China,China|7_19,random place on Earth
+WR_0625,9.8665,11.5937,0,world,Nigeria,Nigeria|2_2,random place on Earth
+WR_0626,55.2026,159.4636,0,world,Russia,Russia|11_32,random place on Earth
+WR_0627,-23.9418,-59.0029,0,world,Paraguay,Paraguay|-5_-12,random place on Earth
+WR_0628,48.4232,108.9381,0,world,Mongolia,Mongolia|10_22,random place on Earth
+WR_0629,59.9421,-138.151,0,world,Canada,Canada|12_-28,random place on Earth
+WR_0630,9.668,-12.3988,0,world,Sierra Leone,Sierra Leone|2_-2,random place on Earth
+WR_0631,12.1093,25.3856,0,world,Sudan,Sudan|2_5,random place on Earth
+WR_0632,-8.8631,15.7691,0,world,Angola,Angola|-2_3,random place on Earth
+WR_0633,47.1658,69.0365,0,world,Kazakhstan,Kazakhstan|9_14,random place on Earth
+WR_0634,-16.5498,-62.9677,0,world,Bolivia,Bolivia|-3_-13,random place on Earth
+WR_0635,-17.7969,128.8677,0,world,Australia,Australia|-4_26,random place on Earth
+WR_0636,-1.9836,115.1297,0,world,Indonesia,Indonesia|0_23,random place on Earth
+WR_0637,60.1012,-161.8894,0,world,United States of America,United States of America|12_-32,random place on Earth
+WR_0638,14.7485,39.2773,0,world,Eritrea,Eritrea|3_8,random place on Earth
+WR_0639,17.1268,24.7817,0,world,Sudan,Sudan|3_5,random place on Earth
+WR_0640,48.3903,76.6184,0,world,Kazakhstan,Kazakhstan|10_15,random place on Earth
+WR_0641,-3.6118,-77.7346,0,world,Peru,Peru|-1_-16,random place on Earth
+WR_0642,-34.8924,-66.5375,0,world,Argentina,Argentina|-7_-13,random place on Earth
+WR_0643,54.8318,-87.1265,0,world,Canada,Canada|11_-17,random place on Earth
+WR_0644,-43.3996,171.2223,0,world,New Zealand,New Zealand|-9_34,random place on Earth
+WR_0645,47.0194,-94.2438,0,world,United States of America,United States of America|9_-19,random place on Earth
+WR_0646,-25.1008,122.0686,0,world,Australia,Australia|-5_24,random place on Earth
+WR_0647,-15.6659,-58.9863,0,world,Brazil,Brazil|-3_-12,random place on Earth
+WR_0648,-8.6405,120.0709,0,world,Indonesia,Indonesia|-2_24,random place on Earth
+WR_0649,-11.6212,31.4185,0,world,Zambia,Zambia|-2_6,random place on Earth
+WR_0650,43.2022,17.2079,0,world,Croatia,Croatia|9_3,random place on Earth
+WR_0651,-6.8876,-43.6461,0,world,Brazil,Brazil|-1_-9,random place on Earth
+WR_0652,25.4862,11.2465,0,world,Libya,Libya|5_2,random place on Earth
+WR_0653,29.5044,117.2837,0,world,China,China|6_23,random place on Earth
+WR_0654,29.6794,-91.423,0,world,United States of America,United States of America|6_-18,random place on Earth
+WR_0655,1.64,12.7475,0,world,Gabon,Gabon|0_3,random place on Earth
+WR_0656,62.6179,136.7335,0,world,Russia,Russia|13_27,random place on Earth
+WR_0657,42.9496,107.0484,0,world,Mongolia,Mongolia|9_21,random place on Earth
+WR_0658,25.6097,88.4168,0,world,India,India|5_18,random place on Earth
+WR_0659,44.1273,-74.3649,0,world,United States of America,United States of America|9_-15,random place on Earth
+WR_0660,-2.4115,121.6017,0,world,Indonesia,Indonesia|0_24,random place on Earth
+WR_0661,-19.7254,-52.0347,0,world,Brazil,Brazil|-4_-10,random place on Earth
+WR_0662,16.8349,29.8464,0,world,Sudan,Sudan|3_6,random place on Earth
+WR_0663,33.7417,111.095,0,world,China,China|7_22,random place on Earth
+WR_0664,29.3783,67.3863,0,world,Pakistan,Pakistan|6_13,random place on Earth
+WR_0665,42.8923,133.7544,0,world,Russia,Russia|9_27,random place on Earth
+WR_0666,-5.9667,25.3165,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|-1_5,random place on Earth
+WR_0667,28.8536,57.1679,0,world,Iran,Iran|6_11,random place on Earth
+WR_0668,5.6597,41.2939,0,world,Ethiopia,Ethiopia|1_8,random place on Earth
+WR_0669,-3.7226,-77.2983,0,world,Peru,Peru|-1_-15,random place on Earth
+WR_0670,68.1287,136.1368,0,world,Russia,Russia|14_27,random place on Earth
+WR_0671,-3.9255,-77.7497,0,world,Peru,Peru|-1_-16,random place on Earth
+WR_0672,52.7427,118.119,0,world,Russia,Russia|11_24,random place on Earth
+WR_0673,-7.6881,38.1844,0,world,United Republic of Tanzania,United Republic of Tanzania|-2_8,random place on Earth
+WR_0674,-26.1664,115.2723,0,world,Australia,Australia|-5_23,random place on Earth
+WR_0675,5.7515,45.352,0,world,Ethiopia,Ethiopia|1_9,random place on Earth
+WR_0676,64.0561,-88.8991,0,world,Canada,Canada|13_-18,random place on Earth
+WR_0677,-6.4404,-64.3205,0,world,Brazil,Brazil|-1_-13,random place on Earth
+WR_0678,58.2038,-110.0403,0,world,Canada,Canada|12_-22,random place on Earth
+WR_0679,10.2471,-68.038,0,world,Venezuela,Venezuela|2_-14,random place on Earth
+WR_0680,51.891,-117.0597,0,world,Canada,Canada|10_-23,random place on Earth
+WR_0681,18.9207,81.5335,0,world,India,India|4_16,random place on Earth
+WR_0682,29.9657,98.7763,0,world,China,China|6_20,random place on Earth
+WR_0683,44.9379,86.3239,0,world,China,China|9_17,random place on Earth
+WR_0684,25.3536,-99.578,0,world,Mexico,Mexico|5_-20,random place on Earth
+WR_0685,57.724,-120.9425,0,world,Canada,Canada|12_-24,random place on Earth
+WR_0686,18.5416,37.2795,0,world,Sudan,Sudan|4_7,random place on Earth
+WR_0687,-22.1385,-61.7843,0,world,Paraguay,Paraguay|-4_-12,random place on Earth
+WR_0688,18.9202,82.339,0,world,India,India|4_16,random place on Earth
+WR_0689,64.7606,-100.217,0,world,Canada,Canada|13_-20,random place on Earth
+WR_0690,-5.4057,-80.5856,0,world,Peru,Peru|-1_-16,random place on Earth
+WR_0691,64.9436,-174.0806,0,world,Russia,Russia|13_-35,random place on Earth
+WR_0692,49.4184,96.2878,0,world,Mongolia,Mongolia|10_19,random place on Earth
+WR_0693,-0.8277,112.4319,0,world,Indonesia,Indonesia|0_22,random place on Earth
+WR_0694,63.1059,-109.6613,0,world,Canada,Canada|13_-22,random place on Earth
+WR_0695,-19.8549,129.0749,0,world,Australia,Australia|-4_26,random place on Earth
+WR_0696,17.2788,19.62,0,world,Chad,Chad|3_4,random place on Earth
+WR_0697,21.4146,70.5555,0,world,India,India|4_14,random place on Earth
+WR_0698,27.3122,36.0964,0,world,Saudi Arabia,Saudi Arabia|5_7,random place on Earth
+WR_0699,10.0116,-1.544,0,world,Ghana,Ghana|2_0,random place on Earth
+WR_0700,55.4508,-73.0763,0,world,Canada,Canada|11_-15,random place on Earth
+WR_0701,52.6022,-119.5448,0,world,Canada,Canada|11_-24,random place on Earth
+WR_0702,-12.7643,-46.4817,0,world,Brazil,Brazil|-3_-9,random place on Earth
+WR_0703,-24.9968,144.5386,0,world,Australia,Australia|-5_29,random place on Earth
+WR_0704,-1.079,-67.1319,0,world,Brazil,Brazil|0_-13,random place on Earth
+WR_0705,-26.1273,135.5803,0,world,Australia,Australia|-5_27,random place on Earth
+WR_0706,25.1186,70.012,0,world,Pakistan,Pakistan|5_14,random place on Earth
+WR_0707,37.1024,-93.1302,0,world,United States of America,United States of America|7_-19,random place on Earth
+WR_0708,20.4322,-98.4169,0,world,Mexico,Mexico|4_-20,random place on Earth
+WR_0709,50.4256,91.2016,0,world,Mongolia,Mongolia|10_18,random place on Earth
+WR_0710,65.9294,121.2808,0,world,Russia,Russia|13_24,random place on Earth
+WR_0711,10.897,-69.271,0,world,Venezuela,Venezuela|2_-14,random place on Earth
+WR_0712,18.126,98.248,0,world,Thailand,Thailand|4_20,random place on Earth
+WR_0713,-18.4585,-59.5895,0,world,Bolivia,Bolivia|-4_-12,random place on Earth
+WR_0714,58.8772,92.7336,0,world,Russia,Russia|12_19,random place on Earth
+WR_0715,-7.7217,30.0837,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|-2_6,random place on Earth
+WR_0716,53.598,-92.5917,0,world,Canada,Canada|11_-19,random place on Earth
+WR_0717,37.6675,63.1285,0,world,Turkmenistan,Turkmenistan|8_13,random place on Earth
+WR_0718,-40.6861,-69.2246,0,world,Argentina,Argentina|-8_-14,random place on Earth
+WR_0719,65.392,169.9604,0,world,Russia,Russia|13_34,random place on Earth
+WR_0720,34.47,48.4624,0,world,Iran,Iran|7_10,random place on Earth
+WR_0721,25.7189,43.7519,0,world,Saudi Arabia,Saudi Arabia|5_9,random place on Earth
+WR_0722,64.2023,-139.6813,0,world,Canada,Canada|13_-28,random place on Earth
+WR_0723,10.0735,-7.7159,0,world,Ivory Coast,Ivory Coast|2_-2,random place on Earth
+WR_0724,18.6585,24.0035,0,world,Sudan,Sudan|4_5,random place on Earth
+WR_0725,54.3223,117.6962,0,world,Russia,Russia|11_24,random place on Earth
+WR_0726,65.2966,-14.2759,0,world,Iceland,Iceland|13_-3,random place on Earth
+WR_0727,48.2387,133.7471,0,world,China,China|10_27,random place on Earth
+WR_0728,-13.7486,-74.4975,0,world,Peru,Peru|-3_-15,random place on Earth
+WR_0729,62.1467,-95.3985,0,world,Canada,Canada|12_-19,random place on Earth
+WR_0730,-31.4736,133.6646,0,world,Australia,Australia|-6_27,random place on Earth
+WR_0731,51.7569,4.9982,0,world,Netherlands,Netherlands|10_1,random place on Earth
+WR_0732,7.2466,44.7511,0,world,Ethiopia,Ethiopia|1_9,random place on Earth
+WR_0733,32.9305,21.7267,0,world,Libya,Libya|7_4,random place on Earth
+WR_0734,56.8014,50.8666,0,world,Russia,Russia|11_10,random place on Earth
+WR_0735,-17.9324,178.5162,0,world,Fiji,Fiji|-4_36,random place on Earth
+WR_0736,39.5115,-117.2247,0,world,United States of America,United States of America|8_-23,random place on Earth
+WR_0737,47.4525,119.014,0,world,Mongolia,Mongolia|9_24,random place on Earth
+WR_0738,0.487,102.8024,0,world,Indonesia,Indonesia|0_21,random place on Earth
+WR_0739,35.3174,48.4911,0,world,Iran,Iran|7_10,random place on Earth
+WR_0740,30.1532,8.173,0,world,Algeria,Algeria|6_2,random place on Earth
+WR_0741,29.0671,86.0914,0,world,China,China|6_17,random place on Earth
+WR_0742,51.4291,-108.4153,0,world,Canada,Canada|10_-22,random place on Earth
+WR_0743,-21.639,-59.0377,0,world,Paraguay,Paraguay|-4_-12,random place on Earth
+WR_0744,61.9902,118.5046,0,world,Russia,Russia|12_24,random place on Earth
+WR_0745,30.3865,71.2344,0,world,Pakistan,Pakistan|6_14,random place on Earth
+WR_0746,-19.6825,138.5219,0,world,Australia,Australia|-4_28,random place on Earth
+WR_0747,50.1647,43.5876,0,world,Russia,Russia|10_9,random place on Earth
+WR_0748,-32.8767,-65.0266,0,world,Argentina,Argentina|-7_-13,random place on Earth
+WR_0749,43.7538,115.3535,0,world,China,China|9_23,random place on Earth
+WR_0750,28.1616,72.7996,0,world,India,India|6_15,random place on Earth
+WR_0751,42.2845,-73.3395,0,world,United States of America,United States of America|8_-15,random place on Earth
+WR_0752,17.2693,33.8649,0,world,Sudan,Sudan|3_7,random place on Earth
+WR_0753,65.9087,162.8359,0,world,Russia,Russia|13_33,random place on Earth
+WR_0754,-2.8518,106.2021,0,world,Indonesia,Indonesia|-1_21,random place on Earth
+WR_0755,62.2009,174.1075,0,world,Russia,Russia|12_35,random place on Earth
+WR_0756,68.3031,-69.426,0,world,Canada,Canada|14_-14,random place on Earth
+WR_0757,42.8166,-91.2826,0,world,United States of America,United States of America|9_-18,random place on Earth
+WR_0758,40.9387,35.7474,0,world,Turkey,Turkey|8_7,random place on Earth
+WR_0759,20.2232,41.7225,0,world,Saudi Arabia,Saudi Arabia|4_8,random place on Earth
+WR_0760,42.0548,-94.8902,0,world,United States of America,United States of America|8_-19,random place on Earth
+WR_0761,-24.7686,127.7559,0,world,Australia,Australia|-5_26,random place on Earth
+WR_0762,37.8686,112.0017,0,world,China,China|8_22,random place on Earth
+WR_0763,56.6222,82.8979,0,world,Russia,Russia|11_17,random place on Earth
+WR_0764,-26.6928,124.1036,0,world,Australia,Australia|-5_25,random place on Earth
+WR_0765,-6.2353,-50.3701,0,world,Brazil,Brazil|-1_-10,random place on Earth
+WR_0766,-18.7298,134.5541,0,world,Australia,Australia|-4_27,random place on Earth
+WR_0767,31.6977,-2.6003,0,world,Algeria,Algeria|6_-1,random place on Earth
+WR_0768,62.214,62.5207,0,world,Russia,Russia|12_13,random place on Earth
+WR_0769,59.9353,116.9174,0,world,Russia,Russia|12_23,random place on Earth
+WR_0770,33.3932,92.6034,0,world,China,China|7_19,random place on Earth
+WR_0771,17.2369,5.0167,0,world,Niger,Niger|3_1,random place on Earth
+WR_0772,0.2098,-60.2079,0,world,Brazil,Brazil|0_-12,random place on Earth
+WR_0773,21.2286,-87.5828,0,world,Mexico,Mexico|4_-18,random place on Earth
+WR_0774,-24.2365,-60.3297,0,world,Argentina,Argentina|-5_-12,random place on Earth
+WR_0775,-26.6368,15.3232,0,world,Namibia,Namibia|-5_3,random place on Earth
+WR_0776,39.4094,-93.717,0,world,United States of America,United States of America|8_-19,random place on Earth
+WR_0777,32.3663,61.2664,0,world,Afghanistan,Afghanistan|6_12,random place on Earth
+WR_0778,59.8204,137.0193,0,world,Russia,Russia|12_27,random place on Earth
+WR_0779,70.0978,158.6029,0,world,Russia,Russia|14_32,random place on Earth
+WR_0780,58.3278,88.8816,0,world,Russia,Russia|12_18,random place on Earth
+WR_0781,35.6408,40.5608,0,world,Syria,Syria|7_8,random place on Earth
+WR_0782,45.2211,125.5125,0,world,China,China|9_25,random place on Earth
+WR_0783,-35.3881,174.1695,0,world,New Zealand,New Zealand|-7_35,random place on Earth
+WR_0784,45.5542,-69.6876,0,world,United States of America,United States of America|9_-14,random place on Earth
+WR_0785,58.1174,158.6347,0,world,Russia,Russia|12_32,random place on Earth
+WR_0786,3.5557,-74.8786,0,world,Colombia,Colombia|1_-15,random place on Earth
+WR_0787,-15.6343,-65.6987,0,world,Bolivia,Bolivia|-3_-13,random place on Earth
+WR_0788,19.1517,29.0091,0,world,Sudan,Sudan|4_6,random place on Earth
+WR_0789,1.3578,99.8595,0,world,Indonesia,Indonesia|0_20,random place on Earth
+WR_0790,45.1634,74.4274,0,world,Kazakhstan,Kazakhstan|9_15,random place on Earth
+WR_0791,18.7317,83.5801,0,world,India,India|4_17,random place on Earth
+WR_0792,-14.5335,-57.7944,0,world,Brazil,Brazil|-3_-12,random place on Earth
+WR_0793,58.981,113.0215,0,world,Russia,Russia|12_23,random place on Earth
+WR_0794,10.691,40.7861,0,world,Ethiopia,Ethiopia|2_8,random place on Earth
+WR_0795,29.8334,115.8921,0,world,China,China|6_23,random place on Earth
+WR_0796,35.2254,-120.0721,0,world,United States of America,United States of America|7_-24,random place on Earth
+WR_0797,10.2329,-66.5133,0,world,Venezuela,Venezuela|2_-13,random place on Earth
+WR_0798,67.4612,33.1686,0,world,Russia,Russia|13_7,random place on Earth
+WR_0799,-16.3715,-64.5658,0,world,Bolivia,Bolivia|-3_-13,random place on Earth
+WR_0800,12.1391,13.0826,0,world,Nigeria,Nigeria|2_3,random place on Earth
+WR_0801,-23.734,45.1396,0,world,Madagascar,Madagascar|-5_9,random place on Earth
+WR_0802,45.7234,-101.8887,0,world,United States of America,United States of America|9_-20,random place on Earth
+WR_0803,35.0801,127.4669,0,world,South Korea,South Korea|7_25,random place on Earth
+WR_0804,63.2648,-138.1125,0,world,Canada,Canada|13_-28,random place on Earth
+WR_0805,-6.3981,-68.9963,0,world,Brazil,Brazil|-1_-14,random place on Earth
+WR_0806,24.5482,12.5612,0,world,Libya,Libya|5_3,random place on Earth
+WR_0807,61.2132,79.0123,0,world,Russia,Russia|12_16,random place on Earth
+WR_0808,33.6386,-3.9907,0,world,Morocco,Morocco|7_-1,random place on Earth
+WR_0809,44.0764,61.2373,0,world,Uzbekistan,Uzbekistan|9_12,random place on Earth
+WR_0810,2.4519,-53.0866,0,world,France,France|0_-11,random place on Earth
+WR_0811,65.5652,165.8911,0,world,Russia,Russia|13_33,random place on Earth
+WR_0812,36.402,137.183,0,world,Japan,Japan|7_27,random place on Earth
+WR_0813,-18.0524,129.4361,0,world,Australia,Australia|-4_26,random place on Earth
+WR_0814,64.6167,61.3542,0,world,Russia,Russia|13_12,random place on Earth
+WR_0815,62.2402,81.3849,0,world,Russia,Russia|12_16,random place on Earth
+WR_0816,23.9135,-9.696,0,world,Mauritania,Mauritania|5_-2,random place on Earth
+WR_0817,40.1287,-114.6214,0,world,United States of America,United States of America|8_-23,random place on Earth
+WR_0818,28.8772,-8.6946,0,world,Morocco,Morocco|6_-2,random place on Earth
+WR_0819,56.2578,57.5779,0,world,Russia,Russia|11_12,random place on Earth
+WR_0820,65.629,-171.5268,0,world,Russia,Russia|13_-34,random place on Earth
+WR_0821,54.0888,13.1921,0,world,Germany,Germany|11_3,random place on Earth
+WR_0822,27.7539,-106.9824,0,world,Mexico,Mexico|6_-21,random place on Earth
+WR_0823,33.5833,-104.401,0,world,United States of America,United States of America|7_-21,random place on Earth
+WR_0824,-3.371,-74.7334,0,world,Peru,Peru|-1_-15,random place on Earth
+WR_0825,49.2406,-78.1881,0,world,Canada,Canada|10_-16,random place on Earth
+WR_0826,-24.1981,134.6044,0,world,Australia,Australia|-5_27,random place on Earth
+WR_0827,-28.6019,126.7606,0,world,Australia,Australia|-6_25,random place on Earth
+WR_0828,-43.0403,-68.8955,0,world,Argentina,Argentina|-9_-14,random place on Earth
+WR_0829,49.4315,40.7567,0,world,Russia,Russia|10_8,random place on Earth
+WR_0830,31.307,0.6352,0,world,Algeria,Algeria|6_0,random place on Earth
+WR_0831,-27.6193,149.0261,0,world,Australia,Australia|-6_30,random place on Earth
+WR_0832,32.1426,76.3448,0,world,India,India|6_15,random place on Earth
+WR_0833,31.5173,105.9878,0,world,China,China|6_21,random place on Earth
+WR_0834,-22.2017,121.7925,0,world,Australia,Australia|-4_24,random place on Earth
+WR_0835,22.9028,45.8635,0,world,Saudi Arabia,Saudi Arabia|5_9,random place on Earth
+WR_0836,10.5595,-10.4465,0,world,Guinea,Guinea|2_-2,random place on Earth
+WR_0837,32.4144,82.8018,0,world,China,China|6_17,random place on Earth
+WR_0838,21.8758,84.081,0,world,India,India|4_17,random place on Earth
+WR_0839,0.6816,-66.1999,0,world,Brazil,Brazil|0_-13,random place on Earth
+WR_0840,26.8229,60.8376,0,world,Iran,Iran|5_12,random place on Earth
+WR_0841,-7.9898,-54.521,0,world,Brazil,Brazil|-2_-11,random place on Earth
+WR_0842,58.6627,15.9547,0,world,Sweden,Sweden|12_3,random place on Earth
+WR_0843,7.4117,39.8018,0,world,Ethiopia,Ethiopia|1_8,random place on Earth
+WR_0844,35.0879,54.4433,0,world,Iran,Iran|7_11,random place on Earth
+WR_0845,32.081,100.153,0,world,China,China|6_20,random place on Earth
+WR_0846,0.2718,-68.2844,0,world,Brazil,Brazil|0_-14,random place on Earth
+WR_0847,3.8601,47.1572,0,world,Somalia,Somalia|1_9,random place on Earth
+WR_0848,60.5474,113.9697,0,world,Russia,Russia|12_23,random place on Earth
+WR_0849,43.0625,71.7059,0,world,Kazakhstan,Kazakhstan|9_14,random place on Earth
+WR_0850,25.8389,85.2794,0,world,India,India|5_17,random place on Earth
+WR_0851,-11.2255,35.2619,0,world,United Republic of Tanzania,United Republic of Tanzania|-2_7,random place on Earth
+WR_0852,10.048,78.4849,0,world,India,India|2_16,random place on Earth
+WR_0853,-11.6846,130.238,0,world,Australia,Australia|-2_26,random place on Earth
+WR_0854,71.6785,140.9767,0,world,Russia,Russia|14_28,random place on Earth
+WR_0855,26.4942,61.9234,0,world,Iran,Iran|5_12,random place on Earth
+WR_0856,-26.1541,-58.8182,0,world,Argentina,Argentina|-5_-12,random place on Earth
+WR_0857,-6.7823,-57.6883,0,world,Brazil,Brazil|-1_-12,random place on Earth
+WR_0858,60.9545,41.6476,0,world,Russia,Russia|12_8,random place on Earth
+WR_0859,52.6289,35.8818,0,world,Russia,Russia|11_7,random place on Earth
+WR_0860,24.2908,72.0083,0,world,India,India|5_14,random place on Earth
+WR_0861,66.4842,55.816,0,world,Russia,Russia|13_11,random place on Earth
+WR_0862,32.9114,35.8159,0,world,Israel,Israel|7_7,random place on Earth
+WR_0863,28.2607,20.3585,0,world,Libya,Libya|6_4,random place on Earth
+WR_0864,31.7089,24.031,0,world,Libya,Libya|6_5,random place on Earth
+WR_0865,13.1148,123.6128,0,world,Philippines,Philippines|3_25,random place on Earth
+WR_0866,25.4939,-104.9672,0,world,Mexico,Mexico|5_-21,random place on Earth
+WR_0867,52.6209,-121.0238,0,world,Canada,Canada|11_-24,random place on Earth
+WR_0868,18.2957,-89.0084,0,world,Mexico,Mexico|4_-18,random place on Earth
+WR_0869,10.7862,25.8151,0,world,Sudan,Sudan|2_5,random place on Earth
+WR_0870,34.8219,93.684,0,world,China,China|7_19,random place on Earth
+WR_0871,19.9237,47.2969,0,world,Saudi Arabia,Saudi Arabia|4_9,random place on Earth
+WR_0872,41.3732,54.7492,0,world,Turkmenistan,Turkmenistan|8_11,random place on Earth
+WR_0873,59.0624,92.7479,0,world,Russia,Russia|12_19,random place on Earth
+WR_0874,14.8728,-92.3338,0,world,Mexico,Mexico|3_-18,random place on Earth
+WR_0875,31.6255,83.1717,0,world,China,China|6_17,random place on Earth
+WR_0876,26.7329,11.396,0,world,Libya,Libya|5_2,random place on Earth
+WR_0877,20.0759,-99.2493,0,world,Mexico,Mexico|4_-20,random place on Earth
+WR_0878,6.9973,46.3081,0,world,Ethiopia,Ethiopia|1_9,random place on Earth
+WR_0879,21.8826,98.515,0,world,Myanmar,Myanmar|4_20,random place on Earth
+WR_0880,-7.8496,23.7901,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|-2_5,random place on Earth
+WR_0881,68.0874,124.0265,0,world,Russia,Russia|14_25,random place on Earth
+WR_0882,-1.9195,129.8453,0,world,Indonesia,Indonesia|0_26,random place on Earth
+WR_0883,-11.5171,-71.7263,0,world,Peru,Peru|-2_-14,random place on Earth
+WR_0884,45.1404,123.0617,0,world,China,China|9_25,random place on Earth
+WR_0885,60.8195,-107.1127,0,world,Canada,Canada|12_-21,random place on Earth
+WR_0886,-26.7094,119.8271,0,world,Australia,Australia|-5_24,random place on Earth
+WR_0887,21.8751,83.8157,0,world,India,India|4_17,random place on Earth
+WR_0888,4.4879,6.3233,0,world,Nigeria,Nigeria|1_1,random place on Earth
+WR_0889,8.8597,-67.4941,0,world,Venezuela,Venezuela|2_-13,random place on Earth
+WR_0890,17.2278,19.7543,0,world,Chad,Chad|3_4,random place on Earth
+WR_0891,67.4848,95.7543,0,world,Russia,Russia|13_19,random place on Earth
+WR_0892,15.3295,78.6415,0,world,India,India|3_16,random place on Earth
+WR_0893,20.3777,-105.6068,0,world,Mexico,Mexico|4_-21,random place on Earth
+WR_0894,43.5998,52.8604,0,world,Kazakhstan,Kazakhstan|9_11,random place on Earth
+WR_0895,-7.1877,109.0973,0,world,Indonesia,Indonesia|-1_22,random place on Earth
+WR_0896,60.3861,55.3856,0,world,Russia,Russia|12_11,random place on Earth
+WR_0897,24.299,34.3565,0,world,Egypt,Egypt|5_7,random place on Earth
+WR_0898,-14.4057,38.7766,0,world,Mozambique,Mozambique|-3_8,random place on Earth
+WR_0899,38.0354,-106.396,0,world,United States of America,United States of America|8_-21,random place on Earth
+WR_0900,18.9755,79.3576,0,world,India,India|4_16,random place on Earth
+WR_0901,-12.4571,40.1733,0,world,Mozambique,Mozambique|-2_8,random place on Earth
+WR_0902,59.2701,115.1801,0,world,Russia,Russia|12_23,random place on Earth
+WR_0903,15.3912,31.6238,0,world,Sudan,Sudan|3_6,random place on Earth
+WR_0904,54.0862,9.2712,0,world,Germany,Germany|11_2,random place on Earth
+WR_0905,-8.7569,-70.1062,0,world,Brazil,Brazil|-2_-14,random place on Earth
+WR_0906,-38.0156,144.1775,0,world,Australia,Australia|-8_29,random place on Earth
+WR_0907,58.6654,-136.8396,0,world,United States of America,United States of America|12_-27,random place on Earth
+WR_0908,9.5159,2.6895,0,world,Benin,Benin|2_1,random place on Earth
+WR_0909,18.0251,29.6863,0,world,Sudan,Sudan|4_6,random place on Earth
+WR_0910,-33.5839,143.6888,0,world,Australia,Australia|-7_29,random place on Earth
+WR_0911,16.4864,101.6475,0,world,Thailand,Thailand|3_20,random place on Earth
+WR_0912,41.472,72.5168,0,world,Kyrgyzstan,Kyrgyzstan|8_15,random place on Earth
+WR_0913,30.8417,28.6345,0,world,Egypt,Egypt|6_6,random place on Earth
+WR_0914,12.9025,-13.4464,0,world,Senegal,Senegal|3_-3,random place on Earth
+WR_0915,58.6254,-106.8719,0,world,Canada,Canada|12_-21,random place on Earth
+WR_0916,-31.0083,141.2625,0,world,Australia,Australia|-6_28,random place on Earth
+WR_0917,-35.8878,149.7223,0,world,Australia,Australia|-7_30,random place on Earth
+WR_0918,39.5387,-105.0719,0,world,United States of America,United States of America|8_-21,random place on Earth
+WR_0919,32.9944,6.0519,0,world,Algeria,Algeria|7_1,random place on Earth
+WR_0920,10.6958,33.8216,0,world,Sudan,Sudan|2_7,random place on Earth
+WR_0921,64.1333,-72.4164,0,world,Canada,Canada|13_-14,random place on Earth
+WR_0922,-36.6301,142.9352,0,world,Australia,Australia|-7_29,random place on Earth
+WR_0923,-10.2728,-56.3236,0,world,Brazil,Brazil|-2_-11,random place on Earth
+WR_0924,24.1559,48.9066,0,world,Saudi Arabia,Saudi Arabia|5_10,random place on Earth
+WR_0925,52.8658,-94.0389,0,world,Canada,Canada|11_-19,random place on Earth
+WR_0926,24.0276,80.56,0,world,India,India|5_16,random place on Earth
+WR_0927,52.8368,24.4546,0,world,Belarus,Belarus|11_5,random place on Earth
+WR_0928,15.4094,35.4851,0,world,Sudan,Sudan|3_7,random place on Earth
+WR_0929,43.8232,57.8031,0,world,Uzbekistan,Uzbekistan|9_12,random place on Earth
+WR_0930,-31.9104,-70.1192,0,world,Argentina,Argentina|-6_-14,random place on Earth
+WR_0931,23.2778,35.1577,0,world,Egypt,Egypt|5_7,random place on Earth
+WR_0932,32.5128,22.6221,0,world,Libya,Libya|7_5,random place on Earth
+WR_0933,-5.7497,22.8257,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|-1_5,random place on Earth
+WR_0934,59.9308,71.5205,0,world,Russia,Russia|12_14,random place on Earth
+WR_0935,20.5808,8.6554,0,world,Niger,Niger|4_2,random place on Earth
+WR_0936,15.2281,-14.4286,0,world,Senegal,Senegal|3_-3,random place on Earth
+WR_0937,14.9368,-14.1472,0,world,Senegal,Senegal|3_-3,random place on Earth
+WR_0938,45.1375,88.2356,0,world,China,China|9_18,random place on Earth
+WR_0939,-19.6325,-60.1593,0,world,Paraguay,Paraguay|-4_-12,random place on Earth
+WR_0940,64.3996,-115.8852,0,world,Canada,Canada|13_-23,random place on Earth
+WR_0941,25.668,-107.4405,0,world,Mexico,Mexico|5_-21,random place on Earth
+WR_0942,0.5706,20.916,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|0_4,random place on Earth
+WR_0943,22.6196,81.7378,0,world,India,India|5_16,random place on Earth
+WR_0944,54.2818,126.9247,0,world,Russia,Russia|11_25,random place on Earth
+WR_0945,5.5441,21.0689,0,world,Central African Republic,Central African Republic|1_4,random place on Earth
+WR_0946,-19.4651,-40.5055,0,world,Brazil,Brazil|-4_-8,random place on Earth
+WR_0947,23.7484,83.5319,0,world,India,India|5_17,random place on Earth
+WR_0948,26.3011,76.0089,0,world,India,India|5_15,random place on Earth
+WR_0949,63.6749,144.2396,0,world,Russia,Russia|13_29,random place on Earth
+WR_0950,56.2035,22.3891,0,world,Lithuania,Lithuania|11_4,random place on Earth
+WR_0951,-26.482,15.2924,0,world,Namibia,Namibia|-5_3,random place on Earth
+WR_0952,43.2792,64.1033,0,world,Uzbekistan,Uzbekistan|9_13,random place on Earth
+WR_0953,63.8238,152.1509,0,world,Russia,Russia|13_30,random place on Earth
+WR_0954,49.8065,10.3357,0,world,Germany,Germany|10_2,random place on Earth
+WR_0955,21.2327,2.0548,0,world,Algeria,Algeria|4_0,random place on Earth
+WR_0956,8.793,24.2991,0,world,South Sudan,South Sudan|2_5,random place on Earth
+WR_0957,43.1888,-84.964,0,world,United States of America,United States of America|9_-17,random place on Earth
+WR_0958,53.8457,48.959,0,world,Russia,Russia|11_10,random place on Earth
+WR_0959,-4.1008,-76.8527,0,world,Peru,Peru|-1_-15,random place on Earth
+WR_0960,38.0733,-122.1638,0,world,United States of America,United States of America|8_-24,random place on Earth
+WR_0961,46.8052,-81.3948,0,world,Canada,Canada|9_-16,random place on Earth
+WR_0962,-16.2608,167.5929,0,world,Vanuatu,Vanuatu|-3_34,random place on Earth
+WR_0963,2.8611,35.315,0,world,Kenya,Kenya|1_7,random place on Earth
+WR_0964,-20.7113,31.0754,0,world,Zimbabwe,Zimbabwe|-4_6,random place on Earth
+WR_0965,20.6601,99.5234,0,world,Myanmar,Myanmar|4_20,random place on Earth
+WR_0966,-21.3768,31.6023,0,world,Zimbabwe,Zimbabwe|-4_6,random place on Earth
+WR_0967,6.9204,-73.6914,0,world,Colombia,Colombia|1_-15,random place on Earth
+WR_0968,19.1006,101.5858,0,world,Laos,Laos|4_20,random place on Earth
+WR_0969,26.432,20.1081,0,world,Libya,Libya|5_4,random place on Earth
+WR_0970,58.274,126.1852,0,world,Russia,Russia|12_25,random place on Earth
+WR_0971,16.3416,77.4685,0,world,India,India|3_15,random place on Earth
+WR_0972,-3.5942,-43.9479,0,world,Brazil,Brazil|-1_-9,random place on Earth
+WR_0973,-2.2406,18.9328,0,world,Democratic Republic of the Congo,Democratic Republic of the Congo|0_4,random place on Earth
+WR_0974,47.8102,93.4338,0,world,Mongolia,Mongolia|10_19,random place on Earth
+WR_0975,35.8195,0.2295,0,world,Algeria,Algeria|7_0,random place on Earth
+WR_0976,11.9222,-13.3803,0,world,Guinea,Guinea|2_-3,random place on Earth
+WR_0977,17.872,75.5973,0,world,India,India|4_15,random place on Earth
+WR_0978,39.1563,99.9402,0,world,China,China|8_20,random place on Earth
+WR_0979,5.329,15.6934,0,world,Central African Republic,Central African Republic|1_3,random place on Earth
+WR_0980,56.2343,-113.1139,0,world,Canada,Canada|11_-23,random place on Earth
+WR_0981,-23.577,20.9812,0,world,Botswana,Botswana|-5_4,random place on Earth
+WR_0982,30.0611,21.2528,0,world,Libya,Libya|6_4,random place on Earth
+WR_0983,19.3594,-101.3913,0,world,Mexico,Mexico|4_-20,random place on Earth
+WR_0984,16.7514,96.3943,0,world,Myanmar,Myanmar|3_19,random place on Earth
+WR_0985,45.8647,108.4352,0,world,Mongolia,Mongolia|9_22,random place on Earth
+WR_0986,28.0212,18.5161,0,world,Libya,Libya|6_4,random place on Earth
+WR_0987,30.9402,100.8042,0,world,China,China|6_20,random place on Earth
+WR_0988,60.7355,33.3108,0,world,Russia,Russia|12_7,random place on Earth
+WR_0989,18.4026,12.7234,0,world,Niger,Niger|4_3,random place on Earth
+WR_0990,-11.8609,-76.3468,0,world,Peru,Peru|-2_-15,random place on Earth
+WR_0991,-11.4129,-53.5005,0,world,Brazil,Brazil|-2_-11,random place on Earth
+WR_0992,42.8615,0.7351,0,world,France,France|9_0,random place on Earth
+WR_0993,-49.2072,-72.9158,0,world,Argentina,Argentina|-10_-15,random place on Earth
+WR_0994,10.083,22.6618,0,world,Central African Republic,Central African Republic|2_5,random place on Earth
+WR_0995,64.2022,-155.8758,0,world,United States of America,United States of America|13_-31,random place on Earth
+WR_0996,-25.5881,-65.3918,0,world,Argentina,Argentina|-5_-13,random place on Earth
+WR_0997,-26.3068,24.8042,0,world,South Africa,South Africa|-5_5,random place on Earth
+WR_0998,23.6402,32.3087,0,world,Egypt,Egypt|5_6,random place on Earth
+WR_0999,34.4417,8.2857,0,world,Tunisia,Tunisia|7_2,random place on Earth

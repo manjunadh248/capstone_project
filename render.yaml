@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: manganese-exploration-platform
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"

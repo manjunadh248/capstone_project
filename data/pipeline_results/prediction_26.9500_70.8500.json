@@ -1,0 +1,22 @@
+{
+  "lat": 26.95,
+  "lon": 70.85,
+  "mn_probability": 0.0684,
+  "verdict": "Unlikely \u2013 no significant Mn signal",
+  "estimated_grade": "<15 % Mn    \u2013 Sub-grade or no Mn signal detected",
+  "geology_class": "sedimentary",
+  "step_scores": {
+    "SAM (spectral angle)": 0.8618,
+    "SAM angle (degrees)": 12.44,
+    "CEM (matched filter)": 1.485832,
+    "Band Ratios (logistic)": 0.2553,
+    "PCA (logistic)": 0.3257,
+    "Geology LR": 0.747,
+    "HGB (all features)": 0.019
+  },
+  "evidence": [
+    "No single strong evidence; combined model score drives prediction"
+  ],
+  "site_name": "Thar Desert Jaisalmer (should be Unlikely)",
+  "note": "Satellite fetch unavailable \u2013 features proxied from nearest training site"
+}

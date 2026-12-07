@@ -1,0 +1,32 @@
+{
+ "purpose": "Manual location checks for USGS MRDS manganese records where the automatic state check is not enough. Each entry states the evidence. 'conflict' = never offered as a pick; 'verified_manual' = the point is right although the MRDS state field is wrong.",
+ "corrections": [
+  {"id": "10003846", "name": "Garbham", "location_status": "conflict",
+   "reason": "Point lies in Palnadu district (16.61N 79.59E). Garbham village (Merakamudidam mandal) is in Vizianagaram district at about 18.37N 83.45E, ~400 km away. The same deposit is listed correctly under MRDS 10304411 'Kodur, Garbham, and Perapi Mines'.",
+   "sources": ["https://en.wikipedia.org/wiki/Garbham", "https://ibm.gov.in/writereaddata/files/05212018102409GARBHAM%20MINE.pdf"]},
+  {"id": "10182655", "name": "Sandur Mines", "location_status": "conflict",
+   "reason": "Point lies in Sri Potti Sriramulu Nellore district, Andhra Pradesh. Sandur is a town in Ballari district, Karnataka; the Sandur manganese belt is listed separately (MRDS 10003868).",
+   "sources": ["https://en.wikipedia.org/wiki/Sandur"]},
+  {"id": "10183644", "name": "Balapur Hamesha Mine", "location_status": "conflict",
+   "reason": "Point lies in Buldhana district. IBM records place Balapur Hamesha village in Tumsar taluka, Bhandara district (MOIL Dongri Buzurg mine); MRDS 10081079 'Balapur/Hamesha' has the correct position.",
+   "sources": ["https://ibm.gov.in/writereaddata/files/06032020132550DB%20L1%2008012020.pdf"]},
+  {"id": "10003832", "name": "Adilabad", "location_status": "conflict",
+   "reason": "Point (22.88286N 79.61656E, Narsinghpur district, MP) is identical to MRDS 10021434 'Balaghat Mine' - a shared placeholder coordinate. Adilabad is a district of Telangana, ~360 km south.",
+   "sources": ["https://en.wikipedia.org/wiki/Adilabad_district"]},
+  {"id": "10021434", "name": "Balaghat Mine", "location_status": "conflict",
+   "reason": "Point (22.88286N 79.61656E) is in Narsinghpur district, not Balaghat, and is identical to MRDS 10003832 'Adilabad' - a shared placeholder coordinate. The Balaghat (Bharweli) mine is listed correctly under MRDS 10003837.",
+   "sources": ["https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003837"]},
+  {"id": "10159518", "name": "Kanavehalli Group Deposits", "location_status": "verified_manual",
+   "reason": "MRDS names Andhra Pradesh (Bellary district belonged to Madras State until 1953), but the Kanavehalli deposits are in the Sandur schist belt, Ballari district, Karnataka, where the point lies. The point (15.0801N 76.5504E) is the Sandur town / belt reference shared by MRDS 10231115 and 10279611, not an individual mine position.",
+   "sources": ["https://en.wikipedia.org/wiki/Sandur"]},
+  {"id": "10231115", "name": "Kumaraswami", "location_status": "verified_manual",
+   "reason": "MRDS names Andhra Pradesh (historical Bellary district), but Kumaraswamy hill is in the Sandur range, Ballari district, Karnataka, where the point lies. Belt-level point shared with MRDS 10159518 and 10279611.",
+   "sources": ["https://en.wikipedia.org/wiki/Sandur"]},
+  {"id": "10279611", "name": "Ramandrug Group Deposits", "location_status": "verified_manual",
+   "reason": "MRDS names Andhra Pradesh (historical Bellary district), but Ramandurg is in the Sandur hills, Ballari district, Karnataka, where the point lies. Belt-level point shared with MRDS 10159518 and 10231115.",
+   "sources": ["https://en.wikipedia.org/wiki/Sandur"]},
+  {"id": "10159238", "name": "Tirodi", "location_status": "verified_manual",
+   "reason": "MRDS names Maharashtra, but Tirodi (MOIL Tirodi mine) is in Katangi tehsil, Balaghat district, Madhya Pradesh - exactly where the point lies.",
+   "sources": ["https://en.wikipedia.org/wiki/Tirodi"]}
+ ]
+}

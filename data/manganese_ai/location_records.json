@@ -1,0 +1,4386 @@
+[
+  {
+    "prediction_id": "PRED_20261207_144234_c5adec",
+    "created_at": "2026-12-07T14:42:34.799624+00:00",
+    "site_name": "Public URL Test",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.848,
+    "lon": 80.226,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 5.6 km)",
+    "recorded_nearby": "Hirapur (1.7 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_144234_c5adec/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_144234_c5adec/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_144234_c5adec"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_115419_cbe0e4",
+    "created_at": "2026-12-07T11:54:20.674150+00:00",
+    "site_name": "Punjab, India (31.3254\u00b0, 75.5549\u00b0)",
+    "country": "India",
+    "state": "Punjab",
+    "region_scope": "India",
+    "lat": 31.3254,
+    "lon": 75.5549,
+    "radius_km": 1.5,
+    "status": "LOW_PROSPECTIVITY",
+    "manganese_present": "No (Low Prospectivity)",
+    "calibrated_probability": 0.22,
+    "estimated_grade_range": "<15 % Mn (Background crustal concentration)",
+    "confidence": 0.82,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "6/6 models indicate low prospectivity",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.1462,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.0866,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Low Prospectivity \u2013 Absence of diagnostic manganese oxide absorption (dark oxide index = 0.079, ferric iron = 1.40). Spectral response consistent with agricultural soil or country rock.",
+    "geology_formation": "Mapped lithology: sedimentary (Macrostrat world geological units)",
+    "lithology_class": "sedimentary",
+    "lithology_favorability_lr": 0.75,
+    "data_source": "Scanned Sentinel-2 + DEM Area (AREA_UP_31p3285N_75p5708E_3km_20261119090837, 1.5 km)",
+    "recorded_nearby": null,
+    "key_metrics": {
+      "oxide_dark_index": 0.079,
+      "ferric_iron": 1.398,
+      "albedo": 0.1241,
+      "ndvi": 0.169,
+      "slope_deg": 1.1,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8741,
+      "cem_detection_score": 0.7881
+    },
+    "spectral_evidence": [
+      "High SAM similarity (87.4%, angle 11.3\u00b0): tight match to Sausar braunite ore"
+    ],
+    "geological_evidence": [
+      "Elevated lineament density (0.18): prominent fault/fracture structural control"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_115419_cbe0e4/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_115419_cbe0e4/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_115419_cbe0e4"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_110514_f79a15",
+    "created_at": "2026-12-07T11:05:14.426594+00:00",
+    "site_name": "chitrakoot",
+    "country": "India",
+    "state": "Uttar Pradesh",
+    "region_scope": "India",
+    "lat": 25.2267,
+    "lon": 80.8594,
+    "radius_km": 3.0,
+    "status": "UNCERTAIN",
+    "manganese_present": "Uncertain (Masked)",
+    "calibrated_probability": 0.1785,
+    "estimated_grade_range": "<15 % Mn (Background crustal concentration)",
+    "confidence": 0.45,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (0 positive, 0 negative, 6 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.1785,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.1737,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.0341,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3373,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3258,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.1444,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Uncertain / Surface Masked \u2013 Dense vegetative cover (NDVI = 0.62) obscures bedrock mineral outcrop from optical satellite sensors. Field exploration required.",
+    "geology_formation": "Mapped lithology: sedimentary (Macrostrat world geological units)",
+    "lithology_class": "sedimentary",
+    "lithology_favorability_lr": 0.75,
+    "data_source": "Downloaded Image Package (chitrakoot)",
+    "recorded_nearby": null,
+    "key_metrics": {
+      "oxide_dark_index": 0.1979,
+      "ferric_iron": 1.557,
+      "albedo": 0.1322,
+      "ndvi": 0.621,
+      "slope_deg": 0.7,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8574,
+      "cem_detection_score": 0.9418
+    },
+    "spectral_evidence": [
+      "Multi-band spectral envelope matches trained baseline"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_110514_f79a15/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_110514_f79a15/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_110514_f79a15"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_110503_acff6b",
+    "created_at": "2026-12-07T11:05:03.510733+00:00",
+    "site_name": "chitrakoot",
+    "country": "India",
+    "state": "Uttar Pradesh",
+    "region_scope": "India",
+    "lat": 25.2267,
+    "lon": 80.8594,
+    "radius_km": 3.0,
+    "status": "UNCERTAIN",
+    "manganese_present": "Uncertain (Masked)",
+    "calibrated_probability": 0.1785,
+    "estimated_grade_range": "<15 % Mn (Background crustal concentration)",
+    "confidence": 0.45,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (0 positive, 0 negative, 6 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.1785,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.1737,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.0341,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3373,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3258,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.1444,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain (Masked)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Uncertain / Surface Masked \u2013 Dense vegetative cover (NDVI = 0.62) obscures bedrock mineral outcrop from optical satellite sensors. Field exploration required.",
+    "geology_formation": "Mapped lithology: sedimentary (Macrostrat world geological units)",
+    "lithology_class": "sedimentary",
+    "lithology_favorability_lr": 0.75,
+    "data_source": "Downloaded Image Package (chitrakoot)",
+    "recorded_nearby": null,
+    "key_metrics": {
+      "oxide_dark_index": 0.1979,
+      "ferric_iron": 1.557,
+      "albedo": 0.1322,
+      "ndvi": 0.621,
+      "slope_deg": 0.7,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8574,
+      "cem_detection_score": 0.9418
+    },
+    "spectral_evidence": [
+      "Multi-band spectral envelope matches trained baseline"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_110503_acff6b/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_110503_acff6b/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_110503_acff6b"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_065532_e591cd",
+    "created_at": "2026-12-07T06:55:32.920927+00:00",
+    "site_name": "Madhya Pradesh, India (21.9505\u00b0, 80.6067\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.9505,
+    "lon": 80.6067,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8944,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9254,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3689,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3595,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.4009,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Ukwa mine, Balaghat, 14.5 km)",
+    "recorded_nearby": "Nearest recorded: Baihar (11.7 km away)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1665,
+      "ferric_iron": 1.696,
+      "albedo": 0.1657,
+      "ndvi": 0.328,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9338,
+      "cem_detection_score": 1.1209
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.70): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.166): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.14): unmasked mineralized rock outcrop",
+      "High SAM similarity (93.4%, angle 6.0\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.121): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_065532_e591cd/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_065532_e591cd/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_065532_e591cd"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_065426_835c26",
+    "created_at": "2026-12-07T06:54:27.205014+00:00",
+    "site_name": "Madhya Pradesh, India (21.9374\u00b0, 80.5373\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.9374,
+    "lon": 80.5373,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8944,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9254,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3689,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3595,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.4009,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Ukwa mine, Balaghat, 7.9 km)",
+    "recorded_nearby": "Samnapur (6.4 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1665,
+      "ferric_iron": 1.696,
+      "albedo": 0.1657,
+      "ndvi": 0.328,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9338,
+      "cem_detection_score": 1.1209
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.70): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.166): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.14): unmasked mineralized rock outcrop",
+      "High SAM similarity (93.4%, angle 6.0\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.121): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_065426_835c26/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_065426_835c26/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_065426_835c26"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_065416_0ee652",
+    "created_at": "2026-12-07T06:54:16.901447+00:00",
+    "site_name": "Madhya Pradesh, India (21.9813\u00b0, 80.5003\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.9813,
+    "lon": 80.5003,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8944,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9254,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3689,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3595,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.4009,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Ukwa mine, Balaghat, 3.8 km)",
+    "recorded_nearby": "Samnapur (2.4 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1665,
+      "ferric_iron": 1.696,
+      "albedo": 0.1657,
+      "ndvi": 0.328,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9338,
+      "cem_detection_score": 1.1209
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.70): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.166): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.14): unmasked mineralized rock outcrop",
+      "High SAM similarity (93.4%, angle 6.0\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.121): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_065416_0ee652/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_065416_0ee652/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_065416_0ee652"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_065413_ed28df",
+    "created_at": "2026-12-07T06:54:14.518626+00:00",
+    "site_name": "Madhya Pradesh, India (21.8619\u00b0, 80.4553\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.8619,
+    "lon": 80.4553,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8944,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9254,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3689,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3595,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.4009,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Ukwa mine, Balaghat, 11.6 km)",
+    "recorded_nearby": "Kot Pahar (5.8 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1665,
+      "ferric_iron": 1.696,
+      "albedo": 0.1657,
+      "ndvi": 0.328,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9338,
+      "cem_detection_score": 1.1209
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.70): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.166): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.14): unmasked mineralized rock outcrop",
+      "High SAM similarity (93.4%, angle 6.0\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.121): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_065413_ed28df/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_065413_ed28df/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_065413_ed28df"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_065412_ca7b1f",
+    "created_at": "2026-12-07T06:54:12.788704+00:00",
+    "site_name": "Madhya Pradesh, India (21.8784\u00b0, 80.4096\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.8784,
+    "lon": 80.4096,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8944,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9254,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3689,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3595,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.4009,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Ukwa mine, Balaghat, 11.4 km)",
+    "recorded_nearby": "Kot Pahar (1.4 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1665,
+      "ferric_iron": 1.696,
+      "albedo": 0.1657,
+      "ndvi": 0.328,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9338,
+      "cem_detection_score": 1.1209
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.70): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.166): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.14): unmasked mineralized rock outcrop",
+      "High SAM similarity (93.4%, angle 6.0\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.121): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_065412_ca7b1f/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_065412_ca7b1f/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_065412_ca7b1f"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_065410_a36a5a",
+    "created_at": "2026-12-07T06:54:11.210607+00:00",
+    "site_name": "Madhya Pradesh, India (21.8998\u00b0, 80.3660\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.8998,
+    "lon": 80.366,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8944,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9254,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3689,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3595,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.4009,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Ukwa mine, Balaghat, 12.8 km)",
+    "recorded_nearby": "Kanatola (3.2 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1665,
+      "ferric_iron": 1.696,
+      "albedo": 0.1657,
+      "ndvi": 0.328,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9338,
+      "cem_detection_score": 1.1209
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.70): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.166): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.14): unmasked mineralized rock outcrop",
+      "High SAM similarity (93.4%, angle 6.0\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.121): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_065410_a36a5a/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_065410_a36a5a/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_065410_a36a5a"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_065408_d346d8",
+    "created_at": "2026-12-07T06:54:09.149173+00:00",
+    "site_name": "Madhya Pradesh, India (21.9116\u00b0, 80.2695\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.9116,
+    "lon": 80.2695,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 13.8 km)",
+    "recorded_nearby": "Jamunjhola (3.5 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_065408_d346d8/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_065408_d346d8/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_065408_d346d8"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_065406_22960f",
+    "created_at": "2026-12-07T06:54:06.684122+00:00",
+    "site_name": "Madhya Pradesh, India (21.9281\u00b0, 80.3104\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.9281,
+    "lon": 80.3104,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8944,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9254,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3689,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3595,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.4009,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Ukwa mine, Balaghat, 16.7 km)",
+    "recorded_nearby": "Talabori (2.5 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1665,
+      "ferric_iron": 1.696,
+      "albedo": 0.1657,
+      "ndvi": 0.328,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9338,
+      "cem_detection_score": 1.1209
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.70): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.166): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.14): unmasked mineralized rock outcrop",
+      "High SAM similarity (93.4%, angle 6.0\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.121): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_065406_22960f/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_065406_22960f/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_065406_22960f"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_065106_fe32a3",
+    "created_at": "2026-12-07T06:51:08.522985+00:00",
+    "site_name": "Madhya Pradesh, India (21.7901\u00b0, 79.4971\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.7901,
+    "lon": 79.4971,
+    "radius_km": 1.5,
+    "status": "UNCERTAIN",
+    "manganese_present": "Uncertain",
+    "calibrated_probability": 0.3791,
+    "estimated_grade_range": "<15 % Mn (Background crustal concentration)",
+    "confidence": 0.5,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "4/6 models indicate low prospectivity",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.3791,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.2639,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3189,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.0698,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.2059,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Uncertain / Insufficient Evidence \u2013 Conflicting spectral or geological signals detected. Field inspection required.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Regional background analog (birupura, 248 km away; no Mn recorded locally)",
+    "recorded_nearby": "Nearest recorded: Tirodi (28.8 km away)",
+    "key_metrics": {
+      "oxide_dark_index": 0.2486,
+      "ferric_iron": 2.084,
+      "albedo": 0.1406,
+      "ndvi": 0.339,
+      "slope_deg": 6.8,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8857,
+      "cem_detection_score": 0.9726
+    },
+    "spectral_evidence": [
+      "High SAM similarity (88.6%, angle 10.3\u00b0): tight match to Sausar braunite ore"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_065106_fe32a3/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_065106_fe32a3/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_065106_fe32a3"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_064739_fc57e7",
+    "created_at": "2026-12-07T06:47:40.216595+00:00",
+    "site_name": "Madhya Pradesh, India (21.8300\u00b0, 80.2218\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.83,
+    "lon": 80.2218,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 4.2 km)",
+    "recorded_nearby": "Bharweli (1.3 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_064739_fc57e7/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_064739_fc57e7/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_064739_fc57e7"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_064737_1723e3",
+    "created_at": "2026-12-07T06:47:38.260186+00:00",
+    "site_name": "Madhya Pradesh, India (21.8380\u00b0, 80.2201\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.838,
+    "lon": 80.2201,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 4.5 km)",
+    "recorded_nearby": "Bharweli (1.5 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_064737_1723e3/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_064737_1723e3/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_064737_1723e3"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_064100_5abcff",
+    "created_at": "2026-12-07T06:41:00.764800+00:00",
+    "site_name": "Madhya Pradesh, India (21.8309\u00b0, 80.1346\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.8309,
+    "lon": 80.1346,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 5.3 km)",
+    "recorded_nearby": "Behrai (2.1 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_064100_5abcff/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_064100_5abcff/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_064100_5abcff"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_064017_96f758",
+    "created_at": "2026-12-07T06:40:17.510530+00:00",
+    "site_name": "Madhya Pradesh, India (21.8513\u00b0, 80.2414\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.8513,
+    "lon": 80.2414,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 7.1 km)",
+    "recorded_nearby": "At spot: Hirapur (Occurrence, USGS/GSI)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_064017_96f758/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_064017_96f758/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_064017_96f758"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_064013_737508",
+    "created_at": "2026-12-07T06:40:13.731414+00:00",
+    "site_name": "Madhya Pradesh, India (21.8527\u00b0, 80.2283\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.8527,
+    "lon": 80.2283,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 6.1 km)",
+    "recorded_nearby": "Hirapur (1.5 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_064013_737508/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_064013_737508/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_064013_737508"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063957_9575aa",
+    "created_at": "2026-12-07T06:39:57.468344+00:00",
+    "site_name": "Madhya Pradesh, India (21.8873\u00b0, 80.2428\u00b0)",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.8873,
+    "lon": 80.2428,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 10.0 km)",
+    "recorded_nearby": "Peli (3.4 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063957_9575aa/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063957_9575aa/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063957_9575aa"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063450_118c4e",
+    "created_at": "2026-12-07T06:34:50.921817+00:00",
+    "site_name": "Punjab Click",
+    "country": "India",
+    "state": "Punjab",
+    "region_scope": "India",
+    "lat": 30.9,
+    "lon": 75.85,
+    "radius_km": 1.5,
+    "status": "LOW_PROSPECTIVITY",
+    "manganese_present": "No (Low Prospectivity)",
+    "calibrated_probability": 0.22,
+    "estimated_grade_range": "<15 % Mn (Background crustal concentration)",
+    "confidence": 0.82,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "6/6 models indicate low prospectivity",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Low Prospectivity \u2013 Absence of diagnostic manganese oxide absorption (dark oxide index = 0.090, ferric iron = 1.23). Spectral response consistent with agricultural soil or country rock.",
+    "geology_formation": "Mapped lithology: sedimentary (Macrostrat world geological units)",
+    "lithology_class": "sedimentary",
+    "lithology_favorability_lr": 0.75,
+    "data_source": "Scanned Sentinel-2 + DEM Area (AREA_30p9000N_75p8500E_3km, 0.0 km)",
+    "recorded_nearby": null,
+    "key_metrics": {
+      "oxide_dark_index": 0.0905,
+      "ferric_iron": 1.231,
+      "albedo": 0.1218,
+      "ndvi": 0.248,
+      "slope_deg": 1.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8841,
+      "cem_detection_score": 0.7747
+    },
+    "spectral_evidence": [
+      "High SAM similarity (88.4%, angle 10.4\u00b0): tight match to Sausar braunite ore"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063450_118c4e/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063450_118c4e/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063450_118c4e"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063450_4022df",
+    "created_at": "2026-12-07T06:34:50.481866+00:00",
+    "site_name": "Minas Gerais Brazil Click",
+    "country": "Brazil",
+    "state": "Minas Gerais",
+    "region_scope": "Global",
+    "lat": -20.15,
+    "lon": -43.95,
+    "radius_km": 1.5,
+    "status": "UNCERTAIN",
+    "manganese_present": "Uncertain",
+    "calibrated_probability": 0.4757,
+    "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)",
+    "confidence": 0.5,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (2 positive, 0 negative, 4 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.4757,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.4192,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.362,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3953,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      }
+    ],
+    "verdict": "Uncertain / Insufficient Evidence \u2013 Conflicting spectral or geological signals detected. Field inspection required.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (random ground, 6.7 km)",
+    "recorded_nearby": "Capitao Do Mato (4.0 km away, Producer)",
+    "key_metrics": {
+      "oxide_dark_index": 0.261,
+      "ferric_iron": 2.148,
+      "albedo": 0.1187,
+      "ndvi": 0.355,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8648,
+      "cem_detection_score": 0.8239
+    },
+    "spectral_evidence": [
+      "Multi-band spectral envelope matches trained baseline"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063450_4022df/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063450_4022df/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063450_4022df"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063447_23dc68",
+    "created_at": "2026-12-07T06:34:50.100994+00:00",
+    "site_name": "Mansar Click",
+    "country": "India",
+    "state": "Maharashtra",
+    "region_scope": "India",
+    "lat": 21.3995,
+    "lon": 79.2604,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "5/6 models detect potential manganese",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.7199,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.8073,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3359,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.829,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: metamorphic (Macrostrat world geological units)",
+    "lithology_class": "metamorphic",
+    "lithology_favorability_lr": 0.85,
+    "data_source": "Scanned Sentinel-2 + DEM Area (AREA_UP_21p3995N_79p2604E_2km_20261118072332, 0.0 km)",
+    "recorded_nearby": "At spot: Mansar Mine; Mansar Extension Dep (Producer, USGS/GSI)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1574,
+      "ferric_iron": 1.652,
+      "albedo": 0.188,
+      "ndvi": 0.257,
+      "slope_deg": 5.5,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9185,
+      "cem_detection_score": 1.2527
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.65): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.157): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.15): unmasked mineralized rock outcrop",
+      "High SAM similarity (91.9%, angle 7.3\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.253): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Elevated lineament density (0.31): prominent fault/fracture structural control"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063447_23dc68/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063447_23dc68/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063447_23dc68"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063229_cac393",
+    "created_at": "2026-12-07T06:32:29.466204+00:00",
+    "site_name": "Northern Cape, South Africa (-27.2500\u00b0, 22.9500\u00b0)",
+    "country": "South Africa",
+    "state": "Northern Cape",
+    "region_scope": "Global",
+    "lat": -27.25,
+    "lon": 22.95,
+    "radius_km": 1.5,
+    "status": "UNCERTAIN",
+    "manganese_present": "Uncertain",
+    "calibrated_probability": 0.6448,
+    "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)",
+    "confidence": 0.55,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (0 positive, 0 negative, 6 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.6448,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.801,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.8825,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3825,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4342,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.497,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Uncertain \u2013 Moderate anomalous indications, but insufficient oxide absorption strength for confident prospect identification.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Middleplaats, 9.4 km)",
+    "recorded_nearby": "Hotazel (4.1 km away, Past Producer)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1048,
+      "ferric_iron": 2.174,
+      "albedo": 0.1768,
+      "ndvi": 0.201,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8344,
+      "cem_detection_score": 1.1913
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (2.17): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.105): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.28): unmasked mineralized rock outcrop",
+      "Positive CEM matched-filter detection (1.191): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063229_cac393/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063229_cac393/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063229_cac393"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063228_894ea6",
+    "created_at": "2026-12-07T06:32:29.144344+00:00",
+    "site_name": "Bharweli Click Test",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.848,
+    "lon": 80.226,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 5.6 km)",
+    "recorded_nearby": "Hirapur (1.7 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063228_894ea6/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063228_894ea6/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063228_894ea6"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063228_e105c5",
+    "created_at": "2026-12-07T06:32:28.820922+00:00",
+    "site_name": "Mansar mine Nagpur",
+    "country": "India",
+    "state": "Maharashtra",
+    "region_scope": "India",
+    "lat": 21.3995,
+    "lon": 79.2604,
+    "radius_km": 2.0,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "4/6 models detect potential manganese",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.823,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.8507,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3807,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4676,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: metamorphic (Macrostrat world geological units)",
+    "lithology_class": "metamorphic",
+    "lithology_favorability_lr": 0.85,
+    "data_source": "Downloaded Image Package (Mansar_mine_Nagpur)",
+    "recorded_nearby": "At spot: Mansar Mine; Mansar Extension Dep (Producer, USGS/GSI)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1666,
+      "ferric_iron": 1.693,
+      "albedo": 0.1855,
+      "ndvi": 0.26,
+      "slope_deg": 5.6,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9202,
+      "cem_detection_score": 1.2399
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.69): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.167): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.16): unmasked mineralized rock outcrop",
+      "High SAM similarity (92.0%, angle 7.2\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.240): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Elevated lineament density (0.29): prominent fault/fracture structural control"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063228_e105c5/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063228_e105c5/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063228_e105c5"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063227_471822",
+    "created_at": "2026-12-07T06:32:28.358666+00:00",
+    "site_name": "Ukwa Test Prediction",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.97,
+    "lon": 80.47,
+    "radius_km": 1.5,
+    "status": "LOW_PROSPECTIVITY",
+    "manganese_present": "No (Low Prospectivity)",
+    "calibrated_probability": 0.3206,
+    "estimated_grade_range": "<15 % Mn (Background crustal concentration)",
+    "confidence": 0.68,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "4/6 models indicate low prospectivity",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.3206,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.299,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.077,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3232,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3991,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.4812,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Low Prospectivity \u2013 Surface and geological signatures are consistent with barren country rock or unmineralized terrain.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Scanned Sentinel-2 + DEM Area (AREA_21p9700N_80p4700E_3km, 0.0 km)",
+    "recorded_nearby": "At spot: Ukwa (Producer, USGS/GSI)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1981,
+      "ferric_iron": 1.708,
+      "albedo": 0.1375,
+      "ndvi": 0.42,
+      "slope_deg": 2.2,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9802,
+      "cem_detection_score": 0.9481
+    },
+    "spectral_evidence": [
+      "High SAM similarity (98.0%, angle 1.8\u00b0): tight match to Sausar braunite ore"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063227_471822/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063227_471822/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063227_471822"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063227_c7a7b8",
+    "created_at": "2026-12-07T06:32:27.715324+00:00",
+    "site_name": "Thar Desert Sand Dunes",
+    "country": "India",
+    "state": "Rajasthan",
+    "region_scope": "India",
+    "lat": 26.95,
+    "lon": 70.85,
+    "radius_km": 1.5,
+    "status": "LOW_PROSPECTIVITY",
+    "manganese_present": "No (Low Prospectivity)",
+    "calibrated_probability": 0.1167,
+    "estimated_grade_range": "<15 % Mn (Background crustal concentration)",
+    "confidence": 0.82,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "6/6 models indicate low prospectivity",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.1167,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.0282,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.0191,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Low Prospectivity \u2013 Absence of diagnostic manganese oxide absorption (dark oxide index = 0.085, ferric iron = 1.82). Spectral response consistent with agricultural soil or country rock.",
+    "geology_formation": "Mapped lithology: sedimentary (Macrostrat world geological units)",
+    "lithology_class": "sedimentary",
+    "lithology_favorability_lr": 0.75,
+    "data_source": "Scanned Sentinel-2 + DEM Area (AREA_26p9500N_70p8500E_3km, 0.0 km)",
+    "recorded_nearby": null,
+    "key_metrics": {
+      "oxide_dark_index": 0.0847,
+      "ferric_iron": 1.819,
+      "albedo": 0.2896,
+      "ndvi": 0.138,
+      "slope_deg": 1.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8756,
+      "cem_detection_score": 1.882
+    },
+    "spectral_evidence": [
+      "High SAM similarity (87.6%, angle 11.2\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.882): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [
+      "High albedo (0.29): inconsistent with dark manganese oxide minerals"
+    ],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063227_c7a7b8/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063227_c7a7b8/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063227_c7a7b8"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063223_12e312",
+    "created_at": "2026-12-07T06:32:27.010700+00:00",
+    "site_name": "Bharweli Mine Area",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.848,
+    "lon": 80.226,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 5.6 km)",
+    "recorded_nearby": "Hirapur (1.7 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063223_12e312/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063223_12e312/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063223_12e312"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063137_ac6d98",
+    "created_at": "2026-12-07T06:31:38.139317+00:00",
+    "site_name": "Punjab Click",
+    "country": "India",
+    "state": "Punjab",
+    "region_scope": "India",
+    "lat": 30.9,
+    "lon": 75.85,
+    "radius_km": 1.5,
+    "status": "UNCERTAIN",
+    "manganese_present": "Uncertain",
+    "calibrated_probability": 0.4883,
+    "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)",
+    "confidence": 0.5,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "5/6 models indicate low prospectivity",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.4883,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.2761,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3126,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3187,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.22,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Uncertain / Insufficient Evidence \u2013 Conflicting spectral or geological signals detected. Field inspection required.",
+    "geology_formation": "Mapped lithology: sedimentary (Macrostrat world geological units)",
+    "lithology_class": "sedimentary",
+    "lithology_favorability_lr": 0.75,
+    "data_source": "Scanned Sentinel-2 + DEM Area (AREA_30p9000N_75p8500E_3km, 0.0 km)",
+    "recorded_nearby": null,
+    "key_metrics": {
+      "oxide_dark_index": 0.0905,
+      "ferric_iron": 1.231,
+      "albedo": 0.1218,
+      "ndvi": 0.248,
+      "slope_deg": 1.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8841,
+      "cem_detection_score": 0.7747
+    },
+    "spectral_evidence": [
+      "High SAM similarity (88.4%, angle 10.4\u00b0): tight match to Sausar braunite ore"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063137_ac6d98/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063137_ac6d98/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063137_ac6d98"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063137_f82d74",
+    "created_at": "2026-12-07T06:31:37.583967+00:00",
+    "site_name": "Minas Gerais Brazil Click",
+    "country": "Brazil",
+    "state": "Minas Gerais",
+    "region_scope": "Global",
+    "lat": -20.15,
+    "lon": -43.95,
+    "radius_km": 1.5,
+    "status": "UNCERTAIN",
+    "manganese_present": "Uncertain",
+    "calibrated_probability": 0.4757,
+    "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)",
+    "confidence": 0.5,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (2 positive, 0 negative, 4 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.4757,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.4192,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.362,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3953,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      }
+    ],
+    "verdict": "Uncertain / Insufficient Evidence \u2013 Conflicting spectral or geological signals detected. Field inspection required.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (random ground, 6.7 km)",
+    "recorded_nearby": "Capitao Do Mato (4.0 km away, Producer)",
+    "key_metrics": {
+      "oxide_dark_index": 0.261,
+      "ferric_iron": 2.148,
+      "albedo": 0.1187,
+      "ndvi": 0.355,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8648,
+      "cem_detection_score": 0.8239
+    },
+    "spectral_evidence": [
+      "Multi-band spectral envelope matches trained baseline"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063137_f82d74/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063137_f82d74/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063137_f82d74"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_063134_d118d4",
+    "created_at": "2026-12-07T06:31:37.193915+00:00",
+    "site_name": "Mansar Click",
+    "country": "India",
+    "state": "Maharashtra",
+    "region_scope": "India",
+    "lat": 21.3995,
+    "lon": 79.2604,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "5/6 models detect potential manganese",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.7199,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.8073,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3359,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.829,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: metamorphic (Macrostrat world geological units)",
+    "lithology_class": "metamorphic",
+    "lithology_favorability_lr": 0.85,
+    "data_source": "Scanned Sentinel-2 + DEM Area (AREA_UP_21p3995N_79p2604E_2km_20261118072332, 0.0 km)",
+    "recorded_nearby": "At spot: Mansar Mine; Mansar Extension Dep (Producer, USGS/GSI)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1574,
+      "ferric_iron": 1.652,
+      "albedo": 0.188,
+      "ndvi": 0.257,
+      "slope_deg": 5.5,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9185,
+      "cem_detection_score": 1.2527
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.65): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.157): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.15): unmasked mineralized rock outcrop",
+      "High SAM similarity (91.9%, angle 7.3\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.253): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Elevated lineament density (0.31): prominent fault/fracture structural control"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_063134_d118d4/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_063134_d118d4/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_063134_d118d4"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_062558_8939ec",
+    "created_at": "2026-12-07T06:25:58.954497+00:00",
+    "site_name": "Northern Cape, South Africa (-27.2500\u00b0, 22.9500\u00b0)",
+    "country": "South Africa",
+    "state": "Northern Cape",
+    "region_scope": "Global",
+    "lat": -27.25,
+    "lon": 22.95,
+    "radius_km": 1.5,
+    "status": "UNCERTAIN",
+    "manganese_present": "Uncertain",
+    "calibrated_probability": 0.6448,
+    "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)",
+    "confidence": 0.55,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (0 positive, 0 negative, 6 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.6448,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.801,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.8825,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3825,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4342,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.497,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Uncertain \u2013 Moderate anomalous indications, but insufficient oxide absorption strength for confident prospect identification.",
+    "geology_formation": "Mapped lithology: unknown (Macrostrat world geological units)",
+    "lithology_class": "unknown",
+    "lithology_favorability_lr": 1.0,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Middleplaats, 9.4 km)",
+    "recorded_nearby": "Hotazel (4.1 km away, Past Producer)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1048,
+      "ferric_iron": 2.174,
+      "albedo": 0.1768,
+      "ndvi": 0.201,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8344,
+      "cem_detection_score": 1.1913
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (2.17): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.105): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.28): unmasked mineralized rock outcrop",
+      "Positive CEM matched-filter detection (1.191): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_062558_8939ec/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_062558_8939ec/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_062558_8939ec"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_062558_c13714",
+    "created_at": "2026-12-07T06:25:58.502122+00:00",
+    "site_name": "Bharweli Click Test",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.848,
+    "lon": 80.226,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 5.6 km)",
+    "recorded_nearby": "Hirapur (1.7 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_062558_c13714/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_062558_c13714/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_062558_c13714"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_062557_8a3ce3",
+    "created_at": "2026-12-07T06:25:58.064259+00:00",
+    "site_name": "Mansar mine Nagpur",
+    "country": "India",
+    "state": "Maharashtra",
+    "region_scope": "India",
+    "lat": 21.3995,
+    "lon": 79.2604,
+    "radius_km": 2.0,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "4/6 models detect potential manganese",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.823,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.8507,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3807,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4676,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: metamorphic (Macrostrat world geological units)",
+    "lithology_class": "metamorphic",
+    "lithology_favorability_lr": 0.85,
+    "data_source": "Downloaded Image Package (Mansar_mine_Nagpur)",
+    "recorded_nearby": "At spot: Mansar Mine; Mansar Extension Dep (Producer, USGS/GSI)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1666,
+      "ferric_iron": 1.693,
+      "albedo": 0.1855,
+      "ndvi": 0.26,
+      "slope_deg": 5.6,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9202,
+      "cem_detection_score": 1.2399
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.69): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.167): diagnostic visible-SWIR absorption slope",
+      "High bare-soil index (0.16): unmasked mineralized rock outcrop",
+      "High SAM similarity (92.0%, angle 7.2\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.240): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Elevated lineament density (0.29): prominent fault/fracture structural control"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_062557_8a3ce3/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_062557_8a3ce3/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_062557_8a3ce3"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_062556_ab5466",
+    "created_at": "2026-12-07T06:25:57.224204+00:00",
+    "site_name": "Ukwa Test Prediction",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.97,
+    "lon": 80.47,
+    "radius_km": 1.5,
+    "status": "LOW_PROSPECTIVITY",
+    "manganese_present": "No (Low Prospectivity)",
+    "calibrated_probability": 0.3206,
+    "estimated_grade_range": "<15 % Mn (Background crustal concentration)",
+    "confidence": 0.68,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "4/6 models indicate low prospectivity",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.3206,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.299,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.077,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3232,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.3991,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.4812,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      }
+    ],
+    "verdict": "Low Prospectivity \u2013 Surface and geological signatures are consistent with barren country rock or unmineralized terrain.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Scanned Sentinel-2 + DEM Area (AREA_21p9700N_80p4700E_3km, 0.0 km)",
+    "recorded_nearby": "At spot: Ukwa (Producer, USGS/GSI)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1981,
+      "ferric_iron": 1.708,
+      "albedo": 0.1375,
+      "ndvi": 0.42,
+      "slope_deg": 2.2,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9802,
+      "cem_detection_score": 0.9481
+    },
+    "spectral_evidence": [
+      "High SAM similarity (98.0%, angle 1.8\u00b0): tight match to Sausar braunite ore"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_062556_ab5466/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_062556_ab5466/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_062556_ab5466"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_062554_5e3a85",
+    "created_at": "2026-12-07T06:25:56.124035+00:00",
+    "site_name": "Thar Desert Sand Dunes",
+    "country": "India",
+    "state": "Rajasthan",
+    "region_scope": "India",
+    "lat": 26.95,
+    "lon": 70.85,
+    "radius_km": 1.5,
+    "status": "LOW_PROSPECTIVITY",
+    "manganese_present": "No (Low Prospectivity)",
+    "calibrated_probability": 0.1167,
+    "estimated_grade_range": "<15 % Mn (Background crustal concentration)",
+    "confidence": 0.85,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "6/6 models indicate low prospectivity",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.1167,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.0282,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.0191,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.2,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.2,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.2,
+        "status": "LOW_PROSPECTIVITY",
+        "manganese_present": "No (Low Prospectivity)",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Low Prospectivity \u2013 High surface albedo (0.29) directly contradicts dark manganese oxide mineral characteristics (albedo < 0.15).",
+    "geology_formation": "Mapped lithology: sedimentary (Macrostrat world geological units)",
+    "lithology_class": "sedimentary",
+    "lithology_favorability_lr": 0.75,
+    "data_source": "Scanned Sentinel-2 + DEM Area (AREA_26p9500N_70p8500E_3km, 0.0 km)",
+    "recorded_nearby": null,
+    "key_metrics": {
+      "oxide_dark_index": 0.0847,
+      "ferric_iron": 1.819,
+      "albedo": 0.2896,
+      "ndvi": 0.138,
+      "slope_deg": 1.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.8756,
+      "cem_detection_score": 1.882
+    },
+    "spectral_evidence": [
+      "High SAM similarity (87.6%, angle 11.2\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.882): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [
+      "High albedo (0.29): inconsistent with dark manganese oxide minerals"
+    ],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_062554_5e3a85/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_062554_5e3a85/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_062554_5e3a85"
+    }
+  },
+  {
+    "prediction_id": "PRED_20261207_062546_ebd575",
+    "created_at": "2026-12-07T06:25:54.907711+00:00",
+    "site_name": "Bharweli Mine Area",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "region_scope": "India",
+    "lat": 21.848,
+    "lon": 80.226,
+    "radius_km": 1.5,
+    "status": "POTENTIAL_MANGANESE",
+    "manganese_present": "Yes (Potential Mn)",
+    "calibrated_probability": 0.7,
+    "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)",
+    "confidence": 0.72,
+    "model_used": "Stacking Ensemble (Recommended)",
+    "model_test_accuracy": 0.5848,
+    "model_roc_auc": 0.5492,
+    "model_consensus": "Split/Uncertain (3 positive, 0 negative, 3 uncertain)",
+    "model_predictions": [
+      {
+        "model_id": "ensemble",
+        "model_name": "Stacking Ensemble (Recommended)",
+        "test_accuracy": 0.5848,
+        "roc_auc": 0.5492,
+        "india_holdout_auc": 0.9875,
+        "probability": 0.7,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "25\u201335 % Mn (Medium-grade gondite / braunite protore)"
+      },
+      {
+        "model_id": "rf",
+        "model_name": "Random Forest",
+        "test_accuracy": 0.6199,
+        "roc_auc": 0.56,
+        "india_holdout_auc": 0.9938,
+        "probability": 0.8885,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "xgb",
+        "model_name": "XGBoost",
+        "test_accuracy": 0.6374,
+        "roc_auc": 0.5255,
+        "india_holdout_auc": 1.0,
+        "probability": 0.9333,
+        "status": "POTENTIAL_MANGANESE",
+        "manganese_present": "Yes (Potential Mn)",
+        "estimated_grade_range": "35\u201350 % Mn (High-grade oxide zone characteristic)"
+      },
+      {
+        "model_id": "svm",
+        "model_name": "Support Vector Machine (SVM)",
+        "test_accuracy": 0.538,
+        "roc_auc": 0.5788,
+        "india_holdout_auc": 0.7875,
+        "probability": 0.3777,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      },
+      {
+        "model_id": "cnn",
+        "model_name": "1D Convolutional Neural Network (CNN)",
+        "test_accuracy": 0.5439,
+        "roc_auc": 0.5717,
+        "india_holdout_auc": 0.7063,
+        "probability": 0.4869,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "15\u201325 % Mn (Low-grade or disseminated manganiferous rock)"
+      },
+      {
+        "model_id": "logreg",
+        "model_name": "Logistic Regression",
+        "test_accuracy": 0.4912,
+        "roc_auc": 0.5097,
+        "india_holdout_auc": 0.6438,
+        "probability": 0.3984,
+        "status": "UNCERTAIN",
+        "manganese_present": "Uncertain",
+        "estimated_grade_range": "<15 % Mn (Background crustal concentration)"
+      }
+    ],
+    "verdict": "Potential Manganese Mineralization Detected \u2013 Spectral absorption and geological indicators strongly resemble verified manganese-bearing ground.",
+    "geology_formation": "Mapped lithology: sedimentary+volcanic (Macrostrat world geological units)",
+    "lithology_class": "sedimentary+volcanic",
+    "lithology_favorability_lr": 1.8,
+    "data_source": "Cached Sentinel-2 + DEM Patch (Bharweli mine, Balaghat, 5.6 km)",
+    "recorded_nearby": "Hirapur (1.7 km away, Occurrence)",
+    "key_metrics": {
+      "oxide_dark_index": 0.1151,
+      "ferric_iron": 1.309,
+      "albedo": 0.1622,
+      "ndvi": 0.278,
+      "slope_deg": 2.3,
+      "elevation_m": 0.0,
+      "sam_braunite_ore_similarity": 0.9177,
+      "cem_detection_score": 1.0532
+    },
+    "spectral_evidence": [
+      "Elevated ferric iron ratio (1.31): strong Fe3+ oxide supergene association",
+      "Positive dark-oxide index (0.115): diagnostic visible-SWIR absorption slope",
+      "High SAM similarity (91.8%, angle 7.4\u00b0): tight match to Sausar braunite ore",
+      "Positive CEM matched-filter detection (1.053): target ore response exceeds background"
+    ],
+    "geological_evidence": [
+      "Terrain and rock units within neutral exploration parameters"
+    ],
+    "disagreeing_evidence": [],
+    "downloads": {
+      "geojson": "/v1/manganese/prediction/PRED_20261207_062546_ebd575/targets.geojson",
+      "csv": "/v1/manganese/prediction/PRED_20261207_062546_ebd575/summary.csv",
+      "json": "/v1/manganese/prediction/PRED_20261207_062546_ebd575"
+    }
+  }
+]

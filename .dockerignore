@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.git/
+scratch/
+drive_files/
+reference/
+sample_uploads/
+manganese-ai-platform/
+
+# Exclude raw source archives that already have compiled fast caches
+data/reference/mn_sources/ne_10m_admin_0_countries.geojson
+data/reference/mn_sources/ne_10m_admin_1_states_provinces.geojson
+data/reference/mn_sources/mrds-csv.zip
+data/reference/mn_sources/mrds/
+data/reference/mn_sources/mrds_csv/
+data/reference/mn_sources/nominatim/
+
+# Optional large local folders (~750 MB total). Comment out these two lines if you want to bundle pre-scanned areas/packages in the image.
+data/areas/
+image_packages/

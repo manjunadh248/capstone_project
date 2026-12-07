@@ -1,0 +1,38 @@
+{
+  "model_id": "rf",
+  "model_name": "Random Forest",
+  "version": "rf-v2.0",
+  "status": "trained",
+  "algorithm_family": "Random Forest",
+  "dataset_version": "d6-manganese-ai-v2.0",
+  "last_trained": "2026-11-20T07:37:48.025875+00:00",
+  "is_selected": false,
+  "metrics": {
+    "model_id": "rf",
+    "model_name": "Random Forest",
+    "train_accuracy": 0.9980694980694981,
+    "test_accuracy": 0.6198830409356725,
+    "balanced_accuracy": 0.5087719298245614,
+    "precision": 0.35714285714285715,
+    "recall": 0.17543859649122806,
+    "f1_score": 0.23529411764705882,
+    "roc_auc": 0.5600184672206834,
+    "pr_auc": 0.35959414693097336,
+    "false_positive_rate": 0.15789473684210525,
+    "false_negative_rate": 0.8245614035087719,
+    "confusion_matrix": {
+      "true_negative": 96,
+      "false_positive": 18,
+      "false_negative": 47,
+      "true_positive": 10
+    },
+    "spatial_holdout_auc_vs_other": 0.6322287199480182,
+    "spatial_holdout_auc_vs_ground": 0.4950292397660819,
+    "india_holdout_auc": 0.99375,
+    "n_train": 518,
+    "n_test": 171,
+    "sample_split_type": "70/30 spatially independent group split"
+  },
+  "description": "Random Forest with 300 estimators, balanced subsampling, and non-linear feature interaction learning.",
+  "data_requirements_met": true
+}

@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+*.log
+
+# Drive team notes, scratch scripts, and sample uploads
+/drive_files/
+/reference/
+/scratch/
+/sample_uploads/
+
+# Regenerable raw/processed rasters and large local downloads
+data/raw/
+data/processed/
+data/agent_runs/
+data/areas/
+data/manganese_ai/predictions/
+outputs/
+image_packages/
+
+# Over-100MB legacy ensemble artifact (rebuilt by python run_pipeline.py)
+models/prospectivity_ensemble.joblib
+
+# Large raw source archives (compiled fast caches in data/reference/mn_sources/ are kept)
+data/reference/mn_sources/ne_10m_admin_0_countries.geojson
+data/reference/mn_sources/ne_10m_admin_1_states_provinces.geojson
+data/reference/mn_sources/mrds-csv.zip
+data/reference/mn_sources/mrds/
+data/reference/mn_sources/mrds_csv/
+data/reference/mn_sources/nominatim/
+data/reference/mn_sources/mrds_india_bbox.xml

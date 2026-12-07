@@ -1,0 +1,31 @@
+fiscal_year,geography,entity,metric,value_tonnes,status,source,source_detail
+2018-19,India,All_India,production_ore,2832315,final,IBM Indian Minerals Yearbook 2021 - Manganese Ore,Table 4 (by States)
+2019-20,India,All_India,production_ore,2910186,final,IBM Indian Minerals Yearbook 2022 - Manganese Ore,Table 4 (by States)
+2020-21,India,All_India,production_ore,2703313,revised,IBM Indian Minerals Yearbook 2022 - Manganese Ore,Table 4 (by States)
+2021-22,India,All_India,production_ore,2692408,revised,IBM Indian Minerals Yearbook 2023 - Manganese Ore,Table 4 (by States)
+2022-23,India,All_India,production_ore,2826964,provisional,IBM Indian Minerals Yearbook 2023 - Manganese Ore,Table 4 (by States)
+2023-24,India,All_India,production_ore,3400000,govt_provisional,Ministry of Mines (press reports) / BigMint,"""3.4 MMT achieved in FY 2023-24"" (Ministry statement); not yet in IMYB"
+2018-19,Madhya Pradesh,MP_State,production_ore,942738,final,IBM Indian Minerals Yearbook 2021 - Manganese Ore,Table 4 (by States)
+2019-20,Madhya Pradesh,MP_State,production_ore,962576,final,IBM Indian Minerals Yearbook 2022 - Manganese Ore,Table 4 (by States)
+2020-21,Madhya Pradesh,MP_State,production_ore,934548,revised,IBM Indian Minerals Yearbook 2022 - Manganese Ore,Table 4 (by States)
+2021-22,Madhya Pradesh,MP_State,production_ore,845351,revised,IBM Indian Minerals Yearbook 2023 - Manganese Ore,Table 4 (by States)
+2020-21,India,MOIL_Limited,production_ore,1143000,final,MOIL 60th AGM transcript / press,11.43 lakh t
+2021-22,India,MOIL_Limited,production_ore,1231000,final,MOIL 60th AGM transcript / press,12.31 lakh t
+2022-23,India,MOIL_Limited,production_ore,1302000,final,MOIL press release (SteelOrbis),13.02 lakh t
+2023-24,India,MOIL_Limited,production_ore,1756000,final,MOIL press release (PSU Watch / SteelOrbis),17.56 lakh t record
+2024-25,India,MOIL_Limited,production_ore,1803000,final,MOIL Annual Report 2024-25,18.03 lakh t (govt release: 18.02)
+2025-26,India,MOIL_Limited,production_ore_target,2200000,target,MOIL management guidance,FY26 target 22 lakh t - plan not actual
+2029-30,India,MOIL_Limited,production_ore_target,3500000,target,MOIL management guidance (The Hitavada Apr-2025),35 lakh t by 2030 - plan not actual
+2023-24,Balaghat,MOIL_Balaghat_Mine,production_rom,382383,final,IBM MCDR inspection report 40MPR01002 (28-11-2024),Part II item 3b; lease 182.3004 ha; underground cut-and-fill
+2023-24,Balaghat,MOIL_Balaghat_Mine,production_saleable,377640,final,IBM MCDR inspection report 40MPR01002 (28-11-2024),Part II item 3c
+2019-20,India,All_India,imports_ore,4316572,final,IBM Indian Minerals Yearbook 2021 - Manganese Ore,Imports Total (by Countries)
+2020-21,India,All_India,imports_ore,4058590,revised,IBM Indian Minerals Yearbook 2022 - Manganese Ore,Table 27 Imports Total
+2021-22,India,All_India,imports_ore,6500149,revised,IBM Indian Minerals Yearbook 2023 - Manganese Ore,Table 15 Imports Total
+2019-20,India,All_India,exports_ore,58198,final,IBM Indian Minerals Yearbook 2021 - Manganese Ore,Exports Total (by Countries)
+2020-21,India,All_India,exports_ore,82363,revised,IBM Indian Minerals Yearbook 2022 - Manganese Ore,Table 13 Exports Total
+2021-22,India,All_India,exports_ore,113606,revised,IBM Indian Minerals Yearbook 2023 - Manganese Ore,Table 10 Exports Total
+2023-24,India,All_India,consumption_ore,8850000,industry_estimate,BigMint,"""8.85 million tonnes"" FY24, +18% y-o-y"
+2022-23,Madhya Pradesh,MP_State,production_ore,855874,provisional,IBM Indian Minerals Yearbook 2023 - Manganese Ore,Table 4 (by States)
+2022-23,India,All_India,imports_ore,4641809,provisional,IBM Indian Minerals Yearbook 2023 - Manganese Ore,Table 15 Imports Total
+2022-23,India,All_India,exports_ore,1557,provisional,IBM Indian Minerals Yearbook 2023 - Manganese Ore,Table 10 Exports Total
+2024-25,India,All_India,production_ore,3800000,govt_provisional,Ministry of Mines (press reports),"Ministry of Mines statement as reported in press (May 2025): 3.8 MMT, +11.8% on 3.4 MMT in FY24 - not yet in IMYB"

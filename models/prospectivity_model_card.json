@@ -1,0 +1,180 @@
+{
+  "validation_verdict": "WEAK - does not generalise reliably between known workings; use as exploratory ranking only",
+  "best_mean_heldout_auc": {
+    "surface_analogue": 0.7125857791206122,
+    "geologic_setting": 0.5347356796783893
+  },
+  "model_version": "d2-pu-ensemble-v2-no-abs-elevation",
+  "dataset_version": "d1-real-v1.0.0",
+  "study_area_id": "BHARWELI_PILOT_01",
+  "created_at": "2026-11-16T17:34:17.256715+00:00",
+  "score_semantics": "relative prospectivity percentile (0-1); uncalibrated; positive-unlabelled training",
+  "training": {
+    "positives": 1438,
+    "positive_source": "OSM landuse=quarry manganese workings",
+    "background": "random unlabelled pixels > 1 km from workings, 4000 per bag, 5 bags x 3 models"
+  },
+  "target_threshold_percentile_score": 0.8982063719295765,
+  "validation": {
+    "surface_analogue": {
+      "OSM_1001119225": {
+        "logreg": {
+          "heldout_working_mean_percentile": 0.22079108671590314,
+          "heldout_working_frac_in_top10pct": 0.02857142857142857,
+          "auc_vs_heldout_blocks": 0.23653747197096037
+        },
+        "rf": {
+          "heldout_working_mean_percentile": 0.6600669718031399,
+          "heldout_working_frac_in_top10pct": 0.14761904761904762,
+          "auc_vs_heldout_blocks": 0.6284349035716869
+        },
+        "xgb": {
+          "heldout_working_mean_percentile": 0.3843666861216767,
+          "heldout_working_frac_in_top10pct": 0.12222222222222222,
+          "auc_vs_heldout_blocks": 0.42934105310759363
+        }
+      },
+      "OSM_101272720": {
+        "logreg": {
+          "heldout_working_mean_percentile": 0.1148909347272046,
+          "heldout_working_frac_in_top10pct": 0.0,
+          "auc_vs_heldout_blocks": 0.10184555090515836
+        },
+        "rf": {
+          "heldout_working_mean_percentile": 0.8034317152520639,
+          "heldout_working_frac_in_top10pct": 0.38985148514851486,
+          "auc_vs_heldout_blocks": 0.7967366546695375
+        },
+        "xgb": {
+          "heldout_working_mean_percentile": 0.6807332177373514,
+          "heldout_working_frac_in_top10pct": 0.07920792079207921,
+          "auc_vs_heldout_blocks": 0.6765209170170747
+        }
+      }
+    },
+    "geologic_setting": {
+      "OSM_1001119225": {
+        "logreg": {
+          "heldout_working_mean_percentile": 0.2663489833249384,
+          "heldout_working_frac_in_top10pct": 0.0,
+          "auc_vs_heldout_blocks": 0.2516271094231518
+        },
+        "rf": {
+          "heldout_working_mean_percentile": 0.5740695434552967,
+          "heldout_working_frac_in_top10pct": 0.049206349206349205,
+          "auc_vs_heldout_blocks": 0.5340387220632588
+        },
+        "xgb": {
+          "heldout_working_mean_percentile": 0.5994399916737606,
+          "heldout_working_frac_in_top10pct": 0.044444444444444446,
+          "auc_vs_heldout_blocks": 0.6674503702836515
+        }
+      },
+      "OSM_101272720": {
+        "logreg": {
+          "heldout_working_mean_percentile": 0.08002202837526137,
+          "heldout_working_frac_in_top10pct": 0.0,
+          "auc_vs_heldout_blocks": 0.04902904469551433
+        },
+        "rf": {
+          "heldout_working_mean_percentile": 0.550019979066383,
+          "heldout_working_frac_in_top10pct": 0.0049504950495049506,
+          "auc_vs_heldout_blocks": 0.37714563688390546
+        },
+        "xgb": {
+          "heldout_working_mean_percentile": 0.447306224054446,
+          "heldout_working_frac_in_top10pct": 0.0037128712871287127,
+          "auc_vs_heldout_blocks": 0.4020209890731271
+        }
+      }
+    }
+  },
+  "feature_sets": {
+    "surface_analogue": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B08",
+      "B11",
+      "B12",
+      "ndvi",
+      "albedo",
+      "ferric_iron",
+      "ferrous_iron",
+      "clay_hydroxyl",
+      "oxide_dark_index",
+      "bsi",
+      "vv_db",
+      "vh_db",
+      "vh_vv_db",
+      "sar_texture",
+      "slope_deg",
+      "tpi_m",
+      "roughness_m",
+      "lineament_density",
+      "ene_lineament_density"
+    ],
+    "geologic_setting": [
+      "slope_deg",
+      "tpi_m",
+      "roughness_m",
+      "lineament_density",
+      "ene_lineament_density"
+    ]
+  },
+  "global_explanations": {
+    "surface_analogue": {
+      "mean_abs_shap": {
+        "ene_lineament_density": 1.9300899505615234,
+        "sar_texture": 0.7387999892234802,
+        "lineament_density": 0.6195600032806396,
+        "vh_db": 0.6085000038146973,
+        "B08": 0.5591800212860107,
+        "slope_deg": 0.39675000309944153,
+        "oxide_dark_index": 0.277209997177124,
+        "clay_hydroxyl": 0.26840001344680786,
+        "ndvi": 0.2636699974536896,
+        "B02": 0.2605000138282776,
+        "roughness_m": 0.25791001319885254,
+        "B11": 0.2524000108242035,
+        "tpi_m": 0.2153400033712387,
+        "vh_vv_db": 0.18957999348640442,
+        "bsi": 0.1747799962759018,
+        "B03": 0.15678000450134277,
+        "ferric_iron": 0.13162000477313995,
+        "B05": 0.0747700035572052,
+        "vv_db": 0.049630001187324524,
+        "ferrous_iron": 0.047759998589754105,
+        "B12": 0.03235999867320061,
+        "albedo": 0.027319999411702156,
+        "B04": 0.019190000370144844
+      },
+      "modality_share": {
+        "optical": 0.3370000123977661,
+        "sar": 0.20999999344348907,
+        "structure": 0.33799999952316284,
+        "terrain": 0.11500000208616257
+      }
+    },
+    "geologic_setting": {
+      "mean_abs_shap": {
+        "ene_lineament_density": 3.083430051803589,
+        "lineament_density": 0.629859983921051,
+        "slope_deg": 0.5686699748039246,
+        "roughness_m": 0.5012099742889404,
+        "tpi_m": 0.3522599935531616
+      },
+      "modality_share": {
+        "structure": 0.7229999899864197,
+        "terrain": 0.2770000100135803
+      }
+    }
+  },
+  "limitations": [
+    "Only 2 openly verifiable occurrence polygons -> validation has 2 folds, high variance",
+    "Positives are mined surfaces: surface_analogue model partly detects mining disturbance",
+    "No lithology/fault/geochemistry/geophysics inputs (not publicly available)",
+    "A high score is NOT evidence that manganese is present underground"
+  ]
+}

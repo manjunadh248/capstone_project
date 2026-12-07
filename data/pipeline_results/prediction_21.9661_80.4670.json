@@ -1,0 +1,22 @@
+{
+  "lat": 21.9661,
+  "lon": 80.467,
+  "mn_probability": 0.2452,
+  "verdict": "Unlikely \u2013 no significant Mn signal",
+  "estimated_grade": "<15 % Mn    \u2013 Sub-grade or no Mn signal detected",
+  "geology_class": "sedimentary+volcanic",
+  "step_scores": {
+    "SAM (spectral angle)": 0.9342,
+    "SAM angle (degrees)": 5.92,
+    "CEM (matched filter)": 1.043992,
+    "Band Ratios (logistic)": 0.5437,
+    "PCA (logistic)": 0.4633,
+    "Geology LR": 1.795,
+    "HGB (all features)": 0.2888
+  },
+  "evidence": [
+    "Very small spectral angle to Mn endmember (5.9\u00b0)"
+  ],
+  "site_name": "Ukwa Mine Balaghat",
+  "note": "Satellite fetch unavailable \u2013 features proxied from nearest training site"
+}

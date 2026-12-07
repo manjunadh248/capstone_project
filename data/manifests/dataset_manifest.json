@@ -1,0 +1,540 @@
+{
+  "dataset_version": "d1-real-v1.0.0",
+  "study_area_id": "BHARWELI_PILOT_01",
+  "aoi_version": "v2",
+  "created_at": "2026-11-16T17:33:33.039685+00:00",
+  "crs": "EPSG:32644",
+  "geometry_interchange_crs": "EPSG:4326",
+  "spatial_extent": {
+    "utm_bounds": [
+      414880.0,
+      2410960.0,
+      425460.0,
+      2421920.0
+    ],
+    "wgs84_bounds": [
+      80.1759609698975,
+      21.800386642511175,
+      80.278875377295,
+      21.89987790464332
+    ],
+    "grid": {
+      "width": 529,
+      "height": 548,
+      "resolution_m": 20.0
+    }
+  },
+  "aoi_definition": "OSM way 101272720 'Bharveli Manganese Mines Balaghat' (operator MOIL) buffered 5 km",
+  "sources": [
+    {
+      "source_id": "SRC_COP_DEM_GLO30",
+      "provider": "Element84 Earth Search (AWS Open Data)",
+      "catalog": "https://earth-search.aws.element84.com/v1",
+      "collection": "cop-dem-glo-30",
+      "item_ids": [
+        "Copernicus_DSM_COG_10_N21_00_E080_00_DEM"
+      ],
+      "licence": "Copernicus DEM licence (free, attribution required)"
+    },
+    {
+      "source_id": "SRC_S2_L2A_Q4_2025",
+      "provider": "Element84 Earth Search (AWS Open Data)",
+      "catalog": "https://earth-search.aws.element84.com/v1",
+      "collection": "sentinel-2-l2a",
+      "window": "2025-10-01/2025-12-31",
+      "item_ids": [
+        "S2C_44QMK_20251019_0_L2A",
+        "S2B_44QMK_20251024_0_L2A",
+        "S2C_44QMK_20251108_0_L2A",
+        "S2A_44QMK_20251110_1_L2A",
+        "S2B_44QMK_20251113_0_L2A",
+        "S2C_44QMK_20251118_0_L2A",
+        "S2B_44QMK_20251123_0_L2A",
+        "S2C_44QMK_20251128_0_L2A",
+        "S2A_44QMK_20251130_0_L2A",
+        "S2B_44QMK_20251203_0_L2A",
+        "S2C_44QMK_20251208_0_L2A",
+        "S2B_44QMK_20251213_0_L2A",
+        "S2C_44QMK_20251218_0_L2A",
+        "S2A_44QMK_20251220_0_L2A",
+        "S2B_44QMK_20251223_0_L2A",
+        "S2C_44QMK_20251228_0_L2A"
+      ],
+      "scl_masked_classes": [
+        0,
+        1,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "composite": "per-pixel median of valid observations",
+      "scale_offset": {
+        "B02": {
+          "scale": 0.0001,
+          "offset": 0.0
+        },
+        "B03": {
+          "scale": 0.0001,
+          "offset": 0.0
+        },
+        "B04": {
+          "scale": 0.0001,
+          "offset": 0.0
+        },
+        "B08": {
+          "scale": 0.0001,
+          "offset": 0.0
+        },
+        "B05": {
+          "scale": 0.0001,
+          "offset": 0.0
+        },
+        "B11": {
+          "scale": 0.0001,
+          "offset": 0.0
+        },
+        "B12": {
+          "scale": 0.0001,
+          "offset": 0.0
+        }
+      },
+      "valid_obs_min": 13,
+      "valid_obs_median": 16.0,
+      "licence": "Copernicus Sentinel data, free & open (CC-BY-SA 3.0 IGO terms)"
+    },
+    {
+      "source_id": "SRC_S1_RTC_Q4_2025",
+      "provider": "Microsoft Planetary Computer",
+      "catalog": "https://planetarycomputer.microsoft.com/api/stac/v1",
+      "collection": "sentinel-1-rtc",
+      "window": "2025-10-01/2025-12-31",
+      "orbit_state": "descending",
+      "item_ids": [
+        "S1A_IW_GRDH_1SDV_20251230T003745_20251230T003810_062537_07D652_rtc",
+        "S1A_IW_GRDH_1SDV_20251225T002939_20251225T003004_062464_07D377_rtc",
+        "S1A_IW_GRDH_1SDV_20251218T003746_20251218T003811_062362_07CF8B_rtc",
+        "S1A_IW_GRDH_1SDV_20251213T002941_20251213T003006_062289_07CCAF_rtc",
+        "S1A_IW_GRDH_1SDV_20251206T003747_20251206T003812_062187_07C8B6_rtc",
+        "S1A_IW_GRDH_1SDV_20251201T002942_20251201T003007_062114_07C5D9_rtc",
+        "S1A_IW_GRDH_1SDV_20251124T003749_20251124T003814_062012_07C1E3_rtc",
+        "S1A_IW_GRDH_1SDV_20251119T002943_20251119T003008_061939_07BF0A_rtc",
+        "S1A_IW_GRDH_1SDV_20251112T003749_20251112T003814_061837_07BB0E_rtc",
+        "S1A_IW_GRDH_1SDV_20251107T002943_20251107T003008_061764_07B83B_rtc",
+        "S1A_IW_GRDH_1SDV_20251031T003750_20251031T003815_061662_07B44B_rtc",
+        "S1A_IW_GRDH_1SDV_20251026T002944_20251026T003009_061589_07B157_rtc",
+        "S1A_IW_GRDH_1SDV_20251019T003750_20251019T003815_061487_07AD3D_rtc",
+        "S1A_IW_GRDH_1SDV_20251014T002944_20251014T003009_061414_07AA51_rtc",
+        "S1A_IW_GRDH_1SDV_20251007T003750_20251007T003815_061312_07A638_rtc",
+        "S1A_IW_GRDH_1SDV_20251002T002944_20251002T003009_061239_07A348_rtc"
+      ],
+      "composite": "temporal median of linear gamma0, converted to dB",
+      "licence": "Copernicus Sentinel data; RTC processing by Catalyst/PC, see collection licence"
+    },
+    {
+      "source_id": "SRC_OSM_WORKINGS",
+      "provider": "OpenStreetMap contributors (Overpass API)",
+      "content": "landuse=quarry polygons in AOI",
+      "licence": "ODbL 1.0"
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "LAYER_B02",
+      "layer_name": "B02",
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 blue",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/B02.tif",
+      "sha256": "e781e811ca3d10d053a56c31c8d022a162d3e7055a019e7ae9d6011aa0f962e9"
+    },
+    {
+      "layer_id": "LAYER_B03",
+      "layer_name": "B03",
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 green",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/B03.tif",
+      "sha256": "77f8c9ee058bf6b26a88e803f5a69d54a60335c4f1650128392a79f83716a128"
+    },
+    {
+      "layer_id": "LAYER_B04",
+      "layer_name": "B04",
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 red",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/B04.tif",
+      "sha256": "1fdb9d84f6697bf1bfcea5491f6819801f0ffd69d33f8baa7c3bba6b82d2ffe5"
+    },
+    {
+      "layer_id": "LAYER_B05",
+      "layer_name": "B05",
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 red-edge 1",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/B05.tif",
+      "sha256": "7d10d0a13fc28c6f9e93742abcb9eb29dd31063376b005caf5c5ccb7f301dc1f"
+    },
+    {
+      "layer_id": "LAYER_B08",
+      "layer_name": "B08",
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 NIR",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/B08.tif",
+      "sha256": "c4837b1e9e17ad69f698f63eeaf86dc593828900033c2fbc847e7ab54ca2f8a0"
+    },
+    {
+      "layer_id": "LAYER_B11",
+      "layer_name": "B11",
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 SWIR-1 (1610 nm)",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/B11.tif",
+      "sha256": "3cd10008dacad68627263ffcc0a2a339fbb1d20909aa95623ad09d24151c0209"
+    },
+    {
+      "layer_id": "LAYER_B12",
+      "layer_name": "B12",
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 SWIR-2 (2190 nm)",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/B12.tif",
+      "sha256": "186ccd490cb5cb023fac24fce41b17762e386f28312b23468a68e8e9a219fd66"
+    },
+    {
+      "layer_id": "LAYER_NDVI",
+      "layer_name": "ndvi",
+      "modality": "optical",
+      "units": "index",
+      "description": "(B08-B04)/(B08+B04) vegetation",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/ndvi.tif",
+      "sha256": "d874d55b973f8c5d73d93f8ac1c039ff525ee43d929589d4e540165769c16d35"
+    },
+    {
+      "layer_id": "LAYER_ALBEDO",
+      "layer_name": "albedo",
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "mean of B02..B12; Mn-oxides & gondite outcrops are dark",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/albedo.tif",
+      "sha256": "74ed852c3fc98a55b8cca7ff17ac6772ddf4c8301ed8f06658bd8a277cb41379"
+    },
+    {
+      "layer_id": "LAYER_FERRIC_IRON",
+      "layer_name": "ferric_iron",
+      "modality": "optical",
+      "units": "ratio",
+      "description": "B04/B02 ferric-iron (Fe3+) proxy",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/ferric_iron.tif",
+      "sha256": "8f1065ff0833e485c0fbcd679b78e650bb8fc605bbc8679aabf14efdb173dd2e"
+    },
+    {
+      "layer_id": "LAYER_FERROUS_IRON",
+      "layer_name": "ferrous_iron",
+      "modality": "optical",
+      "units": "ratio",
+      "description": "(B12/B08)+(B03/B04) ferrous-iron proxy",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/ferrous_iron.tif",
+      "sha256": "74247886a3a1eb7fe403d446cc621fa60839200948571a48309b71427d8f9503"
+    },
+    {
+      "layer_id": "LAYER_CLAY_HYDROXYL",
+      "layer_name": "clay_hydroxyl",
+      "modality": "optical",
+      "units": "ratio",
+      "description": "B11/B12 Al-OH/Mg-OH clay alteration proxy",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/clay_hydroxyl.tif",
+      "sha256": "1ccdc9293f081dbacc060e7ea5bafa7d02bbaa93a6920ec8a146f53e75dd8091"
+    },
+    {
+      "layer_id": "LAYER_OXIDE_DARK_INDEX",
+      "layer_name": "oxide_dark_index",
+      "modality": "optical",
+      "units": "index",
+      "description": "(B11-B12)/(B11+B12) * B04/B03 dark-oxide proxy (unvalidated)",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/oxide_dark_index.tif",
+      "sha256": "0e501f625e10fa8b11424e926ded155c01b2b1c23d44b945c33da8b06d4f22d9"
+    },
+    {
+      "layer_id": "LAYER_BSI",
+      "layer_name": "bsi",
+      "modality": "optical",
+      "units": "index",
+      "description": "bare-soil index ((B11+B04)-(B08+B02))/((B11+B04)+(B08+B02))",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/bsi.tif",
+      "sha256": "bb48e257153d57cf957c7421db9315040db0ec42ba2b588ad1c8169aa82c8dff"
+    },
+    {
+      "layer_id": "LAYER_VV_DB",
+      "layer_name": "vv_db",
+      "modality": "sar",
+      "units": "dB",
+      "description": "S1 RTC VV gamma0",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/vv_db.tif",
+      "sha256": "db17ca432f2b6daa8d3eaa60ec7d5bc5e5ef13e92f2149f9f038e5de67cb63c3"
+    },
+    {
+      "layer_id": "LAYER_VH_DB",
+      "layer_name": "vh_db",
+      "modality": "sar",
+      "units": "dB",
+      "description": "S1 RTC VH gamma0",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/vh_db.tif",
+      "sha256": "6de195bdadcda8ca8c8c6ec15e4af3ebb176077f4c5080fa886aa532047aabb1"
+    },
+    {
+      "layer_id": "LAYER_VH_VV_DB",
+      "layer_name": "vh_vv_db",
+      "modality": "sar",
+      "units": "dB",
+      "description": "VH - VV cross-pol ratio",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/vh_vv_db.tif",
+      "sha256": "f0faa76bec77592c4fa62fda67a956496e2b718bc071c2dd3ad9bd97c55b6302"
+    },
+    {
+      "layer_id": "LAYER_SAR_TEXTURE",
+      "layer_name": "sar_texture",
+      "modality": "sar",
+      "units": "dB",
+      "description": "local std of VV in 5x5 window (surface roughness)",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/sar_texture.tif",
+      "sha256": "3bbd4f3457fa6483fd1fcf265cfbf69cbb6c1983ff61846b5bb3102de839a5d1"
+    },
+    {
+      "layer_id": "LAYER_ELEVATION_M",
+      "layer_name": "elevation_m",
+      "modality": "terrain",
+      "units": "m",
+      "description": "Copernicus GLO-30",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/elevation_m.tif",
+      "sha256": "108ff7739aa5a6389559933874d5f90b9906dc5c61dbf7f2561b469a5acaf629"
+    },
+    {
+      "layer_id": "LAYER_SLOPE_DEG",
+      "layer_name": "slope_deg",
+      "modality": "terrain",
+      "units": "deg",
+      "description": "slope from DEM",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/slope_deg.tif",
+      "sha256": "925395bb476d720857559ea8714f2c98a16f0b705ec8cf5231613d9440a1c4da"
+    },
+    {
+      "layer_id": "LAYER_TPI_M",
+      "layer_name": "tpi_m",
+      "modality": "terrain",
+      "units": "m",
+      "description": "topographic position index (elev - mean in 500 m)",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/tpi_m.tif",
+      "sha256": "6ea5f3631396ed7ac9c8b5bff4a538ddb80d2475f08dece21a0369122e6c13d7"
+    },
+    {
+      "layer_id": "LAYER_ROUGHNESS_M",
+      "layer_name": "roughness_m",
+      "modality": "terrain",
+      "units": "m",
+      "description": "std of elevation in 3x3",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/roughness_m.tif",
+      "sha256": "21430c1b0d7d73edc4c8cdf1a2630dca2a824f6f48ae3c73243af448c3993ce0"
+    },
+    {
+      "layer_id": "LAYER_LINEAMENT_DENSITY",
+      "layer_name": "lineament_density",
+      "modality": "structure",
+      "units": "fraction",
+      "description": "DEM multi-azimuth edge density in 500 m (structural proxy)",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/lineament_density.tif",
+      "sha256": "48e1682250081697041fcc630144a494509d689100ef60b32ab230429b796f93"
+    },
+    {
+      "layer_id": "LAYER_ENE_LINEAMENT_DENSITY",
+      "layer_name": "ene_lineament_density",
+      "modality": "structure",
+      "units": "fraction",
+      "description": "density of edges trending N45-75E (regional Sausar strike) in 500 m",
+      "resolution_m": 20.0,
+      "crs": "EPSG:32644",
+      "file_path": "data/processed/rasters/ene_lineament_density.tif",
+      "sha256": "e214270c5c4c091b5bb0ae7d7ad732a03d87d54c43ba6147622618f5935145bb"
+    }
+  ],
+  "feature_schema": {
+    "B02": {
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 blue"
+    },
+    "B03": {
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 green"
+    },
+    "B04": {
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 red"
+    },
+    "B05": {
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 red-edge 1"
+    },
+    "B08": {
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 NIR"
+    },
+    "B11": {
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 SWIR-1 (1610 nm)"
+    },
+    "B12": {
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "S2 SWIR-2 (2190 nm)"
+    },
+    "ndvi": {
+      "modality": "optical",
+      "units": "index",
+      "description": "(B08-B04)/(B08+B04) vegetation"
+    },
+    "albedo": {
+      "modality": "optical",
+      "units": "reflectance",
+      "description": "mean of B02..B12; Mn-oxides & gondite outcrops are dark"
+    },
+    "ferric_iron": {
+      "modality": "optical",
+      "units": "ratio",
+      "description": "B04/B02 ferric-iron (Fe3+) proxy"
+    },
+    "ferrous_iron": {
+      "modality": "optical",
+      "units": "ratio",
+      "description": "(B12/B08)+(B03/B04) ferrous-iron proxy"
+    },
+    "clay_hydroxyl": {
+      "modality": "optical",
+      "units": "ratio",
+      "description": "B11/B12 Al-OH/Mg-OH clay alteration proxy"
+    },
+    "oxide_dark_index": {
+      "modality": "optical",
+      "units": "index",
+      "description": "(B11-B12)/(B11+B12) * B04/B03 dark-oxide proxy (unvalidated)"
+    },
+    "bsi": {
+      "modality": "optical",
+      "units": "index",
+      "description": "bare-soil index ((B11+B04)-(B08+B02))/((B11+B04)+(B08+B02))"
+    },
+    "vv_db": {
+      "modality": "sar",
+      "units": "dB",
+      "description": "S1 RTC VV gamma0"
+    },
+    "vh_db": {
+      "modality": "sar",
+      "units": "dB",
+      "description": "S1 RTC VH gamma0"
+    },
+    "vh_vv_db": {
+      "modality": "sar",
+      "units": "dB",
+      "description": "VH - VV cross-pol ratio"
+    },
+    "sar_texture": {
+      "modality": "sar",
+      "units": "dB",
+      "description": "local std of VV in 5x5 window (surface roughness)"
+    },
+    "elevation_m": {
+      "modality": "terrain",
+      "units": "m",
+      "description": "Copernicus GLO-30"
+    },
+    "slope_deg": {
+      "modality": "terrain",
+      "units": "deg",
+      "description": "slope from DEM"
+    },
+    "tpi_m": {
+      "modality": "terrain",
+      "units": "m",
+      "description": "topographic position index (elev - mean in 500 m)"
+    },
+    "roughness_m": {
+      "modality": "terrain",
+      "units": "m",
+      "description": "std of elevation in 3x3"
+    },
+    "lineament_density": {
+      "modality": "structure",
+      "units": "fraction",
+      "description": "DEM multi-azimuth edge density in 500 m (structural proxy)"
+    },
+    "ene_lineament_density": {
+      "modality": "structure",
+      "units": "fraction",
+      "description": "density of edges trending N45-75E (regional Sausar strike) in 500 m"
+    }
+  },
+  "qc_summary": {
+    "overall": "PASS_WITH_GAPS",
+    "n_fail": 1
+  },
+  "known_gaps": [
+    "No GSI 1:50k geology / fault vectors (Bhukosh login required)",
+    "No public geochemistry, geophysics or borehole data for the lease",
+    "Spectral indices are broadband proxies; not mineral identification"
+  ],
+  "n_pixels_in_aoi": 226327
+}

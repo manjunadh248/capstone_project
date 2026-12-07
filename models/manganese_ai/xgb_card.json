@@ -1,0 +1,38 @@
+{
+  "model_id": "xgb",
+  "model_name": "XGBoost",
+  "version": "xgb-v2.0",
+  "status": "trained",
+  "algorithm_family": "XGBoost",
+  "dataset_version": "d6-manganese-ai-v2.0",
+  "last_trained": "2026-11-20T07:37:48.784623+00:00",
+  "is_selected": false,
+  "metrics": {
+    "model_id": "xgb",
+    "model_name": "XGBoost",
+    "train_accuracy": 1.0,
+    "test_accuracy": 0.6374269005847953,
+    "balanced_accuracy": 0.513157894736842,
+    "precision": 0.38095238095238093,
+    "recall": 0.14035087719298245,
+    "f1_score": 0.20512820512820512,
+    "roc_auc": 0.5255463219452139,
+    "pr_auc": 0.3530692433751592,
+    "false_positive_rate": 0.11403508771929824,
+    "false_negative_rate": 0.8596491228070176,
+    "confusion_matrix": {
+      "true_negative": 101,
+      "false_positive": 13,
+      "false_negative": 49,
+      "true_positive": 8
+    },
+    "spatial_holdout_auc_vs_other": 0.5984405458089669,
+    "spatial_holdout_auc_vs_ground": 0.45994152046783626,
+    "india_holdout_auc": 1.0,
+    "n_train": 518,
+    "n_test": 171,
+    "sample_split_type": "70/30 spatially independent group split"
+  },
+  "description": "Gradient Boosted Decision Trees with depth-4 trees, L2 shrinkage, and subsampling regularization.",
+  "data_requirements_met": true
+}

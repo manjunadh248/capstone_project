@@ -1,0 +1,22 @@
+{
+  "lat": 18.2748,
+  "lon": 83.5503,
+  "mn_probability": 0.1333,
+  "verdict": "Unlikely \u2013 no significant Mn signal",
+  "estimated_grade": "<15 % Mn    \u2013 Sub-grade or no Mn signal detected",
+  "geology_class": "metamorphic",
+  "step_scores": {
+    "SAM (spectral angle)": 0.9573,
+    "SAM angle (degrees)": 3.84,
+    "CEM (matched filter)": 1.163152,
+    "Band Ratios (logistic)": 0.5425,
+    "PCA (logistic)": 0.4125,
+    "Geology LR": 0.847,
+    "HGB (all features)": 0.0772
+  },
+  "evidence": [
+    "Very small spectral angle to Mn endmember (3.8\u00b0)"
+  ],
+  "site_name": "Garbham Vizianagaram AP",
+  "note": "Satellite fetch unavailable \u2013 features proxied from nearest training site"
+}

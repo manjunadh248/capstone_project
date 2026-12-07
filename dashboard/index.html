@@ -1,0 +1,2334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manganese Exploration Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+:root{
+  --bg:#f4f3ef;--surface:#ffffff;--surface-2:#f9f8f5;--ink:#1c1b19;--ink-2:#4a4944;--muted:#85837c;--line:#e6e3dc;
+  --accent:#6d3fd4;--accent-soft:#efe9fc;--accent-ink:#ffffff;
+  --ok:#1a7f4b;--ok-soft:#e3f4ea;--warn:#a85d00;--warn-soft:#fdf0dc;--bad:#c0362c;--bad-soft:#fbe6e3;--info:#1f6fb2;--info-soft:#e3eff9;
+  --shadow:0 1px 2px rgba(20,18,12,.06),0 4px 16px rgba(20,18,12,.06);--radius:12px;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121211;--surface:#1b1b19;--surface-2:#232320;--ink:#eeede9;--ink-2:#c4c2bb;--muted:#8f8d86;--line:#2f2e2a;
+  --accent:#a585ff;--accent-soft:#2a2340;--accent-ink:#14121c;
+  --ok:#4cc38a;--ok-soft:#173326;--warn:#f0a43c;--warn-soft:#3a2a12;--bad:#f2766b;--bad-soft:#3d1c19;--info:#6cb0ef;--info-soft:#16283a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{
+  --bg:#121211;--surface:#1b1b19;--surface-2:#232320;--ink:#eeede9;--ink-2:#c4c2bb;--muted:#8f8d86;--line:#2f2e2a;
+  --accent:#a585ff;--accent-soft:#2a2340;--accent-ink:#14121c;
+  --ok:#4cc38a;--ok-soft:#173326;--warn:#f0a43c;--warn-soft:#3a2a12;--bad:#f2766b;--bad-soft:#3d1c19;--info:#6cb0ef;--info-soft:#16283a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:56px minmax(0,1fr);height:100vh}
+/* top bar */
+.top{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 18px;background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;min-width:216px}
+.brand .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#6d3fd4,#c2410c);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.crumbs{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;flex-wrap:wrap;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.top .spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;height:32px;min-width:32px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.iconbtn:hover{background:var(--surface-2)}
+/* side nav */
+.side{background:var(--surface);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side .label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 10px 6px}
+.nav{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:9px;cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.nav:hover{background:var(--surface-2)}
+.nav.on{background:var(--accent-soft)}
+.nav .n{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--surface-2);color:var(--ink-2);flex:none;border:1px solid var(--line)}
+.nav.on .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nav b{display:block;font-weight:600;font-size:13.5px}
+.nav small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.side .foot{margin-top:auto;padding:12px 10px;font-size:11.5px;color:var(--muted);line-height:1.45;border-top:1px solid var(--line)}
+/* main */
+.main{position:relative;overflow:hidden;min-height:0}
+.view{position:absolute;inset:0;display:none}
+.view.on{display:block}
+/* map view */
+#mapview{display:none;grid-template-columns:minmax(0,1fr) 400px}
+#mapview.on{display:grid}
+.mapwrap{position:relative;min-height:0}
+#map,#mnAiMap{background:#d8e8f8}
+:root[data-theme="dark"] #map,:root[data-theme="dark"] #mnAiMap{background:#0f1d2e}
+#map{position:absolute;inset:0}
+.panel{background:var(--surface);border-left:1px solid var(--line);overflow:auto;min-height:0}
+.panel-h{position:sticky;top:0;background:var(--surface);padding:16px 18px 12px;border-bottom:1px solid var(--line);z-index:2}
+.panel-h h2{margin:0;font-size:16px;letter-spacing:-.01em}
+.panel-h p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.panel-b{padding:14px 18px 28px}
+.float{position:absolute;z-index:500;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.layerbox{top:12px;left:12px;width:260px;padding:12px}
+.layerbox h4,.legend h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.layerbox select,.layerbox input[type=range]{width:100%}
+.seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px}
+.seg button{flex:1;border:0;background:none;padding:5px 8px;border-radius:6px;cursor:pointer;font-size:12.5px;color:var(--ink-2)}
+.seg button.on{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.1);color:var(--ink);font-weight:600}
+.legend{bottom:22px;left:12px;width:300px;padding:12px}
+.gradbar{height:10px;border-radius:5px;margin:6px 0 4px}
+.legend .ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.legend .desc{font-size:12px;color:var(--ink-2);margin-top:6px}
+.keys{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--ink-2)}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+select,input[type=number],input[type=text]{font:inherit;font-size:13px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+input[type=range]{accent-color:var(--accent)}
+/* cards & bits */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;min-width:0;overflow:hidden}
+.card h3{margin:0 0 4px;font-size:14px}
+.card .sub{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.panel .kpi{background:var(--surface-2)}
+.kpi .v{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:2px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--ok-soft);color:var(--ok)}.b-warn{background:var(--warn-soft);color:var(--warn)}.b-bad{background:var(--bad-soft);color:var(--bad)}.b-info{background:var(--info-soft);color:var(--info)}.b-acc{background:var(--accent-soft);color:var(--accent)}.b-mute{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.callout{display:flex;gap:10px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.45;margin:0 0 12px}
+.callout.warn{background:var(--warn-soft);color:var(--ink)}.callout.warn b{color:var(--warn)}
+.callout.info{background:var(--info-soft);color:var(--ink)}
+.callout .ic{flex:none;font-weight:700}
+.list{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.check{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.check:last-child{border-bottom:0}
+.check .d{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.src{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.src:last-child{border-bottom:0}
+.src .p{color:var(--muted);font-size:12px}
+/* targets */
+.tgt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--surface);transition:border-color .15s,background .15s}
+.tgt:hover{border-color:var(--accent)}
+.tgt.on{border-color:var(--accent);background:var(--accent-soft)}
+.tgt .t1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tgt .id{font-weight:600;font-family:var(--mono);font-size:13px}
+.tgt .meta{display:flex;gap:12px;color:var(--muted);font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+.bar>span{display:block;height:100%;background:linear-gradient(90deg,#fcd34d,#f97316,#be185d)}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.6;cursor:wait}
+.empty{color:var(--muted);font-size:13px;padding:22px 8px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+/* agent */
+.ladder{display:flex;gap:4px;margin:10px 0 4px}
+.ladder div{flex:1;height:8px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+.ladder div.done{background:var(--accent-soft);border-color:var(--accent-soft)}
+.ladder div.now{background:var(--accent);border-color:var(--accent)}
+.ladder-l{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.action{border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--radius);padding:14px;margin:12px 0}
+.action .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700}
+.action .t{font-size:16px;font-weight:700;margin:2px 0 4px;text-transform:capitalize}
+.ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.ev:last-child{border-bottom:0}
+.ev .s{flex:none;width:76px}
+.ev .m{color:var(--muted);font-size:11.5px;margin-top:2px}
+.tl{position:relative;padding-left:18px}
+.tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .st{position:relative;padding:4px 0 10px}
+.tl .st:before{content:"";position:absolute;left:-17px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl .st b{font-size:12.5px}.tl .st div{font-size:12.5px;color:var(--ink-2)}
+h5{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+/* analytics pages */
+.page{height:100%;overflow:auto}
+.page-in{max-width:1180px;margin:0 auto;padding:24px 24px 40px}
+.page-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.page-h h1{margin:0;font-size:22px;letter-spacing:-.02em}
+.page-h p{margin:4px 0 0;color:var(--muted);max-width:720px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid-3-1{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.chart{height:360px}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right}
+.spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.skel{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--surface-2),var(--line),var(--surface-2));background-size:200% 100%;animation:sh 1.2s infinite;margin:8px 0}
+@keyframes sh{to{background-position:-200% 0}}
+.toast{position:fixed;right:18px;bottom:18px;z-index:2000;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+/* upload: find Mn from your own images */
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps div{flex:1;font-size:11.5px;color:var(--muted);border-top:3px solid var(--line);padding-top:6px}
+.steps div.on{color:var(--ink);border-color:var(--accent);font-weight:600}
+.steps div.done{border-color:var(--accent-soft);color:var(--ink-2)}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;color:var(--ink-2);font-size:13px;background:var(--surface-2);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.slot{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.slot:last-child{border-bottom:0}
+.slot .nm{flex:1;min-width:0;word-break:break-word}
+.slot .p{color:var(--muted);font-size:11.5px}
+.slot .w{font-size:11.5px;color:var(--warn)}
+.slot label.pick{font-size:12px;color:var(--accent);cursor:pointer;white-space:nowrap;font-weight:600}
+.slot .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:0 2px}
+.meter{height:6px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin:6px 0 12px}
+.meter>span{display:block;height:100%;background:var(--accent);transition:width .2s}
+.mono{font-family:var(--mono);font-size:12px}
+/* map hover readout */
+.hoverbox{top:12px;left:50%;transform:translateX(-50%);padding:9px 12px;font-size:12.5px;line-height:1.45;width:min(440px,calc(100% - 300px));min-width:240px;pointer-events:none}
+.hoverbox .hv{display:flex;gap:7px;align-items:baseline}
+.hoverbox .hv+.hv{margin-top:3px}
+.hoverbox .yes{color:var(--ok);font-weight:600}
+.hoverbox .no{color:var(--ink-2)}
+.hoverbox .wa{color:var(--warn)}
+.hoverbox .mu{color:var(--muted);font-size:11.5px}
+@media (max-width:860px){.hoverbox{width:calc(100% - 24px);left:12px;transform:none;top:auto;bottom:12px}}
+/* location chooser (first screen) */
+.gate{position:fixed;inset:0;z-index:3000;background:rgba(20,18,12,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow:auto}
+.gate[hidden]{display:none}
+.gate-card{width:min(640px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px 22px 18px}
+.gate .kn .num{background:#0f766e}
+/* place search: known Mn locations */
+.ac{position:relative}
+.acl{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);margin-top:4px;max-height:300px;overflow:auto;padding:4px}
+.acl div{padding:7px 9px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:7px}
+.acl div.on,.acl div:hover{background:var(--accent-soft)}
+.acl small{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.acl .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:6px}
+.kn{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;background:var(--surface);transition:border-color .15s,background .15s}
+.kn:hover{border-color:var(--accent)}
+.kn.on{border-color:var(--accent);background:var(--accent-soft)}
+.kn .num{flex:none;width:22px;height:22px;border-radius:50%;background:#0f766e;color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.kn .b{min-width:0;flex:1}
+.kn .t{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kn .t b{font-size:13px}
+.kn .m{color:var(--muted);font-size:11.5px;margin-top:2px}
+.knpin{width:22px;height:22px;border-radius:50%;background:#0f766e;color:#fff;border:2px solid #fff;font:700 11px Inter,sans-serif;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.knpin.on{background:#f59e0b}
+details>summary{cursor:pointer;font-size:12.5px;color:var(--ink-2)}
+.leaflet-container{font:inherit}
+.leaflet-tooltip{font:600 12px Inter,sans-serif;border-radius:6px}
+/* responsive */
+@media (max-width:1100px){#mapview.on{grid-template-columns:minmax(0,1fr) 340px}.form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:56px auto minmax(0,1fr);height:auto;min-height:100vh}
+  .main,.page,.page-in{min-width:0;max-width:100vw}.seg{flex-wrap:wrap}.top{gap:10px;padding:0 12px}.brand span{font-size:14px}
+  .brand{min-width:0}.crumbs .hide-m{display:none}
+  .side{flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
+  .side .label,.side .foot,.nav small{display:none}.nav{width:auto;white-space:nowrap}
+  .main{overflow:visible}.view{position:static}
+  #mapview.on{display:block}.mapwrap{height:60vh}.panel{border-left:0}
+  .layerbox{width:200px}.legend{width:220px}
+  .grid2,.grid-3-1{grid-template-columns:1fr}.page-in{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">Mn</div><span>Mn Exploration Intelligence</span></div>
+    <div class="crumbs">
+      <span class="chip"><span class="dot" id="healthDot"></span><span id="healthTxt">connecting…</span></span>
+      <button class="chip" id="locChip" title="Change the location shown in all modules" style="cursor:pointer"><span style="color:var(--accent)">⌖</span><span id="locChipTxt">Choose location</span></button>
+      <span class="chip hide-m" id="dsChip">dataset —</span>
+    </div>
+    <div class="spacer"></div>
+    <a class="iconbtn" href="/docs" target="_blank" title="API documentation">API</a>
+    <button class="iconbtn" id="themeBtn" title="Toggle theme">◐</button>
+  </header>
+
+  <nav class="side" id="nav">
+    <div class="label">Workflow</div>
+    <button class="nav on" data-v="data"><span class="n">1</span><span><b>Exploration data</b><small>Satellite, terrain, QC</small></span></button>
+    <button class="nav" data-v="pros"><span class="n">2</span><span><b>Prospectivity</b><small>Targets &amp; explanations</small></span></button>
+    <button class="nav" data-v="res"><span class="n">3</span><span><b>Resources</b><small>Grade, tonnage, uncertainty</small></span></button>
+    <button class="nav" data-v="agent"><span class="n">4</span><span><b>Agentic exploration</b><small>Next action &amp; review</small></span></button>
+    <button class="nav" data-v="prod"><span class="n">5</span><span><b>Production outlook</b><small>Supply, demand, shortfall</small></span></button>
+    <div class="label">Tools</div>
+    <button class="nav" data-v="upload"><span class="n">↑</span><span><b>Find Mn from your images</b><small>Upload satellite images of a place</small></span></button>
+    <button class="nav" data-v="pkg"><span class="n">⬇</span><span><b>Get images (India)</b><small>Pick a place, fetch images into a zip</small></span></button>
+    <button class="nav" data-v="scan"><span class="n">+</span><span><b>Scan a new area</b><small>Apply the model anywhere</small></span></button>
+    <div class="label">Machine Learning</div>
+    <button class="nav" data-v="mn_ai"><span class="n">★</span><span><b>Manganese AI Detection</b><small>Model Training &amp; Spatial ML</small></span></button>
+    <div class="foot">Decision support only. Model scores are rankings, not proof of ore, and every field action needs a geologist's approval.</div>
+  </nav>
+
+  <main class="main">
+    <!-- MAP VIEW (modules 1, 2, 4) -->
+    <div class="view on" id="mapview">
+      <div class="mapwrap">
+        <div id="map"></div>
+        <div class="float layerbox">
+          <h4>Basemap</h4>
+          <div class="seg" id="baseSeg"><button data-b="sat" class="on">Satellite</button><button data-b="osm">Streets</button><button data-b="vec">Vector</button></div>
+          <label class="f">Data layer</label>
+          <select id="layerSel"></select>
+          <label class="f">Opacity <span id="opVal" style="float:right;font-family:var(--mono)">80%</span></label>
+          <input type="range" id="opacity" min="0" max="100" value="80">
+          <label class="f" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="showTgt" checked style="width:auto"> Show targets</label>
+        </div>
+        <div class="float hoverbox" id="hoverBox" hidden></div>
+        <div class="float legend" id="legend">
+          <h4 id="lgTitle">Layer</h4>
+          <div class="gradbar" id="lgBar"></div>
+          <div class="ends"><span id="lgLo">—</span><span id="lgHi">—</span></div>
+          <div class="desc" id="lgDesc"></div>
+          <div class="keys"><span><i style="background:transparent;border:2px solid #ffd400"></i>Known Mn workings (OSM)</span><span><i style="background:#facc15;border:2px solid #1c1b19;border-radius:50%"></i>Known deposit (USGS)</span><span><i style="background:#f97316"></i>High-priority target</span><span><i style="background:#a585ff"></i>Other target</span></div>
+        </div>
+      </div>
+      <aside class="panel">
+        <!-- data -->
+        <div class="pv" data-p="data">
+          <div class="panel-h"><h2>Exploration data <span class="locNm" style="color:var(--muted);font-weight:500"></span></h2><p id="dataSub">Real Sentinel-2, Sentinel-1 and Copernicus DEM data on a shared 20 m grid.</p></div>
+          <div class="panel-b">
+            <div class="card" id="locCard" style="border-color:var(--accent)">
+              <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div style="min-width:0"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600">Location · all modules</div><h3 style="margin:2px 0 0" id="locName">—</h3></div><span class="badge b-acc" id="locKind"></span></div>
+              <p class="sub" id="locSub" style="margin:4px 0 10px"></p>
+              <button class="btn ghost" id="locChange">⌖ Change location</button>
+            </div>
+            <div id="dataBody"><div class="skel"></div><div class="skel"></div><div class="skel" style="width:60%"></div></div>
+          </div>
+        </div>
+        <!-- prospectivity -->
+        <div class="pv" data-p="pros" hidden>
+          <div class="panel-h"><h2>Prospectivity targets <span class="locNm" style="color:var(--muted);font-weight:500"></span></h2><p>Click a target to see why the model scored it.</p></div>
+          <div class="panel-b">
+            <div id="validBox"></div>
+            <div id="explainBox"></div>
+            <h5>Look-alike areas (model similarity, not proof)</h5>
+            <div class="list" id="tgtList"><div class="skel"></div><div class="skel"></div></div>
+          </div>
+        </div>
+        <!-- agent -->
+        <div class="pv" data-p="agent" hidden>
+          <div class="panel-h"><h2>Agentic exploration <span class="locNm" style="color:var(--muted);font-weight:500"></span></h2><p>Six agents gather evidence and propose the next, cheapest informative step.</p></div>
+          <div class="panel-b">
+            <label class="f" style="margin-top:0">Target</label>
+            <div class="row" style="flex-wrap:nowrap"><select id="agentTgt"></select><button class="btn" id="runAgent">Run agents</button></div>
+            <div id="agentBody" style="margin-top:14px"><div class="empty">Pick a target and run the agents.<br>They will propose an action for a geologist to review.</div></div>
+            <h5>Recent recommendations</h5>
+            <div id="recList"></div>
+          </div>
+        </div>
+        <!-- get images for a place in India -> project folder + zip -->
+        <div class="pv" data-p="pkg" hidden>
+          <div class="panel-h"><h2>Get images for a place (India)</h2><p>Click any place on the India map and give it a name. Every image the analysis needs is downloaded into the project folder and zipped.</p></div>
+          <div class="panel-b">
+            <div class="callout info"><span class="ic">i</span><div>Fetched automatically from free public archives: the clearest <b>Sentinel-2</b> scene (7 bands + cloud mask, Element84 Earth Search on AWS), <b>Sentinel-1</b> radar VV + VH (Microsoft Planetary Computer) and the <b>Copernicus DEM</b>. The files keep their original values and are cut to your box. Saved in <span class="mono">image_packages/&lt;name&gt;/</span> as separate files and as <span class="mono">&lt;name&gt;.zip</span>.</div></div>
+            <div class="grid2" style="gap:8px"><div><label class="f" style="margin-top:0">Latitude</label><input type="number" id="pkLat" step="0.0001" placeholder="click the map"></div><div><label class="f" style="margin-top:0">Longitude</label><input type="number" id="pkLon" step="0.0001" placeholder="click the map"></div></div>
+            <div class="grid2" style="gap:8px"><div><label class="f">Area size</label><select id="pkHalf"><option value="1">2 × 2 km</option><option value="2">4 × 4 km</option><option value="3" selected>6 × 6 km</option><option value="4">8 × 8 km</option></select></div><div><label class="f">Name for the folder and zip</label><input type="text" id="pkName" maxlength="60" placeholder="e.g. Tirodi block"></div></div>
+            <div id="pkPres" style="margin-top:10px"></div>
+            <div class="row" style="margin-top:12px"><button class="btn" id="pkGo">⬇ Fetch images &amp; make zip</button></div>
+            <div id="pkLog" style="margin-top:12px"></div>
+            <h5>Packages in the project folder <span class="mono" style="text-transform:none;letter-spacing:0">image_packages/</span></h5>
+            <div id="pkList"><div class="skel"></div></div>
+          </div>
+        </div>
+        <!-- find Mn from your own images -->
+        <div class="pv" data-p="upload" hidden>
+          <div class="panel-h"><h2>Find manganese from your images</h2><p>Give a place, upload the satellite images the model asks for, and see which ground looks like known manganese ground (similarity, not proof).</p></div>
+          <div class="panel-b">
+            <div class="steps" id="upSteps"><div class="on">1 · Place</div><div>2 · Images</div><div>3 · Result</div></div>
+            <div id="upStep1">
+              <div class="card" style="border-color:var(--accent)"><h3 style="margin:0">Use an image package from the project folder</h3>
+                <p class="sub" style="margin:4px 0 8px">Zips made on <a href="#" onclick="go('pkg');return false">Get images (India)</a>, stored in <span class="mono">image_packages/</span>. The server reads the zip directly, so there's nothing to upload.</p>
+                <div id="upPkgList"><div class="skel"></div></div></div>
+              <h5>Or upload your own images</h5>
+              <label class="f" style="margin-top:0">Search a mine, district, state or country (worldwide)</label>
+              <div class="ac"><input type="text" id="upQ" placeholder="e.g. Balaghat, Odisha, Kalahari, Brazil, Arkansas" autocomplete="off" spellcheck="false"><div class="acl" id="upQList" hidden></div></div>
+              <div id="upKnown"></div>
+              <p class="sub" style="margin:12px 0 0">Pick a known location above, type coordinates, or click the map.</p>
+              <div class="grid2" style="gap:8px"><div><label class="f" style="margin-top:0">Latitude</label><input type="number" id="upLat" step="0.0001" placeholder="e.g. 21.8480"></div><div><label class="f" style="margin-top:0">Longitude</label><input type="number" id="upLon" step="0.0001" placeholder="e.g. 80.2260"></div></div>
+              <div class="grid2" style="gap:8px"><div><label class="f">Area size</label><select id="upHalf"><option value="2">4 &times; 4 km</option><option value="3" selected>6 &times; 6 km</option><option value="4">8 &times; 8 km</option><option value="6">12 &times; 12 km</option><option value="8">16 &times; 16 km</option></select></div><div><label class="f">Name (optional)</label><input type="text" id="upName" placeholder="e.g. Tirodi block"></div></div>
+              <div class="row" style="margin-top:12px"><button class="btn" id="upStart">Next: which images do I need? →</button></div>
+            </div>
+            <div id="upStep2" hidden></div>
+            <div id="upLog" style="margin-top:12px"></div>
+            <div id="upOut"></div>
+          </div>
+        </div>
+        <!-- scan new area -->
+        <div class="pv" data-p="scan" hidden>
+          <div class="panel-h"><h2>Scan a new area</h2><p>Click the map to choose a centre. Real satellite data is downloaded for the place (2&ndash;4 min).</p></div>
+          <div class="panel-b">
+            <div class="callout warn"><span class="ic">!</span><div><b>Answers "where to look", not "how much".</b> Tonnage needs drillholes; upload them on the Resources page. The answer comes from recorded mines, plus the manganese detector once it has passed its test.</div></div>
+            <label class="f" style="margin-top:0">Search a mine, district, state or country (worldwide)</label>
+            <div class="ac"><input type="text" id="scQ" placeholder="e.g. Balaghat, Odisha, Kalahari, Brazil, Arkansas" autocomplete="off" spellcheck="false"><div class="acl" id="scQList" hidden></div></div>
+            <div id="scKnown" style="margin-bottom:10px"></div>
+            <div class="grid2" style="gap:8px"><div><label class="f" style="margin-top:0">Latitude</label><input type="number" id="scLat" step="0.0001" value="21.9700"></div><div><label class="f" style="margin-top:0">Longitude</label><input type="number" id="scLon" step="0.0001" value="80.4700"></div></div>
+            <div class="grid2" style="gap:8px"><div><label class="f">Size</label><select id="scHalf"><option value="2">4 &times; 4 km</option><option value="3" selected>6 &times; 6 km</option><option value="4">8 &times; 8 km</option><option value="6">12 &times; 12 km</option><option value="8">16 &times; 16 km</option></select></div><div><label class="f">Name (optional)</label><input type="text" id="scName" placeholder="e.g. Ukwa belt"></div></div>
+            <div class="row" style="margin-top:12px"><button class="btn" id="scRun">Scan this area</button><button class="btn ghost" id="scView">Show on map</button></div>
+            <div id="scLog" style="margin-top:12px"></div>
+            <div id="scOut"></div>
+            <h5>Scanned areas</h5>
+            <div id="scList"><div class="empty">None yet</div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- RESOURCES -->
+    <div class="view page" id="resview">
+      <div class="page-in">
+        <div class="page-h"><div><h1>Resource estimation <span class="locNm" style="color:var(--muted);font-weight:500"></span></h1><p>Grade, ore tonnage, contained manganese and their uncertainty, estimated from drillholes by kriging.</p></div></div>
+        <div class="card" id="locDeposits" hidden></div>
+        <div class="callout warn" id="synthNote"><span class="ic">!</span><div><b>Synthetic test deposit.</b> No public Bharweli drillhole or assay data exists, so the workflow runs on a synthetic orebody shaped on the published geology (strike ~N60E, dip ~75° NW). Because the true tonnage is known, the estimate's accuracy can be measured. The officially reported figures below come from IBM and are kept separate.</div></div>
+        <div class="card" id="refCard"><h3>Officially reported: MOIL Balaghat mine</h3><p class="sub" id="refSub"></p><div class="kpis" id="refKpis" style="margin:0"></div></div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Run the estimation</h3><div class="seg" id="resMode"><button data-m="syn" class="on" id="resSynBtn">Synthetic test deposit</button><button data-m="up">Upload real drillholes</button></div></div>
+          <div id="synForm"><p class="sub">Change the drill spacing to see how uncertainty responds.</p>
+          <div class="form">
+            <div><label class="f">Cut-off grade (% Mn)</label><input type="number" id="cut" value="10" min="0" max="45"></div>
+            <div><label class="f">Spacing along strike (m)</label><input type="number" id="su" value="100" min="25" max="400"></div>
+            <div><label class="f">Spacing down dip (m)</label><input type="number" id="sv" value="80" min="20" max="300"></div>
+            <div><label class="f">Simulations</label><input type="number" id="nr" value="60" min="10" max="300"></div>
+            <button class="btn" id="runRes">Run estimate</button>
+          </div></div>
+          <div id="upForm" hidden>
+            <p class="sub">Upload your borehole tables as CSV. Column names are flexible (e.g. <code>BHID</code>, <code>East</code>, <code>Mn%</code>). The example files are the synthetic deposit placed at the Bharweli mine in real coordinates, so uploading them is a quick test.</p>
+            <div class="row" style="margin-bottom:8px"><a class="btn ghost" href="/v1/resources/template/collar.csv">Example collar.csv</a><a class="btn ghost" href="/v1/resources/template/survey.csv">Example survey.csv</a><a class="btn ghost" href="/v1/resources/template/assay.csv">Example assay.csv</a></div>
+            <div class="form" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+              <div><label class="f">Collar (required): hole_id, x, y, z, azimuth, dip</label><input type="file" id="fCollar" accept=".csv,text/csv"></div>
+              <div><label class="f">Assay (required): hole_id, from_m, to_m, mn_pct, density</label><input type="file" id="fAssay" accept=".csv,text/csv"></div>
+              <div><label class="f">Survey (optional): hole_id, depth_m, azimuth, dip</label><input type="file" id="fSurvey" accept=".csv,text/csv"></div>
+            </div>
+            <div class="form" style="margin-top:4px">
+              <div><label class="f">Cut-off grade (% Mn)</label><input type="number" id="upCut" value="10" min="0" max="45"></div>
+              <div><label class="f">Ore-plane strike (&deg;, blank = fit)</label><input type="number" id="upStrike" placeholder="auto"></div>
+              <div><label class="f">Ore-plane dip (&deg;, blank = fit)</label><input type="number" id="upDip" placeholder="auto"></div>
+              <div><label class="f">Density if missing (t/m&sup3;)</label><input type="number" id="upDens" value="3.6" step="0.1"></div>
+              <button class="btn" id="runUp">Estimate from my data</button>
+            </div>
+          </div>
+        </div>
+        <div id="resOut"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCTION -->
+    <div class="view page" id="prodview">
+      <div class="page-in">
+        <div class="page-h"><div><h1>Production outlook <span class="locNm" style="color:var(--muted);font-weight:500"></span></h1><p>Supply, demand and shortfall under scenarios. Forecasts are made at all-India level only, because per-mine history is a single data point.</p></div>
+          <div class="seg" id="scenSeg"></div></div>
+        <div id="prodLoc"></div>
+        <div class="kpis" id="prodKpis"></div>
+        <div class="grid-3-1">
+          <div class="card"><div id="chartSD" class="chart"></div></div>
+          <div class="card"><h3>Scenario assumptions</h3><p class="sub" id="scenDesc"></p><ul id="scenAssump" style="padding-left:18px;margin:0;font-size:13px;line-height:1.6"></ul>
+            <div class="callout info" style="margin-top:14px"><span class="ic">i</span><div id="fitNote"></div></div></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><div id="chartSF" class="chart"></div></div>
+          <div class="card"><div id="chartMOIL" class="chart"></div></div>
+        </div>
+        <div class="card"><h3>Observed inputs</h3><p class="sub">IBM Indian Minerals Yearbook 2021–2023 (official, to 2022-23); later years are Ministry of Mines provisional figures, flagged.</p><div style="overflow-x:auto" id="histTbl"></div></div>
+      </div>
+    </div>
+    <!-- MANGANESE AI MACHINE LEARNING & DETECTION VIEW -->
+    <div class="view page" id="mnaiview">
+      <div class="page-in">
+        <div class="page-h">
+          <div>
+            <h1>Manganese AI Model Training &amp; Spatial Detection</h1>
+            <p>5-Step Machine Learning (Sentinel-2 bands, alteration indices, PCA, SAM/CEM, Macrostrat geology) with spatially independent 70/30 hold-out benchmark and verified target prediction.</p>
+          </div>
+          <div class="row">
+            <span class="chip" id="mnAiActiveChip" style="border-color:var(--accent)"><span class="dot" style="background:var(--accent)"></span><span id="mnAiActiveModelTxt">Active Model: Loading…</span></span>
+          </div>
+        </div>
+
+        <!-- Section A: Ground Truth Dataset Summary -->
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h3 style="margin:0">Verified Training Dataset &amp; Ground Truth</h3>
+            <span class="badge b-ok" id="mnAiDsBadge">Verified · 0% Geographic Leakage</span>
+          </div>
+          <p class="sub">Compiled from official geological surveys, state mineral departments, and peer-reviewed literature. No target leakage: coordinates and names are excluded from model features.</p>
+          <div class="kpis" id="mnAiDatasetKpis">
+            <div class="kpi"><div class="v" id="mnAiKpiTotal">701</div><div class="l">Total Verified Samples</div></div>
+            <div class="kpi"><div class="v" id="mnAiKpiMn" style="color:var(--ok)">235</div><div class="l">Verified Mn Deposits (Class 1)</div></div>
+            <div class="kpi"><div class="v" id="mnAiKpiNeg" style="color:var(--info)">460</div><div class="l">Negative Controls (Class 0)</div></div>
+            <div class="kpi"><div class="v" id="mnAiKpiFeats" style="color:var(--accent)">67</div><div class="l">Feature Dimensions</div></div>
+          </div>
+          <details style="margin-top:8px">
+            <summary style="font-weight:600">View Data Sources &amp; Coverage Breakdown (GSI, IBM, MOIL, USGS, Literature)</summary>
+            <div style="overflow-x:auto;margin-top:10px" id="mnAiSourcesTable">
+              <table style="width:100%">
+                <thead>
+                  <tr><th>Source Authority</th><th>Geological Region</th><th>Verification Type</th><th>Status</th></tr>
+                </thead>
+                <tbody id="mnAiSourcesBody">
+                  <tr><td><b>GSI &amp; NGDR</b></td><td>Sausar Belt (MP/MH) &amp; CSB (Karnataka)</td><td>Field Survey &amp; Geo-Database</td><td><span class="badge b-ok">Verified</span></td></tr>
+                  <tr><td><b>IBM &amp; MOIL Ltd</b></td><td>Central India &amp; Eastern Ghats</td><td>Operating &amp; Past Mined Ore Bodies</td><td><span class="badge b-ok">Verified</span></td></tr>
+                  <tr><td><b>USGS MRDS</b></td><td>Global (24 mineralized countries)</td><td>Location-Checked Ore Deposits</td><td><span class="badge b-ok">Verified</span></td></tr>
+                  <tr><td><b>Geoscience Literature</b></td><td>Chitradurga, Sandur &amp; Balaghat</td><td>Lab Spectroscopy &amp; Geochemistry</td><td><span class="badge b-ok">Peer-Reviewed</span></td></tr>
+                  <tr><td><b>Sentinel-2 &amp; DEM</b></td><td>Global &amp; Pan-India Coverage</td><td>Level-2A Surface Reflectance</td><td><span class="badge b-ok">10 m / 20 m</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- Section B & C: Model Benchmark Cards & Training Controls -->
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h3 style="margin:0">Model Benchmark &amp; Training Pipeline</h3>
+            <div class="row" style="gap:6px">
+              <button class="btn ghost" id="btnMnAiFetchData">↻ Fetch Ground Truth</button>
+              <button class="btn ghost" id="btnMnAiPrepFeatures">⚙ Prepare Features</button>
+              <button class="btn ghost" id="btnMnAiTrainSelected">▶ Train Selected</button>
+              <button class="btn" id="btnMnAiTrainAll">⚡ Train &amp; Compare All</button>
+            </div>
+          </div>
+          <p class="sub">All models are trained and benchmarked on a spatially independent 70/30 group split (clusters of regions isolated to test real generalization).</p>
+          <div id="mnAiTrainLog" style="margin-bottom:12px"></div>
+          <div class="grid2" id="mnAiModelCardsGrid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+            <div class="skel" style="height:140px"></div>
+            <div class="skel" style="height:140px"></div>
+            <div class="skel" style="height:140px"></div>
+          </div>
+        </div>
+
+        <!-- Section D: Model Evaluation & Comparison -->
+        <div class="card" id="mnAiEvalSection">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h3 style="margin:0">Model Evaluation &amp; Scientific Explainability</h3>
+            <span class="badge b-info" id="mnAiEvalBadge">70/30 Spatial Holdout</span>
+          </div>
+          <p class="sub">Side-by-side performance metrics on 183 spatially unseen test locations (63 Mn deposits, 120 negative sites).</p>
+          
+          <div class="grid2" style="margin-bottom:16px">
+            <div>
+              <div id="mnAiChartCompare" style="height:320px"></div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 8px;font-size:13px;text-transform:uppercase;color:var(--muted)">Active Model Confusion Matrix</h4>
+              <div id="mnAiConfusionMatrixVisual" style="background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px">
+                <!-- Confusion matrix rendered here -->
+              </div>
+              <h4 style="margin:16px 0 8px;font-size:13px;text-transform:uppercase;color:var(--muted)">Top Contributing Decision Features</h4>
+              <div id="mnAiTopFeaturesList" class="list" style="font-size:12.5px">
+                <!-- Top features injected here -->
+              </div>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table id="mnAiComparisonTable">
+              <thead>
+                <tr>
+                  <th>Model Architecture</th>
+                  <th class="n">Train Acc</th>
+                  <th class="n">Test Acc</th>
+                  <th class="n">Precision</th>
+                  <th class="n">Recall</th>
+                  <th class="n">F1 Score</th>
+                  <th class="n">ROC-AUC</th>
+                  <th class="n">PR-AUC</th>
+                  <th class="n">Action</th>
+                </tr>
+              </thead>
+              <tbody id="mnAiComparisonTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section E: Manganese Prediction for New Locations (Interactive Global & India Map Click) -->
+        <div class="card" id="mnAiPredictSection">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+            <div>
+              <h3 style="margin:0 0 2px">Global &amp; India Click-to-Detect Manganese Map</h3>
+              <p class="sub" style="margin:0">Click any location on the map (India or anywhere globally) to run all trained ML models, view accuracy, check whether manganese is present &amp; how much, and automatically store all details in the table below.</p>
+            </div>
+            <div class="row" style="gap:6px;flex-wrap:wrap">
+              <button class="btn ghost" id="btnMnAiFocusIndia" style="font-size:12px;padding:5px 10px">🇮🇳 Focus India</button>
+              <button class="btn ghost" id="btnMnAiFocusGlobal" style="font-size:12px;padding:5px 10px">🌍 Global View</button>
+              <button class="btn ghost" id="btnMnAiFocusBharweli" style="font-size:12px;padding:5px 10px">⌖ Bharweli Pilot</button>
+              <div class="seg" id="mnAiBaseSeg">
+                <button data-b="sat" class="on">Satellite</button>
+                <button data-b="osm">Streets</button>
+                <button data-b="vec">Vector</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Clickable Map -->
+          <div style="position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px">
+            <div id="mnAiMap" style="height:400px;width:100%;cursor:crosshair"></div>
+            <div style="position:absolute;bottom:10px;left:10px;z-index:450;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:11.5px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <span id="mnAiMapCursor" class="mono" style="color:var(--muted)">Click anywhere on map to analyze</span>
+              <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#16a34a;margin-right:4px"></i>Mn Present</span>
+              <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#64748b;margin-right:4px"></i>Not Present / Low</span>
+              <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f59e0b;margin-right:4px"></i>Uncertain</span>
+            </div>
+          </div>
+
+          <!-- Evaluate Existing Package from image_packages/ -->
+          <div class="card" style="background:var(--surface-2);border:1px dashed var(--line);margin-bottom:14px;padding:12px 14px">
+            <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+              <div>
+                <b style="font-size:13.5px;color:var(--ink)">Evaluate Downloaded Satellite Image Package</b>
+                <p class="sub" style="margin:2px 0 0">Select any image package from <span class="mono">image_packages/</span> (Sentinel-2 L2A optical bands, radar &amp; DEM) to analyze with the trained Manganese AI model.</p>
+              </div>
+              <a href="#" onclick="go('pkg');return false" style="font-size:12.5px;font-weight:600;color:var(--accent)">+ Fetch new package on India map →</a>
+            </div>
+            <div class="row" style="gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap">
+              <select id="mnAiPkgSelect" style="max-width:340px;flex:1;min-width:220px;padding:6px 10px"></select>
+              <button class="btn" id="btnMnAiRunPkgPredict" style="background:#4f46e5;color:#fff">★ Analyze Package with AI Model</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <span style="font-size:12px;color:var(--muted);margin-right:6px">Quick presets (India &amp; Global):</span>
+            <div class="row" style="gap:6px;margin-top:6px">
+              <button class="chip" onclick="setMnAiCoord(21.8480, 80.2260, 'Bharweli Mine (Balaghat, India)', 1.5, true)">★ Bharweli Mine (India)</button>
+              <button class="chip" onclick="setMnAiCoord(21.9700, 80.4700, 'Ukwa Mine (Balaghat, India)', 1.5, true)">★ Ukwa Mine (India)</button>
+              <button class="chip" onclick="setMnAiCoord(21.3995, 79.2604, 'Mansar Mine (Nagpur, India)', 1.5, true)">★ Mansar Mine (India)</button>
+              <button class="chip" onclick="setMnAiCoord(-27.2500, 22.9500, 'Kalahari Manganese Field (South Africa)', 1.5, true)">★ Kalahari Field (Global)</button>
+              <button class="chip" onclick="setMnAiCoord(26.9500, 70.8500, 'Thar Desert Sand (India Negative)', 1.5, true)">✕ Thar Desert (Negative)</button>
+              <button class="chip" onclick="setMnAiCoord(30.9000, 75.8500, 'Punjab Plain (India Negative)', 1.5, true)">✕ Punjab Plain (Negative)</button>
+            </div>
+          </div>
+
+          <div class="form" style="grid-template-columns:1fr 1fr 110px 180px 180px auto;gap:10px;margin-bottom:14px">
+            <div>
+              <label class="f" style="margin-top:0">Latitude</label>
+              <input type="number" id="mnAiInputLat" step="0.0001" value="21.8480" placeholder="e.g. 21.8480">
+            </div>
+            <div>
+              <label class="f" style="margin-top:0">Longitude</label>
+              <input type="number" id="mnAiInputLon" step="0.0001" value="80.2260" placeholder="e.g. 80.2260">
+            </div>
+            <div>
+              <label class="f" style="margin-top:0">Radius (km)</label>
+              <select id="mnAiInputRadius">
+                <option value="1.0">1.0 km</option>
+                <option value="1.5" selected>1.5 km</option>
+                <option value="2.5">2.5 km</option>
+                <option value="5.0">5.0 km</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" style="margin-top:0">Site Name (optional)</label>
+              <input type="text" id="mnAiInputSiteName" placeholder="Auto from location">
+            </div>
+            <div>
+              <label class="f" style="margin-top:0">Primary Model</label>
+              <select id="mnAiSelectModelDropdown"></select>
+            </div>
+            <div>
+              <label class="f" style="margin-top:0">&nbsp;</label>
+              <button class="btn" id="btnMnAiRunPredict" style="width:100%">Run Prediction</button>
+            </div>
+          </div>
+
+          <div id="mnAiPredictOutput"></div>
+        </div>
+
+        <!-- Section F: Persistent Stored Locations & Manganese Detection Details Table -->
+        <div class="card" id="mnAiHistorySection">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px">
+            <div>
+              <h3 style="margin:0 0 2px">Stored Locations &amp; Manganese Detection Database</h3>
+              <p class="sub" style="margin:0">Every clicked Global or India location is automatically saved here with presence status, probability, estimated % Mn, model accuracy, host rock, and full explanation.</p>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <a class="btn ghost" href="/v1/manganese/locations-history/export.csv" download="manganese_locations_history.csv">⬇ Export Table (.csv)</a>
+              <button class="btn ghost" id="btnMnAiRefreshHistory">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="kpis" style="margin-bottom:12px">
+            <div class="kpi"><div class="v" id="mnHistTotal">0</div><div class="l">Total Stored Locations</div></div>
+            <div class="kpi"><div class="v" id="mnHistPresent" style="color:var(--ok)">0</div><div class="l">Manganese Present</div></div>
+            <div class="kpi"><div class="v" id="mnHistIndia" style="color:var(--accent)">0</div><div class="l">India Locations</div></div>
+            <div class="kpi"><div class="v" id="mnHistGlobal" style="color:var(--info)">0</div><div class="l">Global Locations</div></div>
+          </div>
+
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <div class="seg" id="mnHistFilterSeg">
+              <button data-f="all" class="on">All Locations</button>
+              <button data-f="present">✓ Mn Present Only</button>
+              <button data-f="india">🇮🇳 India</button>
+              <button data-f="global">🌍 Global</button>
+            </div>
+            <input type="text" id="mnHistSearch" placeholder="Search location, country, state, lithology, verdict…" style="max-width:340px">
+          </div>
+
+          <div style="overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--line);border-radius:10px">
+            <table id="mnAiHistoryTable">
+              <thead style="position:sticky;top:0;background:var(--surface);z-index:2">
+                <tr>
+                  <th>Location &amp; Region</th>
+                  <th>Coordinates</th>
+                  <th>Mn Present?</th>
+                  <th class="n">Prob. &amp; How Much</th>
+                  <th>Models &amp; Accuracy</th>
+                  <th>Explanation &amp; Indicators</th>
+                  <th class="n">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="mnAiHistoryTbody">
+                <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">Click any location on the map above or run a prediction to populate stored records.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+<!-- location chooser: shown first, before any module -->
+<div class="gate" id="gate">
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start">
+      <div><div class="brand" style="min-width:0;margin-bottom:10px"><div class="logo">Mn</div><span>Mn Exploration Intelligence</span></div>
+        <h2 id="gateTitle" style="margin:0;font-size:20px;letter-spacing:-.01em">Choose a location to explore</h2>
+        <p class="sub" style="margin:4px 0 0">Exploration data, prospectivity, resources, agentic exploration and production outlook will all be shown for this location.</p></div>
+      <button class="iconbtn" id="gateClose" title="Close" hidden>✕</button>
+    </div>
+    <div id="gateContinue" style="margin-top:14px"></div>
+    <label class="f">Search a mine, district, state or country (worldwide)</label>
+    <div class="ac"><input type="text" id="loQ" placeholder="e.g. Balaghat, Odisha, Kalahari, Brazil, Arkansas" autocomplete="off" spellcheck="false"><div class="acl" id="loQList" hidden></div></div>
+    <div class="row" style="margin-top:8px;gap:6px;flex-wrap:nowrap"><span class="sub" style="margin:0;white-space:nowrap">or any point:</span><input type="number" id="loLat" step="0.0001" placeholder="latitude" style="min-width:0"><input type="number" id="loLon" step="0.0001" placeholder="longitude" style="min-width:0"><button class="btn ghost" id="loPt" style="white-space:nowrap">Check</button></div>
+    <div id="loKnown"></div>
+    <div id="loPick"></div>
+    <h5>Already analysed locations</h5>
+    <div id="loList"><div class="skel"></div><div class="skel"></div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const api=async(p,o)=>{const r=await fetch(p,o);if(!r.ok)throw new Error(`${r.status} ${p}`);return r.json()};
+const post=(p,b)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+const fmt=(v,d=0)=>v==null||isNaN(v)?'—':Number(v).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const mt=v=>fmt(v/1e6,2);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+const okPoint=b=>isFinite(b.lat)&&isFinite(b.lon)&&b.lat>=-60&&b.lat<=72&&b.lon>=-180&&b.lon<=180&&!(b.lat===0&&b.lon===0);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- theme ---------- */
+const savedTheme=(()=>{try{return localStorage.getItem('mn-theme')}catch(e){return null}})();
+if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+$('#themeBtn').onclick=()=>{const dark=isDark();const t=dark?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mn-theme',t)}catch(e){};redrawCharts()};
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+const plotLayout=(extra={})=>({paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter, sans-serif',size:12,color:css('--ink-2')},
+  margin:{l:56,r:16,t:44,b:44},legend:{orientation:'h',y:-0.18,font:{size:11}},hoverlabel:{font:{family:'Inter'}},
+  xaxis:{gridcolor:css('--line'),zerolinecolor:css('--line'),...(extra.xaxis||{})},yaxis:{gridcolor:css('--line'),zerolinecolor:css('--line'),...(extra.yaxis||{})},
+  title:{font:{size:14,color:css('--ink')},x:0,xanchor:'left',...(extra.title||{})},...Object.fromEntries(Object.entries(extra).filter(([k])=>!['xaxis','yaxis','title'].includes(k)))});
+const pcfg={responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d']};
+
+/* ---------- navigation ---------- */
+let view='data';
+function go(v){view=v;$$('.nav').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  const mapV=['data','pros','agent','scan','upload','pkg'].includes(v);
+  $('#mapview').classList.toggle('on',mapV);$('#resview').classList.toggle('on',v==='res');$('#prodview').classList.toggle('on',v==='prod');
+  const mnAiEl=$('#mnaiview');if(mnAiEl)mnAiEl.classList.toggle('on',v==='mn_ai');
+  $$('.pv').forEach(p=>p.hidden=p.dataset.p!==v);
+  if(mapV)setTimeout(()=>map.invalidateSize(),50);
+  enterScan(v==='scan'||v==='upload'||v==='pkg');   // first restore whose layers the map shows, then pick one
+  if(v==='pros'&&!$('#layerSel').value.startsWith('prospectivity'))setLayer(prosLayer());
+  if(v==='data'&&$('#layerSel').value.startsWith('prospectivity'))setLayer('truecolor');
+  if(v==='prod')loadProd();if(v==='res')loadRes();if(v==='agent')loadRecs();
+  if(v==='mn_ai')initMnAI();
+  if(v==='data'&&locOv)map.invalidateSize();
+  try{history.replaceState(null,'','#'+v)}catch(e){}}
+$$('.nav').forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+/* ---------- map ---------- */
+let _basemapDataPromise=null;
+function getBasemapData(){
+  if(!_basemapDataPromise){
+    _basemapDataPromise=Promise.all([
+      api('/v1/basemap/world.geojson').catch(()=>({type:'FeatureCollection',features:[]})),
+      api('/v1/basemap/india-states.geojson').catch(()=>({type:'FeatureCollection',features:[]}))
+    ]);
+  }
+  return _basemapDataPromise;
+}
+function mountOfflineVectorBasemap(targetMap){
+  if(!targetMap.getPane('vectorBase')){
+    const pane=targetMap.createPane('vectorBase');
+    pane.style.zIndex=180;
+    pane.style.pointerEvents='none';
+  }
+  getBasemapData().then(([world,india])=>{
+    const dark=isDark();
+    L.geoJSON(world,{
+      pane:'vectorBase',interactive:false,
+      style:f=>{
+        const isInd=(f.properties&&f.properties.name||'').toLowerCase()==='india';
+        return {
+          color:isInd?'#6d3fd4':(dark?'#475569':'#94a3b8'),
+          weight:isInd?1.5:0.8,
+          fillColor:isInd?(dark?'#262436':'#f5f2eb'):(dark?'#1e293b':'#f3f1ea'),
+          fillOpacity:1
+        };
+      }
+    }).addTo(targetMap);
+    L.geoJSON(india,{
+      pane:'vectorBase',interactive:false,
+      style:{color:dark?'#8b5cf6':'#7c3aed',weight:0.7,dashArray:'3 3',fillOpacity:0}
+    }).addTo(targetMap);
+  });
+}
+
+const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([22.5,80],5);
+L.control.zoom({position:'topright'}).addTo(map);L.control.scale({position:'bottomright',imperial:false}).addTo(map);
+mountOfflineVectorBasemap(map);
+const bases={sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagery © Esri'}),
+  osm:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'})};
+let base=bases.sat.addTo(map);
+$$('#baseSeg button').forEach(b=>b.onclick=()=>{$$('#baseSeg button').forEach(x=>x.classList.toggle('on',x===b));if(base){map.removeLayer(base);base=null}if(b.dataset.b!=='vec'){base=bases[b.dataset.b].addTo(map);base.bringToBack()}});
+const CMAPS={prospectivity:'magma',uncertainty:'viridis',optical:'viridis',sar:'gray',terrain:'terrain',structure:'magma',model_output:'magma'};
+const GRAD={magma:'linear-gradient(90deg,#000004,#3b0f70,#8c2981,#de4968,#fe9f6d,#fcfdbf)',viridis:'linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)',gray:'linear-gradient(90deg,#000,#fff)',terrain:'linear-gradient(90deg,#333399,#0294fa,#24d36d,#fefe98,#8a6e5a,#fff)'};
+const NICE={B02:'Blue (B02)',B03:'Green (B03)',B04:'Red (B04)',B05:'Red-edge (B05)',B08:'NIR (B08)',B11:'SWIR-1 (B11)',B12:'SWIR-2 (B12)',ndvi:'Vegetation index (NDVI)',albedo:'Albedo (brightness)',ferric_iron:'Ferric-iron ratio',ferrous_iron:'Ferrous-iron ratio',clay_hydroxyl:'Clay / hydroxyl ratio',oxide_dark_index:'Dark-oxide index',bsi:'Bare-soil index',vv_db:'Radar VV (dB)',vh_db:'Radar VH (dB)',vh_vv_db:'Radar VH−VV ratio',sar_texture:'Radar texture',elevation_m:'Elevation (m)',slope_deg:'Slope (°)',tpi_m:'Topographic position',roughness_m:'Terrain roughness',lineament_density:'Lineament density',ene_lineament_density:'ENE lineament density',prospectivity_combined:'Prospectivity — combined',prospectivity_surface_analogue:'Prospectivity — surface model',prospectivity_geologic_setting:'Prospectivity — terrain/structure model',prospectivity_uncertainty:'Prospectivity uncertainty',prospectivity_transfer:'Old single-site model score (not used)',prospectivity_transfer_uncertainty:'Transfer uncertainty',prospectivity_transfer_surface:'Transfer: surface model',prospectivity_transfer_geologic:'Transfer: terrain/structure model',novelty:'Unfamiliar ground for the old model'};
+let layerCtx=null; // whose rasters the map shows: null = Bharweli pilot, otherwise an area_id
+let loc='pilot',locMeta=null,locOv=null,wkLayer=null,depLayer=null; // the ACTIVE location of the whole dashboard
+const prosLayer=()=>layerCtx?'prospectivity_transfer':'prospectivity_combined';
+const lurl=(n,cm,meta)=>(layerCtx?`/v1/areas/${layerCtx}/layers/${n}`:`/v1/exploration/layers/${n}`)+(meta?'/meta':'.png')+`?cmap=${cm}`;
+let layers=[],overlay=null,tgtLayer=null,tgtById={},targets=[],activeTgt=null;
+function cmapFor(n){const l=layers.find(x=>x.layer_name===n)||{};if(n.includes('uncertainty')||n==='novelty')return 'viridis';if(n.startsWith('prospectivity'))return 'magma';if(n==='elevation_m')return 'terrain';if(n==='ndvi')return 'viridis';return CMAPS[l.modality]||'viridis'}
+async function setLayer(n){
+  if(n==='truecolor'){n='B04'}
+  $('#layerSel').value=n;const cm=cmapFor(n);
+  try{const m=await api(lurl(n,cm,true));
+    if(overlay)map.removeLayer(overlay);overlay=L.imageOverlay(lurl(n,cm,false),m.bounds,{opacity:$('#opacity').value/100,interactive:false}).addTo(map);
+    const l=layers.find(x=>x.layer_name===n)||{};
+    $('#lgTitle').textContent=NICE[n]||n;$('#lgBar').style.background=GRAD[cm]||GRAD.viridis;
+    $('#lgLo').textContent=fmtR(m.range[0]);$('#lgHi').textContent=fmtR(m.range[1])+(l.units&&!/index|ratio|percentile|fraction/.test(l.units)?' '+l.units:'');
+    $('#lgDesc').textContent=n==='novelty'?'Old single-site model: how unusual the ground is for it. Not used in answers.':n.startsWith('prospectivity_transfer')?'Old single-site model score. It failed the no-manganese test, so it is not used to answer whether manganese is present.':n.startsWith('prospectivity')?'Relative percentile rank, uncalibrated. Brighter = more like the known workings.':(l.description||'')}catch(e){toast('Could not load layer '+n)}}
+const fmtR=v=>Math.abs(v)>=100?fmt(v,0):Math.abs(v)>=1?fmt(v,2):fmt(v,3);
+$('#layerSel').onchange=e=>setLayer(e.target.value);
+$('#opacity').oninput=e=>{$('#opVal').textContent=e.target.value+'%';overlay&&overlay.setOpacity(e.target.value/100)};
+$('#showTgt').onchange=e=>{const L_=areaMode?hsLayer:tgtLayer;if(!L_)return;e.target.checked?L_.addTo(map):map.removeLayer(L_)};
+
+function buildLayerSel(ls=layers){
+  const groups={};ls.forEach(l=>(groups[l.modality]=groups[l.modality]||[]).push(l));
+  const gname={optical:'Sentinel-2 optical',sar:'Sentinel-1 radar',terrain:'Terrain (DEM)',structure:'Structure (DEM proxy)',model_output:'Model outputs'};
+  $('#layerSel').innerHTML=['model_output','optical','sar','terrain','structure'].filter(g=>groups[g]).map(g=>`<optgroup label="${gname[g]}">${groups[g].map(l=>`<option value="${l.layer_name}">${NICE[l.layer_name]||l.layer_name}</option>`).join('')}</optgroup>`).join('');}
+
+/* ---------- boot ---------- */
+(async()=>{
+  try{const h=await api('/health');$('#healthTxt').textContent='API online';$('#dsChip').textContent=h.dataset_version}catch(e){$('#healthDot').style.background=css('--bad');$('#healthTxt').textContent='API offline';}
+  openGate();                       // nothing loads until a location is chosen
+})();
+
+/* ---------- location chooser (first screen) ---------- */
+let firstLoc=true;
+const startView=(()=>{const s=(location.hash||'#data').slice(1);return ['data','pros','res','agent','prod','scan','upload','pkg','mn_ai'].includes(s)?s:'data'})();
+async function openGate(){
+  $('#gate').hidden=false;$('#gateClose').hidden=!locMeta;renderLocList();
+  let saved=null;try{saved=localStorage.getItem(LOCKEY)}catch(e){}
+  $('#gateContinue').innerHTML='';
+  if(saved&&!locMeta){try{const m=await api(`/v1/locations/${encodeURIComponent(saved)}`);
+    $('#gateContinue').innerHTML=`<button class="btn" id="gateCont" style="width:100%;justify-content:center">Continue with ${esc(m.name)} →</button>`;
+    $('#gateCont').onclick=()=>chooseLocation(saved)}catch(e){}}
+  setTimeout(()=>$('#loQ').focus(),50)}
+function closeGate(){$('#gate').hidden=true;clearKnown();$('#loKnown').innerHTML='';$('#loPick').innerHTML='';$('#loQ').value=''}
+async function chooseLocation(lid){
+  const box=$('#gateContinue');box.insertAdjacentHTML('beforeend','<div class="sub" id="gateLoading" style="margin-top:8px"><span class="spin"></span> Loading location…</div>');
+  try{await setLocation(lid)}catch(e){toast('Could not open this location');$('#gateLoading')&&$('#gateLoading').remove()}}
+$('#gateClose').onclick=()=>{if(locMeta)closeGate()};
+$('#loPt').onclick=()=>{const la=+$('#loLat').value,lo=+$('#loLon').value;
+  if(!$('#loLat').value||!$('#loLon').value||!okPoint({lat:la,lon:lo})){toast('Enter a latitude (-60 to 72) and longitude (-180 to 180)');return}
+  clearKnown();$('#loKnown').innerHTML='';pickCandidate({name:`${la.toFixed(4)}, ${lo.toFixed(4)}`,lat:la,lon:lo})};
+['#loLat','#loLon'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')$('#loPt').click()}));
+$('#gate').addEventListener('keydown',e=>{if(e.key==='Escape'&&locMeta&&$('#loQList').hidden)closeGate()});
+$('#gate').addEventListener('mousedown',e=>{if(e.target.id==='gate'&&locMeta)closeGate()});
+
+/* ---------- active location: every module follows it ---------- */
+const LOCKEY='mn-location';
+const DEP_STATUS_CLS={'Producer':'b-ok','Past Producer':'b-acc','Prospect':'b-info','Occurrence':'b-mute'};
+function locPlace(m){return [m.state,m.country].filter(Boolean).join(', ')}
+async function setLocation(lid,{quiet=false}={}){
+  if(!quiet){$('#loPick').innerHTML='';$('#loKnown').innerHTML='';clearKnown()}   // user switched: close the finder
+  const [m,ls]=await Promise.all([api(`/v1/locations/${encodeURIComponent(lid)}`),api(`/v1/locations/${encodeURIComponent(lid)}/layers`)]);
+  loc=lid;locMeta=m;layers=ls;try{localStorage.setItem(LOCKEY,lid)}catch(e){}
+  if(detOverlay){map.removeLayer(detOverlay);detOverlay=null}if(detHl){map.removeLayer(detHl);detHl=null}clearInterval(detPoll);
+  $('#locChipTxt').textContent=m.short_name;$('#locName').textContent=m.name;
+  $('#locKind').textContent=m.kind==='pilot'?'detailed study area':m.input_mode==='user_upload'?'your images':'analysed area';
+  $('#locSub').textContent=`${locPlace(m)} · ${m.centre.lat.toFixed(4)}, ${m.centre.lon.toFixed(4)}${m.half_size_km?` · ${m.half_size_km*2}×${m.half_size_km*2} km`:''}`;
+  $('#dataSub').textContent=`Real Sentinel-2, Sentinel-1 and Copernicus DEM data on a shared ${m.resolution_m} m grid (${m.crs}).`;
+  $$('.locNm').forEach(e=>e.textContent='· '+m.short_name);
+  resLoaded=false;lastRes=null;$('#resOut').innerHTML='';
+  $('#agentBody').innerHTML='<div class="empty">Pick a target and run the agents.<br>They will propose an action for a geologist to review.</div>';
+  if(!areaMode){layerCtx=lid==='pilot'?null:lid;buildLayerSel()}
+  await Promise.all([drawLocationLayers(),loadData(),loadTargets()]);
+  if(!areaMode){const b=m.bounds;map.flyToBounds([[b[1],b[0]],[b[3],b[2]]],{duration:quiet?0:.7,padding:[10,10]});
+    setLayer(view==='pros'?prosLayer():'B04')}
+  closeGate();
+  if(firstLoc){firstLoc=false;go(startView)}
+  else{if(view==='res')loadRes();if(view==='prod')loadProd();if(view==='agent')loadRecs()}
+  if(!quiet)toast(`Showing ${m.short_name} in all modules`)}
+async function drawLocationLayers(){
+  [wkLayer,depLayer].forEach(l=>l&&map.removeLayer(l));
+  const w=await api(`/v1/locations/${encodeURIComponent(loc)}/workings`);
+  wkLayer=L.geoJSON(w,{style:f=>({color:f.properties.is_manganese?'#ffd400':'#9ca3af',weight:2.5,fill:true,fillOpacity:.05,dashArray:'4 3'})})
+    .bindTooltip(l=>esc((l.feature.properties.name||'Unnamed quarry')+(l.feature.properties.is_manganese?' (manganese)':' (quarry, commodity unknown)')),{sticky:true});
+  if(!areaMode)wkLayer.addTo(map)}
+function drawDeposits(list){
+  if(depLayer)map.removeLayer(depLayer);
+  depLayer=L.layerGroup(list.map(d=>L.circleMarker([d.lat,d.lon],{radius:6,color:'#1c1b19',weight:2,fillColor:'#facc15',fillOpacity:1})
+    .bindTooltip(`${esc(d.name)} · ${esc(d.development_status)} (USGS)`)));
+  if(!areaMode)depLayer.addTo(map)}
+function showLocLayers(on){[wkLayer,depLayer,detHl,detOverlay].forEach(l=>l&&(on?l.addTo(map):map.removeLayer(l)));
+  if(tgtLayer){if(on&&$('#showTgt').checked)tgtLayer.addTo(map);else map.removeLayer(tgtLayer)}}
+$('#locChip').onclick=openGate;$('#locChange').onclick=openGate;
+
+/* ---------- "can manganese be present here?" - one combined, honest answer ---------- */
+const PRES={present:{icon:'✓',head:'Yes, manganese is present here (recorded)',col:'ok',short:'Present (recorded)'},
+  possible:{icon:'◐',head:'Manganese can be present here (not confirmed)',col:'warn',short:'Possible'},
+  unlikely:{icon:'✗',head:'Manganese is unlikely here',col:'line',short:'Unlikely'},
+  unknown:{icon:'?',head:'Cannot say: evidence is mixed or missing',col:'line',short:'Cannot say'}};
+function presenceReasons(pr){return `<ul style="margin:4px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55;color:var(--ink-2)">${pr.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+  ${pr.answer==='unlikely'?'<p class="sub" style="margin:4px 0 0">Unlikely is not impossible: only field sampling can rule manganese out.</p>':pr.answer==='possible'?'<p class="sub" style="margin:4px 0 0">Possible means the setting fits. Only a recorded mine or a field sample confirms manganese.</p>':''}`}
+
+/* ---------- hover: what is under the cursor? recorded manganese vs model similarity ---------- */
+let hvTimer=null,hvSeq=0,hvRing=null;
+const simWord=v=>v>=0.95?'very similar':v>=0.9?'similar':v>=0.7?'somewhat similar':'not similar';
+function hideHover(){clearTimeout(hvTimer);hvSeq++;$('#hoverBox').hidden=true;if(hvRing){map.removeLayer(hvRing);hvRing=null}}
+map.on('mousemove',e=>{if(areaMode||!locMeta||!['data','pros','agent'].includes(view))return;
+  clearTimeout(hvTimer);hvTimer=setTimeout(()=>hoverAt(e.latlng),110)});
+map.on('mouseout',hideHover);
+async function hoverAt(ll){const my=++hvSeq;let r;
+  try{r=await api(`/v1/locations/${encodeURIComponent(loc)}/point?lat=${ll.lat.toFixed(5)}&lon=${ll.lng.toFixed(5)}`)}catch(e){return}
+  if(my!==hvSeq)return;
+  if(hvRing){map.removeLayer(hvRing);hvRing=null}
+  const rm=r.recorded_manganese,L_=[];
+  if(r.presence){const P=PRES[r.presence.answer];L_.push(`<div class="hv" style="font-weight:700;color:var(--${P.col==='line'?'ink':P.col})">${P.icon} Can manganese be present here? ${P.short}</div>`)}
+  if(rm){L_.push(`<div class="hv yes">✓ Recorded manganese: ${esc(rm.name)} <span class="mu">(${esc(String(rm.status).toLowerCase())}, ${esc(rm.source)})</span></div>`);
+    if(rm.lat!=null)hvRing=L.circleMarker([rm.lat,rm.lon],{radius:16,color:'#16a34a',weight:3,fill:false,interactive:false}).addTo(map)}
+  else{const nr=r.nearest_recorded_manganese;
+    L_.push(`<div class="hv no">✗ No recorded manganese at this spot${nr?` <span class="mu">· nearest recorded: ${esc(nr.name)}, ${nr.distance_m>=1000?fmt(nr.distance_m/1000,1)+' km':nr.distance_m+' m'}</span>`:' <span class="mu">· none within 10 km</span>'}</div>`)}
+  if(r.detector_probability!=null)L_.push(`<div class="hv"><span>Manganese detector: <b>${(r.detector_probability*100).toFixed(0)}%</b> probability of manganese here</span></div>`);
+  if(r.in_other_quarry)L_.push(`<div class="hv mu">Inside a mapped quarry (${esc(r.in_other_quarry)}), commodity unknown</div>`);
+  $('#hoverBox').innerHTML=L_.join('');$('#hoverBox').hidden=false}
+
+async function renderLocList(){let l;try{l=await api('/v1/locations')}catch(e){$('#loList').innerHTML=errBox('Could not load locations - is the API running?');return}
+  const cur=locMeta?loc:null;
+  $('#loList').innerHTML=l.map(x=>`<div class="src" style="cursor:pointer;${x.location_id===cur?'background:var(--accent-soft);border-radius:8px;padding-left:8px;padding-right:8px':''}" data-lid="${esc(x.location_id)}"><div style="min-width:0"><b>${esc(x.name)}</b><div class="p">${esc(locPlace(x))}${x.kind==='pilot'?' · detailed study area (full pipeline)':''}${x.n_hotspots!=null?` · ${x.n_hotspots} hotspots`:''}${x.input_mode==='user_upload'?' · your images':''}</div></div>${x.location_id===cur?'<span class="badge b-acc">current</span>':`<span class="badge ${x.in_india?'b-mute':'b-info'}">${x.in_india?'India':x.country?esc(x.country):'world'}</span>`}</div>`).join('');
+  $$('#loList [data-lid]').forEach(e=>e.onclick=()=>{if(e.dataset.lid===cur)closeGate();else chooseLocation(e.dataset.lid)})}
+
+let loPoll=null;
+function pickCandidate(x){
+  $('#loPick').innerHTML=`<div class="card" style="background:var(--surface-2);margin:10px 0 0"><h3>${esc(x.name)}</h3>
+    <p class="sub" style="margin:2px 0 8px">${esc([x.district,x.state,x.country].filter(Boolean).join(', '))}${x.district||x.state||x.country?' · ':''}${x.lat.toFixed(4)}, ${x.lon.toFixed(4)}</p>
+    <div id="loPres" style="margin:0 0 10px"><span class="sub"><span class="spin"></span> Checking whether manganese can be present here…</span></div>
+    <div class="grid2" style="gap:8px"><div><label class="f" style="margin-top:0">Area size</label><select id="loHalf"><option value="2">4 × 4 km</option><option value="3" selected>6 × 6 km</option><option value="4">8 × 8 km</option><option value="6">12 × 12 km</option></select></div>
+    <div style="display:flex;align-items:flex-end"><button class="btn" id="loGo" style="width:100%;justify-content:center">Analyse &amp; show here</button></div></div>
+    <p class="sub" style="margin:8px 0 0" id="loHint">Downloads real Sentinel-2, Sentinel-1 and DEM data for this place and runs the model (about 3–8 minutes). Then every module shows this location.</p>
+    <div id="loLog" style="margin-top:8px"></div></div>`;
+  const check=async()=>{const h=+$('#loHalf').value;let ls=[];try{ls=await api('/v1/locations')}catch(e){}
+    const hit=ls.find(m=>m.kind==='area'&&m.half_size_km===h&&Math.abs(m.centre.lat-x.lat)<0.005&&Math.abs(m.centre.lon-x.lon)<0.005);
+    $('#loGo').textContent=hit?'Open (already analysed)':'Analyse & show here';$('#loGo').dataset.hit=hit?hit.location_id:'';
+    $('#loHint').textContent=hit?'This place was analysed before, so it opens immediately.':'Downloads real Sentinel-2, Sentinel-1 and DEM data for this place and runs the model (about 3–8 minutes). Then every module shows this location.'};
+  $('#loHalf').onchange=check;check();
+  (async()=>{let pr;try{pr=await api(`/v1/presence?lat=${x.lat}&lon=${x.lon}`)}catch(e){$('#loPres').innerHTML='';return}
+    if(!$('#loPres'))return;const P=PRES[pr.answer];
+    $('#loPres').innerHTML=`<div style="border-left:4px solid var(--${P.col==='line'?'muted':P.col});padding:4px 0 4px 10px"><div style="font-weight:700;color:var(--${P.col==='line'?'ink':P.col})">${P.icon} ${P.head}</div>${presenceReasons(pr)}</div>`})();
+  $('#loGo').onclick=async()=>{const hit=$('#loGo').dataset.hit;if(hit){setLocation(hit);return}
+    const b=$('#loGo');b.disabled=true;b.innerHTML='<span class="spin"></span> Analysing…';
+    try{const j=await post('/v1/areas/scan',{lat:x.lat,lon:x.lon,half_size_km:+$('#loHalf').value,name:[x.name,x.district||x.state,x.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', ').slice(0,80)});
+      pollJob(j.area_id,{log:'#loLog',onEnd:async st=>{b.disabled=false;b.textContent='Analyse & show here';
+        if(st==='done'){await setLocation(j.area_id);loadAreas&&loadAreas()}else if(st==='lost')$('#loLog').innerHTML=errBox('The analysis job was lost (server restarted?). Try again.')}})}
+    catch(e){b.disabled=false;b.textContent='Analyse & show here';toast('Could not start: '+e.message)}}}
+
+/* ---------- 1 data ---------- */
+async function loadData(){
+  const o=await api(`/v1/locations/${encodeURIComponent(loc)}/overview`);locOv=o;const m=o.location,qc=o.qc;
+  drawDeposits(o.known_deposits);
+  const nFail=qc.n_fail,qb=nFail?`<span class="badge ${qc.overall==='FAIL'?'b-bad':'b-warn'}">${qc.overall.replace(/_/g,' ')}</span>`:'<span class="badge b-ok">PASS</span>';
+  const src=o.sources.map(s=>`<div class="src"><div><b>${esc(s.collection||s.source_id)}</b><div class="p">${esc(s.provider)}</div></div><div style="text-align:right">${s.item_ids&&s.item_ids.length?`<span class="badge b-acc">${s.item_ids.length} ${s.item_ids.length>1?'scenes':'scene'}</span><div class="p">${esc(s.window||'')}</div>`:`<span class="badge b-mute">${esc(s.licence||'')}</span>`}</div></div>`).join('');
+  const checks=Object.entries(qc.checks).map(([k,c])=>`<div class="check"><span class="badge ${c.status==='PASS'?'b-ok':'b-bad'}" style="height:fit-content">${c.status}</span><div><div>${esc(k.replace(/_/g,' '))}</div><div class="d">${esc(c.detail)}</div></div></div>`).join('');
+  const deps=o.known_deposits,ms=o.mn_status,ct=o.control_test;
+  const pr=ms.presence,pv=PRES[(pr&&pr.answer)||(ms.status==='recorded'?'present':'unknown')];
+  const ctRows=ct.controls.length?`<div style="overflow-x:auto"><table style="margin-top:8px"><tr><th>Place</th><th>Mn?</th><th class="n">Flagged</th></tr>${[...ct.controls.map(x=>({...x,mn:false})),...ct.manganese_areas.map(x=>({...x,mn:true}))].sort((a,b)=>b.fraction_flagged-a.fraction_flagged).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.mn?'<span class="badge b-ok">recorded</span>':'<span class="badge b-bad">none</span>'}</td><td class="n">${(x.fraction_flagged*100).toFixed(0)}%</td></tr>`).join('')}</table></div>`:'';
+  $('#dataBody').innerHTML=`
+   <div class="card" style="border:2px solid var(--${pv.col})"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600">Can manganese be present here?</div>
+     <div style="font-size:17px;font-weight:700;margin:4px 0;color:var(--${pv.col==='line'?'ink':pv.col})">${pv.icon} ${pv.head}</div>
+     ${pr?presenceReasons(pr):''}
+     <p class="sub" style="margin:6px 0 0">${esc(ms.text)}</p>
+     <p class="sub" style="margin:8px 0 0">Hover over the map for the answer at any spot. Recorded mines are named and ringed in green.</p></div>
+   <div id="detBox"></div>
+   <details class="card"><summary><b>Old single-site satellite model: can it detect manganese? ${ct.passes?'<span class="badge b-ok">control test passed</span>':'<span class="badge b-bad">No: control test failed</span>'}</b></summary>
+     <p class="sub" style="margin:8px 0 0">${esc(ct.text)}</p>${ctRows}</details>
+   <div class="kpis"><div class="kpi"><div class="v">${o.n_layers}</div><div class="l">map layers</div></div><div class="kpi"><div class="v">${fmt(o.n_pixels/1000,0)}<small>k</small></div><div class="l">pixels @ ${m.resolution_m} m</div></div><div class="kpi"><div class="v">${deps.length}</div><div class="l">known deposits nearby</div></div></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h3>Known manganese deposits</h3><span class="badge b-mute">USGS MRDS</span></div><p class="sub">Inside the area or within 10 km, location-checked. Yellow dots on the map.</p>
+     ${deps.length?deps.slice(0,8).map(d=>`<div class="src" style="cursor:pointer" onclick="map.flyTo([${d.lat},${d.lon}],15,{duration:.6})"><div style="min-width:0"><b>${esc(d.name)}</b><div class="p">${d.inside_area?'inside the area':fmt(d.distance_km,1)+' km from centre'}${d.ore_minerals&&d.ore_minerals.length?' · '+esc(d.ore_minerals.slice(0,3).join(', ')):''} · <a href="${esc(d.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">source ↗</a></div></div><span class="badge ${DEP_STATUS_CLS[d.development_status]||'b-mute'}">${esc(d.development_status.toLowerCase())}</span></div>`).join(''):'<div class="empty">No recorded manganese deposit within 10 km.</div>'}</div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h3>Quality control</h3>${qb}</div><p class="sub">Checks run on the real data, so they can fail.</p>${checks}</div>
+   <div class="card"><h3>Sources</h3><p class="sub">${esc(o.source_note)}</p>${src}</div>
+   <div class="card"><h3>Known data gaps</h3><ul style="margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.6">${o.known_gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>`;
+  renderDetector();
+}
+
+/* ---------- detector highlights: outlined areas where manganese is likely ---------- */
+function hlLayer(gj){return L.geoJSON(gj||{type:'FeatureCollection',features:[]},{style:{color:'#dc2626',weight:3,fillColor:'#ef4444',fillOpacity:.22}})
+  .bindTooltip(l=>{const p=l.feature.properties;return `Likely manganese ${p.id}: up to ${(p.max_probability*100).toFixed(0)}% (detector)`},{sticky:true})}
+function detResultHtml(d,c){const r=d.result,h=(d.highlights&&d.highlights.features)||[],likely=r.verdict==='likely present';
+  const T=c.thresholds||{};
+  return `<div class="card" style="border:2px solid var(--${likely?'bad':'line'})"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Manganese detector: prediction from ${esc(r.images||'the images')}</h3><span class="badge b-ok">validated</span></div>
+    <div style="font-size:17px;font-weight:700;margin:6px 0 2px;color:var(--${likely?'bad':'ink'})">${likely?`◉ Manganese likely present in ${h.length} place${h.length!==1?'s':''}`:'○ Manganese not likely in this area'}</div>
+    <p class="sub" style="margin:0 0 6px">Highest probability ${(r.max_probability*100).toFixed(0)}% · "likely" means ≥ ${(r.likely_threshold*100).toFixed(0)}%${T.heldout_recall!=null?`. In testing on regions it never saw, it found ${(T.heldout_recall*100).toFixed(0)}% of manganese mines and wrongly flagged ${(T.heldout_false_alarm_rate*100).toFixed(0)}% of non-manganese places`:''}.</p>
+    ${h.length?`<div class="list">${h.map(x=>{const p=x.properties;return `<div class="tgt" onclick="map.flyTo([${p.centroid[1]},${p.centroid[0]}],15,{duration:.6})"><div class="t1"><span class="id">${p.id}</span><span class="badge b-bad">up to ${(p.max_probability*100).toFixed(0)}%</span></div><div class="meta"><span>${p.centroid[1].toFixed(4)}N ${p.centroid[0].toFixed(4)}E</span><span>${p.area_ha} ha</span><span>avg ${(p.mean_probability*100).toFixed(0)}%</span></div></div>`}).join('')}</div>`:''}
+    <p class="sub" style="margin:8px 0 0">Red outlines on the map. A prediction is a reason to check on the ground, not proof: only samples or drilling confirm manganese.</p></div>`}
+
+/* ---------- multi-site manganese detector (only used if it passed validation) ---------- */
+let detCard,detOverlay=null,detPoll=null,detHl=null;
+async function renderDetector(){
+  if(detCard===undefined){try{detCard=await api('/v1/detector')}catch(e){detCard=null}}
+  const box=$('#detBox');if(!box)return;
+  if(!detCard||detCard.trained===false){box.innerHTML=detCard?`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Multi-site manganese detector</h3><span class="badge b-mute">in training</span></div><p class="sub" style="margin:6px 0 0">Its training data (manganese mines, other mines and ordinary ground worldwide) is still being collected. It will only be used here if it passes a test fixed in advance.</p></div>`:'';return}
+  const c=detCard,M=c.metrics;
+  const metr=`<div class="sub" style="margin:6px 0 0">Tested on regions it never saw: manganese vs other mines AUC <b>${M.auc_mn_vs_other_spatial_cv.toFixed(2)}</b>, vs ordinary ground <b>${M.auc_mn_vs_ground_spatial_cv.toFixed(2)}</b>; India test AUC <b>${M.auc_india.toFixed(2)}</b> (0.5 = guessing, 1.0 = perfect). Trained on ${c.data.n_mn} manganese mines, ${c.data.n_other} other mines and ${c.data.n_ground} ordinary sites in ${c.data.countries} countries.</div>`;
+  if(!c.passes){box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Multi-site manganese detector</h3><span class="badge b-bad">failed validation, not used</span></div>${metr}<p class="sub" style="margin:8px 0 0">It did not reach the accuracy fixed in advance, so it gives no answer here. Only recorded mines count as evidence.</p></div>`;return}
+  let d;try{d=await api(`/v1/locations/${encodeURIComponent(loc)}/detector`)}catch(e){return}
+  const r=d.result,j=d.job,running=j&&j.status==='running';
+  if(detHl){map.removeLayer(detHl);detHl=null}
+  if(r&&!areaMode){detHl=hlLayer(d.highlights).addTo(map)}
+  if(r&&!running){box.innerHTML=detResultHtml(d,c)+`<div class="row" style="margin:-6px 0 14px"><a href="#" id="detShow">${detOverlay?'Hide':'Show'} probability map</a></div>`;
+    const s=$('#detShow');if(s)s.onclick=e=>{e.preventDefault();toggleDetLayer()};return}
+  box.innerHTML=`<div class="card" style="border-color:var(--info)"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Manganese detector</h3><span class="badge b-ok">validated</span></div>
+    ${r?`<div style="font-size:16px;font-weight:700;margin:6px 0 2px">Highest manganese probability here: ${(r.max_probability*100).toFixed(0)}%</div>
+      <p class="sub" style="margin:0">${(r.fraction_cells_ge_0_5*100).toFixed(0)}% of the area is above 50%. Most likely spot: ${r.most_likely_point.lat.toFixed(4)}, ${r.most_likely_point.lon.toFixed(4)}. <a href="#" id="detShow">${detOverlay?'Hide':'Show'} probability map</a></p>`
+      :`<p class="sub" style="margin:6px 0">Not run for this location yet. It downloads a whole-year satellite composite of the area (1–3 min) and scores every 500 m.</p>`}
+    ${metr}
+    <div class="row" style="margin-top:10px">${running?'<span class="sub"><span class="spin"></span> '+esc((j.log||[]).slice(-1)[0]||'starting…')+'</span>':`<button class="btn ${r?'ghost':''}" id="detRun">${r?'Run again':'Run the detector here'}</button>`}</div>
+    ${j&&j.status==='failed'?errBox(j.error):''}</div>`;
+  const b=$('#detRun');if(b)b.onclick=async()=>{try{await post(`/v1/locations/${encodeURIComponent(loc)}/detector`);renderDetector();watchDet()}catch(e){toast('Could not start the detector')}};
+  const s=$('#detShow');if(s)s.onclick=e=>{e.preventDefault();toggleDetLayer()};
+  if(running)watchDet()}
+function watchDet(){clearInterval(detPoll);const lid=loc;detPoll=setInterval(async()=>{if(loc!==lid){clearInterval(detPoll);return}
+  let d;try{d=await api(`/v1/locations/${encodeURIComponent(lid)}/detector`)}catch(e){return}
+  if(!d.job||d.job.status!=='running'){clearInterval(detPoll);renderDetector();if(d.result&&!detOverlay)toggleDetLayer()}else renderDetector()},4000)}
+async function toggleDetLayer(){
+  if(detOverlay){map.removeLayer(detOverlay);detOverlay=null;renderDetector();return}
+  try{const m=await api(`/v1/locations/${encodeURIComponent(loc)}/detector/layer/meta`);
+    detOverlay=L.imageOverlay(`/v1/locations/${encodeURIComponent(loc)}/detector/layer.png?v=${Date.now()}`,m.bounds,{opacity:.75,interactive:false}).addTo(map);
+    $('#lgTitle').textContent='Manganese probability (validated detector)';$('#lgBar').style.background='linear-gradient(90deg,#1a9850,#fee08b,#d73027)';
+    $('#lgLo').textContent='0%';$('#lgHi').textContent='100%';$('#lgDesc').textContent='Calibrated probability that a 3 km window is manganese ground, from the multi-site detector.'}
+  catch(e){toast('No probability map yet')}
+  renderDetector()}
+
+/* ---------- 2 prospectivity ---------- */
+async function loadTargets(){
+  const g=await api(`/v1/locations/${encodeURIComponent(loc)}/targets`);
+  targets=g.features.map(f=>f.properties);tgtById={};activeTgt=null;
+  const V=g.validation,weak=V.verdict.startsWith('WEAK');
+  $('#validBox').innerHTML=`<div class="callout ${weak?'warn':'info'}"><span class="ic">${weak?'!':'i'}</span><div><b>${V.kind==='pilot'?'Spatial validation':'Model transfer'}: ${weak?'weak':'ok'}.</b> ${esc(V.text)}</div></div>`;
+  if(tgtLayer)map.removeLayer(tgtLayer);
+  tgtLayer=L.geoJSON(g,{style:f=>({color:f.properties.priority==='high'?'#f97316':'#a585ff',weight:2,fillOpacity:.18}),
+    onEachFeature:(f,l)=>{tgtById[f.properties.target_id]=l;l.on('click',ev=>{L.DomEvent.stopPropagation(ev);if(view==='data')go('pros');selectTarget(f.properties.target_id)})}})
+    .bindTooltip(l=>`${l.feature.properties.target_id} · ${l.feature.properties.score.toFixed(3)}`,{sticky:true});
+  if(!areaMode&&$('#showTgt').checked)tgtLayer.addTo(map);
+  if(!targets.length){$('#tgtList').innerHTML='<div class="empty">No targets from the old model here.</div>';$('#agentTgt').innerHTML='';$('#explainBox').innerHTML='';return}
+  const max=Math.max(...targets.map(t=>t.score)),min=Math.min(...targets.map(t=>t.score))-0.01;
+  $('#tgtList').innerHTML=targets.map(t=>`<div class="tgt" data-id="${t.target_id}">
+    <div class="t1"><span class="id">${t.target_id}</span><span class="row" style="gap:4px">${t.novelty_mean_features_out_of_range>=3?'<span class="badge b-bad">unfamiliar</span>':''}<span class="badge ${t.priority==='high'?'b-warn':t.priority==='medium'?'b-acc':'b-mute'}">${t.priority}</span></span></div>
+    <div class="bar"><span style="width:${((t.score-min)/(max-min||1)*100).toFixed(0)}%"></span></div>
+    <div class="meta"><span>score <b style="color:var(--ink)">${t.score.toFixed(3)}</b> ±${t.uncertainty.toFixed(3)}</span><span>${t.area_ha.toFixed(1)} ha</span><span>${t.dist_to_known_working_m!=null?`${fmt(t.dist_to_known_working_m)} m to ${esc((t.nearest_known_working||{}).name||'working')}`:'no known working nearby'}</span></div></div>`).join('');
+  $$('.tgt').forEach(e=>e.onclick=()=>selectTarget(e.dataset.id));
+  $('#agentTgt').innerHTML=targets.map(t=>`<option value="${t.target_id}">${t.target_id} — score ${t.score.toFixed(3)}, ${t.priority}</option>`).join('');
+  $('#explainBox').innerHTML='';
+}
+async function selectTarget(id){
+  activeTgt=id;$$('.tgt').forEach(e=>e.classList.toggle('on',e.dataset.id===id));$('#agentTgt').value=id;
+  Object.entries(tgtById).forEach(([k,l])=>l.setStyle({weight:k===id?4:2}));
+  if(tgtById[id])map.flyToBounds(tgtById[id].getBounds(),{maxZoom:15,duration:.6});
+  if(view!=='pros')return;
+  const e=targets.find(t=>t.target_id===id);if(!e)return;
+  const d=[...e.top_negative_drivers.slice().reverse(),...e.top_positive_drivers.slice().reverse()];
+  $('#explainBox').innerHTML=`<div class="card" style="border-color:var(--accent)"><div class="row" style="justify-content:space-between"><h3 style="font-family:var(--mono)">${id}</h3><button class="btn ghost" onclick="go('agent');runAgents('${id}')">Run agents →</button></div>
+    <div class="kpis" style="margin:10px 0;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><div class="v">${e.score.toFixed(3)}</div><div class="l">combined ±${e.uncertainty.toFixed(3)}</div></div><div class="kpi"><div class="v">${e.surface_analogue_score.toFixed(2)}</div><div class="l">surface model</div></div><div class="kpi"><div class="v">${e.geologic_setting_score.toFixed(2)}</div><div class="l">terrain model</div></div></div>
+    <div id="shapChart" style="height:240px"></div>
+    <p class="sub" style="margin:6px 0 0">The bars show each feature's SHAP contribution: how much it pushed this target's score up or down. A high score means the area looks like the known workings. It does not show that ore is present.</p></div>`;
+  Plotly.newPlot('shapChart',[{type:'bar',orientation:'h',y:d.map(x=>NICE[x.feature]||x.feature),x:d.map(x=>x.shap),marker:{color:d.map(x=>x.shap>0?'#f97316':'#6cb0ef')},hovertemplate:'%{y}: %{x:.3f}<extra></extra>'}],
+    plotLayout({margin:{l:150,r:10,t:8,b:30},showlegend:false,xaxis:{title:{text:'SHAP contribution',font:{size:11}}},yaxis:{automargin:true}}),pcfg);
+}
+
+/* ---------- 4 agents ---------- */
+const LADDER=['desk_review','field_verification','geological_mapping','geochemical_sampling','ground_geophysics','scout_drilling','infill_drilling'];
+const LADDER_SHORT=['Desk','Field','Mapping','Geochem','Geophys','Scout drill','Infill'];
+$('#runAgent').onclick=()=>runAgents($('#agentTgt').value);
+async function runAgents(id){
+  if(id){$('#agentTgt').value=id;selectTarget(id)}
+  const b=$('#runAgent');b.disabled=true;b.innerHTML='<span class="spin"></span> Running';
+  $('#agentBody').innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel" style="width:70%"></div>';
+  if(!$('#agentTgt').value){$('#agentBody').innerHTML='<div class="empty">This location has no targets to assess.</div>';b.disabled=false;b.textContent='Run agents';return}
+  try{showRec(await post('/v1/agents/recommendations/run',{target_id:$('#agentTgt').value,location_id:loc}));loadRecs()}catch(e){toast('Agent run failed')}
+  b.disabled=false;b.textContent='Run agents';}
+function statusBadge(s){return `<span class="badge ${s==='APPROVED'?'b-ok':s==='REJECTED'?'b-bad':s==='NEEDS_MORE_EVIDENCE'?'b-warn':'b-info'}">${s.replace(/_/g,' ').toLowerCase()}</span>`}
+function showRec(r){
+  const i=LADDER.indexOf(r.action_type);
+  const supCls={supports:'b-ok',weakens:'b-bad',gap:'b-warn',neutral:'b-mute'};
+  $('#agentBody').innerHTML=`
+   <div class="row" style="justify-content:space-between"><span style="font-family:var(--mono);font-size:12px;color:var(--muted)">${r.recommendation_id} · ${esc(r.target_id)}</span>${statusBadge(r.status)}</div>
+   <div class="m" style="font-size:12px;color:var(--muted);margin-top:2px">${esc(r.location_name||'Bharweli, Balaghat')}</div>
+   <div class="action"><div class="k">Recommended next step</div><div class="t">${r.action_type.replace(/_/g,' ')}</div><div style="font-size:13px">${esc(r.action_description)}</div>
+     <div class="ladder">${LADDER.map((_,k)=>`<div class="${k<i?'done':k===i?'now':''}" title="${LADDER[k]}"></div>`).join('')}</div>
+     <div class="ladder-l"><span>${LADDER_SHORT[0]}</span><span>Evidence ladder · step ${i+1} of ${LADDER.length}</span><span>${LADDER_SHORT[6]}</span></div></div>
+   <div class="row" style="margin-bottom:6px"><span class="badge ${r.uncertainty.overall_confidence==='low'?'b-warn':'b-ok'}">${r.uncertainty.overall_confidence} confidence</span><span class="badge b-mute">score ${r.uncertainty.prospectivity_score.toFixed(3)}</span></div>
+   <h5>Why</h5><ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.55">${r.rationale.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <h5>Constraints</h5><ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.55">${r.constraints.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   ${r.briefing&&r.briefing.text?`<h5>Briefing</h5><div class="callout info"><span class="ic">✦</span><div>${esc(r.briefing.text)}</div></div>`:''}
+   <h5>Evidence (${r.evidence.length})</h5>${r.evidence.map(e=>`<div class="ev"><div class="s"><span class="badge ${supCls[e.supports]||'b-mute'}">${e.supports}</span></div><div><div>${esc(e.claim)}</div><div class="m">${esc(e.source_type.replace(/_/g,' '))} · ${e.confidence} confidence</div></div></div>`).join('')}
+   <h5>Audit trail</h5><div class="tl">${r.audit_trail.map(s=>`<div class="st"><b>${esc(s.agent)}</b><div>${esc(s.finding)}</div></div>`).join('')}</div>
+   <div class="card" style="margin-top:14px;background:var(--surface-2)"><h3>Geologist review</h3><p class="sub">Every action needs a human decision before any field work.</p>
+     <label class="f">Your name</label><input type="text" id="rv" placeholder="e.g. A. Sharma">
+     <label class="f">Comment</label><input type="text" id="cm" placeholder="optional">
+     <div class="row" style="margin-top:10px">${['APPROVED','NEEDS_MORE_EVIDENCE','REJECTED'].map(d=>`<button class="btn ${d==='APPROVED'?'':'ghost'}" onclick="doReview('${r.recommendation_id}','${d}')">${d==='APPROVED'?'Approve':d==='REJECTED'?'Reject':'More evidence'}</button>`).join('')}</div></div>`;}
+async function doReview(id,dec){const n=$('#rv').value.trim();if(!n){toast('Enter your name to sign the review');$('#rv').focus();return}
+  try{showRec(await post(`/v1/agents/recommendations/${id}/review`,{decision:dec,reviewer:n,comment:$('#cm').value}));toast('Review recorded');loadRecs()}catch(e){toast('Review failed')}}
+async function loadRecs(){try{const l=await api('/v1/agents/recommendations?location_id='+encodeURIComponent(loc));
+  $('#recList').innerHTML=l.length?l.slice(0,8).map(r=>`<div class="src" style="cursor:pointer" onclick="openRec('${r.recommendation_id}')"><div><b style="font-family:var(--mono);font-size:12.5px">${r.target_id}</b><div class="p">${r.action_type.replace(/_/g,' ')}</div></div>${statusBadge(r.status)}</div>`).join(''):'<div class="empty">None yet</div>'}catch(e){}}
+async function openRec(id){showRec(await api('/v1/agents/recommendations/'+id));$('.panel').scrollTop=0}
+
+/* ---------- 3 resources ---------- */
+let resLoaded=false,lastRes=null,lastVoi=null;
+async function loadRes(){if(resLoaded)return;resLoaded=true;
+  const pilot=loc==='pilot';
+  $('#refCard').hidden=!pilot;$('#resSynBtn').hidden=!pilot;
+  if(!pilot){$('#resMode [data-m=up]').click();$('#synthNote').hidden=true;
+    const m=locMeta,deps=(locOv&&locOv.known_deposits)||[];
+    $('#locDeposits').hidden=false;
+    $('#locDeposits').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Known deposits at ${esc(m.short_name)}</h3><span class="badge b-mute">USGS MRDS</span></div>
+      <p class="sub" style="margin:4px 0 10px">What public records say about this place. They give location, status and ore minerals, but no tonnage or grade.</p>
+      ${deps.length?`<table><tr><th>Deposit</th><th>Status</th><th>Ore minerals</th><th class="n">Distance</th><th></th></tr>${deps.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td><span class="badge ${DEP_STATUS_CLS[d.development_status]||'b-mute'}">${esc(d.development_status.toLowerCase())}</span></td><td>${esc((d.ore_minerals||[]).slice(0,4).join(', ')||'—')}</td><td class="n">${d.inside_area?'inside':fmt(d.distance_km,1)+' km'}</td><td><a href="${esc(d.url)}" target="_blank" rel="noopener">source ↗</a></td></tr>`).join('')}</table>`:'<div class="empty">No recorded manganese deposit within 10 km of this location.</div>'}
+      <div class="callout warn" style="margin:12px 0 0"><span class="ic">!</span><div><b>No tonnage without drillholes.</b> No public drillhole or assay data exists for ${esc(m.short_name)}. To estimate grade and tonnage here, upload this location's collar and assay tables below. The same kriging and uncertainty workflow runs on them.</div></div>`;
+    return}
+  $('#locDeposits').hidden=true;$('#resMode [data-m=syn]').click();
+  const r=await api('/v1/resources/reference'),b=r.MOIL_Balaghat_Mine;
+  $('#refSub').innerHTML=`Mine code ${b.mine_code} · lease ${b.lease_area_ha} ha · ${esc(b.mining_method)} · declared by the lessee to IBM, not estimated here · <a href="${b.source.split(', ').pop()}" target="_blank">source PDF</a>`;
+  $('#refKpis').innerHTML=`<div class="kpi"><div class="v">${mt(b.reserves_t_2024_04_01)}<small>Mt</small></div><div class="l">Reserves, 1 Apr 2024</div></div>
+   <div class="kpi"><div class="v">${mt(b.resources_t_2024_04_01)}<small>Mt</small></div><div class="l">Resources (UNFC 211+332)</div></div>
+   <div class="kpi"><div class="v">${fmt(b.depletion_t_2023_24/1000,0)}<small>kt</small></div><div class="l">ROM mined 2023-24</div></div>
+   <div class="kpi"><div class="v">${b.exploration_2023_24.boreholes}</div><div class="l">boreholes drilled 2023-24 (${fmt(b.exploration_2023_24.metres)} m)</div></div>`;
+  runRes();}
+$('#runRes').onclick=runRes;
+async function runRes(){const b=$('#runRes');b.disabled=true;b.innerHTML='<span class="spin"></span> Kriging…';
+  $('#resOut').innerHTML='<div class="card"><div class="skel"></div><div class="skel"></div><div class="skel" style="width:50%"></div></div>';
+  try{[lastRes,lastVoi]=await Promise.all([post('/v1/resources/estimate',{cutoff_pct:+$('#cut').value,spacing_u:+$('#su').value,spacing_v:+$('#sv').value,n_real:+$('#nr').value}),lastVoi||api('/v1/resources/drilling-voi')]);drawRes()}
+  catch(e){$('#resOut').innerHTML='<div class="callout warn"><span class="ic">!</span><div>Estimation failed. Check that the inputs are within range.</div></div>'}
+  b.disabled=false;b.textContent='Run estimate';}
+function drawRes(){const r=lastRes;if(!r)return;const e=r.estimate,u=r.uncertainty,v=r.validation_vs_synthetic_truth,q=r.qa_report,[p10,p50,p90]=u.ore_tonnes_p10_p50_p90;
+  const real=!v,err=v?v.ore_tonnes_error_pct:0,g=r.deposit_geometry;
+  $('#resOut').innerHTML=`
+   <div class="kpis">
+    <div class="kpi"><div class="v">${mt(e.ore_tonnes)}<small>Mt</small></div><div class="l">Ore tonnage (kriged)</div></div>
+    <div class="kpi"><div class="v">${e.mean_grade_mn_pct.toFixed(1)}<small>% Mn</small></div><div class="l">Mean grade</div></div>
+    <div class="kpi"><div class="v">${mt(e.contained_mn_tonnes)}<small>Mt</small></div><div class="l">Contained Mn</div></div>
+    <div class="kpi"><div class="v">${mt(p10)}–${mt(p90)}<small>Mt</small></div><div class="l">P10–P90 ore tonnes</div></div>
+    ${real?`<div class="kpi"><div class="v">${r.n_holes}</div><div class="l">holes · ${r.n_ore_intercepts} ore intercepts</div></div>`:`<div class="kpi"><div class="v" style="color:var(${Math.abs(err)<5?'--ok':'--warn'})">${err>0?'+':''}${err.toFixed(1)}<small>%</small></div><div class="l">Error against synthetic truth</div></div>`}</div>
+   ${real?`<div class="callout info"><span class="ic">i</span><div><b>Estimate from your uploaded drillholes.</b> Ore plane ${esc(g.plane)}: strike ${g.strike_az_deg}°, dip ${g.dip_deg}° toward ${g.dip_direction_deg}°; true thickness = downhole length × ${g.true_thickness_factor_median}. Density ${esc(g.density)}. Blocks further than ${fmt(g.max_extrapolation_m)} m from a hole are not counted. ${(r.limitations||[]).map(esc).join('. ')}.</div></div>`:''}
+   <div class="grid2"><div class="card"><div id="chartBM" class="chart"></div></div><div class="card"><div id="chartVOI" class="chart"></div></div></div>
+   <div class="grid2">
+    <div class="card"><h3>Assay QA/QC</h3><p class="sub">${real?'Checks run on your uploaded assays.':'Problems were planted in the synthetic data on purpose, to check that they get caught.'}</p>
+      <div class="check"><span class="badge b-info">${q.n_intervals_in}</span><div>intervals received</div></div>
+      <div class="check"><span class="badge ${q.duplicates_removed?'b-warn':'b-ok'}">${q.duplicates_removed}</span><div>duplicate intervals removed</div></div>
+      <div class="check"><span class="badge ${q.out_of_range_flagged.length?'b-bad':'b-ok'}">${q.out_of_range_flagged.length}</span><div>out-of-range assays flagged<div class="d">${q.out_of_range_flagged.map(x=>`${x.hole_id} @ ${x.from_m} m: ${x.mn_pct}%`).join(', ')}</div></div></div>
+      <div class="check"><span class="badge ${q.missing_assays?'b-warn':'b-ok'}">${q.missing_assays}</span><div>missing assays<div class="d">${esc(q.missing_policy)}</div></div></div></div>
+    <div class="card"><h3>Method</h3><p class="sub">${esc(r.model_version)} · ${r.n_holes} holes · ${r.n_ore_intercepts} ore intercepts</p>
+      <table><tr><th>Variogram</th><th class="n">Nugget</th><th class="n">Sill</th><th class="n">Range (m)</th></tr>${Object.entries(r.variograms).map(([k,g])=>`<tr><td>${k}</td><td class="n">${fmt(g.nugget,2)}</td><td class="n">${fmt(g.sill,2)}</td><td class="n">${fmt(g.range_m)}</td></tr>`).join('')}</table>
+      <p class="sub" style="margin-top:10px">Density model: ${esc(r.parameters.density_model)}. Confidence classes (illustrative): indicated-like ${mt(e.tonnes_by_confidence_class.indicated_like)} Mt, inferred-like ${mt(e.tonnes_by_confidence_class.inferred_like)} Mt.</p></div></div>`;
+  const bm=r.block_model,ic=r.intercepts;
+  Plotly.newPlot('chartBM',[{z:bm.grade_mn_pct,x:bm.u_m,y:bm.v_m,type:'heatmap',colorscale:'Viridis',colorbar:{title:{text:'% Mn',side:'right'},thickness:12},hovertemplate:'strike %{x} m<br>dip %{y} m<br>%{z:.1f}% Mn<extra></extra>'},
+    {x:ic.map(i=>i.u_m),y:ic.map(i=>i.v_m),mode:'markers',marker:{color:'#fff',size:6,line:{color:'#111',width:1}},name:'drill pierce points',text:ic.map(i=>`${i.hole_id}: ${i.thickness_m.toFixed(1)} m @ ${i.grade_pct.toFixed(1)}%`),hoverinfo:'text'}],
+    plotLayout({title:{text:'Kriged grade on the ore-band plane'},showlegend:false,xaxis:{title:{text:'along strike (m)'}},yaxis:{title:{text:'down dip (m)'},autorange:'reversed'}}),pcfg);
+  const V=lastVoi;Plotly.newPlot('chartVOI',[{x:V.map(d=>d.n_holes),y:V.map(d=>d.p90_p10_spread_pct),mode:'lines+markers+text',text:V.map(d=>d.spacing_m.join('×')+' m'),textposition:'top center',cliponaxis:false,line:{color:'#f97316',width:3},marker:{size:9},name:'uncertainty',hovertemplate:'%{x} holes: ±%{y:.1f}%<extra></extra>'}],
+    plotLayout({title:{text:'Value of information: more drilling reduces uncertainty'},showlegend:false,xaxis:{title:{text:'number of drillholes'},type:'log',tickvals:V.map(d=>d.n_holes),ticktext:V.map(d=>String(d.n_holes))},yaxis:{title:{text:'P90–P10 spread (% of P50)'},rangemode:'tozero'}}),pcfg);}
+
+/* ---------- 5 production ---------- */
+let prod=null,scen='baseline';
+function prodContext(){const m=locMeta;if(!m)return;const deps=((locOv&&locOv.known_deposits)||[]).filter(d=>d.development_status==='Producer');
+  const prodTxt=deps.length?` Recorded producing deposits at this location (USGS): ${deps.slice(0,4).map(d=>esc(d.name)).join(', ')}.`:'';
+  $('#prodLoc').innerHTML=m.in_india
+    ?`<div class="callout info"><span class="ic">i</span><div><b>${esc(m.short_name)} is in ${esc(m.state||'India')}, India.</b> The outlook below is national: Indian Bureau of Mines statistics only exist at all-India level, and a single mine's history is one data point, so no state- or mine-level forecast is made.${prodTxt}</div></div>`
+    :`<div class="callout warn"><span class="ic">!</span><div><b>No production data for ${esc(m.country||'this country')}.</b> This outlook is built from Indian Bureau of Mines statistics, so it covers India only. It is shown below for reference, not as a forecast for ${esc(m.short_name)}.${prodTxt}</div></div>`}
+async function loadProd(){prodContext();if(!prod){try{prod=await post('/v1/production/forecast',{})}catch(e){toast('Forecast failed');return}
+  $('#scenSeg').innerHTML=prod.scenarios.map(s=>`<button data-s="${s.scenario_id}" class="${s.scenario_id===scen?'on':''}">${s.label}</button>`).join('');
+  $$('#scenSeg button').forEach(b=>b.onclick=()=>{scen=b.dataset.s;$$('#scenSeg button').forEach(x=>x.classList.toggle('on',x===b));drawProd()});
+  $('#fitNote').textContent=prod.fit.warning+` Fitted trend growth: supply ${(prod.fit.supply_growth_median*100).toFixed(1)}%/yr, demand ${(prod.fit.demand_growth_median*100).toFixed(1)}%/yr.`;
+  const h=prod.history;$('#histTbl').innerHTML=`<table><tr><th>Fiscal year</th><th class="n">Production</th><th class="n">Imports</th><th class="n">Exports</th><th class="n">Demand</th><th>Basis</th></tr>${h.map(x=>`<tr><td>${x.period}</td><td class="n">${fmt(x.production)}</td><td class="n">${fmt(x.imports)}</td><td class="n">${fmt(x.exports)}</td><td class="n">${fmt(x.demand)}</td><td>${x.production_status==='industry_estimate'?'<span class="badge b-warn">industry estimate</span>':x.production_status==='govt_provisional'?'<span class="badge b-warn">govt provisional</span>':x.demand_basis&&x.demand_basis.includes('IBM')?'<span class="badge b-ok">IBM</span>':x.demand_basis?'<span class="badge b-warn">industry estimate</span>':''}</td></tr>`).join('')}</table>`;}
+  drawProd();}
+function drawProd(){if(!prod||view!=='prod')return;const s=prod.scenarios.find(x=>x.scenario_id===scen),f=prod.forecasts.filter(x=>x.scenario_id===scen),h=prod.history.filter(x=>x.production||x.demand);
+  const last=f[f.length-1],first=f[0],P=f.map(x=>x.period),H=h.map(x=>x.period);
+  const dep=last.domestic_gap_value/last.demand_value*100;
+  $('#scenDesc').textContent=s.description;$('#scenAssump').innerHTML=s.assumptions.map(a=>`<li>${esc(a)}</li>`).join('');
+  $('#prodKpis').innerHTML=`<div class="kpi"><div class="v">${mt(last.supply_value)}<small>Mt</small></div><div class="l">Domestic supply ${last.period} (P50)</div></div>
+   <div class="kpi"><div class="v">${mt(last.demand_value)}<small>Mt</small></div><div class="l">Demand ${last.period} (P50)</div></div>
+   <div class="kpi"><div class="v">${dep.toFixed(0)}<small>%</small></div><div class="l">Import dependence ${last.period}</div></div>
+   <div class="kpi"><div class="v" style="color:var(${last.shortfall_value>0?'--bad':'--ok'})">${mt(last.shortfall_value)}<small>Mt</small></div><div class="l">Unmet shortfall ${last.period}</div></div>
+   <div class="kpi"><div class="v">${(Math.max(...f.map(x=>x.prob_shortfall))*100).toFixed(0)}<small>%</small></div><div class="l">Highest yearly chance of any shortfall</div></div>`;
+  const teal='#14a38b',coral='#ef6c4a',vio=css('--accent');
+  const band=(lo,hi,col)=>[{x:P,y:f.map(x=>x[hi]/1e6),mode:'lines',line:{width:0},showlegend:false,hoverinfo:'skip'},{x:P,y:f.map(x=>x[lo]/1e6),mode:'lines',fill:'tonexty',fillcolor:col,line:{width:0},showlegend:false,hoverinfo:'skip'}];
+  Plotly.newPlot('chartSD',[
+    ...band('supply_p10','supply_p90','rgba(20,163,139,.18)'),...band('demand_p10','demand_p90','rgba(239,108,74,.18)'),
+    {x:H,y:h.map(x=>x.production&&x.production/1e6),mode:'lines+markers',name:'Domestic production',line:{color:teal,width:2.5},marker:{size:7},hovertemplate:'%{x}: %{y:.2f} Mt<extra>production</extra>'},
+    {x:H,y:h.map(x=>x.demand&&x.demand/1e6),mode:'lines+markers',name:'Demand',line:{color:coral,width:2.5},marker:{size:7},hovertemplate:'%{x}: %{y:.2f} Mt<extra>demand</extra>'},
+    {x:[H[H.length-1],...P],y:[null,...f.map(x=>x.supply_value/1e6)],mode:'lines',name:'Supply forecast',line:{color:teal,dash:'dash',width:2},hovertemplate:'%{x}: %{y:.2f} Mt<extra>supply P50</extra>'},
+    {x:P,y:f.map(x=>x.demand_value/1e6),mode:'lines',name:'Demand forecast',line:{color:coral,dash:'dash',width:2},hovertemplate:'%{x}: %{y:.2f} Mt<extra>demand P50</extra>'},
+    {x:P,y:f.map(x=>(x.supply_value+x.import_capacity)/1e6),mode:'lines',name:'Domestic + import capacity',line:{color:vio,dash:'dot',width:2},hovertemplate:'%{x}: %{y:.2f} Mt<extra>capacity</extra>'}],
+    plotLayout({title:{text:'Manganese ore, million tonnes (shaded = P10–P90)'},yaxis:{title:{text:'Mt'},rangemode:'tozero'},xaxis:{type:'category',categoryorder:'array',categoryarray:[...H,...P]},
+      shapes:[{type:'line',x0:P[0],x1:P[0],yref:'paper',y0:0,y1:1,line:{color:css('--muted'),dash:'dot',width:1}}],
+      annotations:[{x:P[0],yref:'paper',y:1,text:'forecast →',showarrow:false,xanchor:'left',font:{size:11,color:css('--muted')}}]}),pcfg);
+  Plotly.newPlot('chartSF',[{x:P,y:f.map(x=>x.domestic_gap_value/1e6),type:'bar',name:'Import dependence',marker:{color:'#e9b949'},hovertemplate:'%{x}: %{y:.2f} Mt<extra>import dependence</extra>'},
+    {x:P,y:f.map(x=>x.shortfall_value/1e6),type:'bar',name:'Unmet shortfall',marker:{color:'#c0362c'},error_y:{type:'data',symmetric:false,array:f.map(x=>(x.interval_upper-x.shortfall_value)/1e6),arrayminus:f.map(x=>(x.shortfall_value-x.interval_lower)/1e6),color:css('--muted'),thickness:1},hovertemplate:'%{x}: %{y:.2f} Mt<extra>shortfall</extra>'}],
+    plotLayout({barmode:'group',title:{text:'Gap after domestic supply, and after imports (P50)'},yaxis:{title:{text:'Mt'}}}),pcfg);
+  const m=prod.moil_company_series;const act=m.filter(x=>x.metric==='production_ore'),tgt=m.filter(x=>x.metric==='production_ore_target');
+  Plotly.newPlot('chartMOIL',[{x:act.map(x=>x.fiscal_year),y:act.map(x=>x.value_tonnes/1e6),type:'bar',name:'Actual',marker:{color:teal},hovertemplate:'%{x}: %{y:.2f} Mt<extra>actual</extra>'},
+    {x:tgt.map(x=>x.fiscal_year),y:tgt.map(x=>x.value_tonnes/1e6),type:'bar',name:'Company target',marker:{color:'rgba(20,163,139,.25)',line:{color:teal,width:1.5}},hovertemplate:'%{x}: %{y:.2f} Mt<extra>target</extra>'}],
+    plotLayout({title:{text:'MOIL Ltd production: actual vs targets'},yaxis:{title:{text:'Mt'}}}),pcfg);}
+
+/* ---------- scan a new area ---------- */
+let hsLayer=null,areaWork=null,scanMarker=null,scanBox=null,scanArea=null,upArea=null,savedView=null,polling=null,areaMode=false;
+function clearArea(){[hsLayer,areaWork].forEach(l=>l&&map.removeLayer(l));hsLayer=areaWork=null;
+  if(layerCtx){layerCtx=null;if(overlay){map.removeLayer(overlay);overlay=null}buildLayerSel()}}
+// Tool views (scan / upload) show their own area; the active location's layers are hidden meanwhile
+// and restored on the way out.
+let areaLayersCache=null;
+function enterScan(on){
+  if(on&&!areaMode){areaMode=true;savedView=[map.getCenter(),map.getZoom()];showLocLayers(false);
+    if(layerCtx){layerCtx=null;if(overlay){map.removeLayer(overlay);overlay=null}}}
+  if(on){const want=view==='scan'?scanArea:upArea;if(layerCtx&&layerCtx!==want)clearArea();
+    if(knownOwner&&knownOwner!==(view==='scan'?'sc':'up'))clearKnown();
+    if(view==='scan'){drawPick();loadAreas();if(scanArea&&layerCtx!==scanArea)openArea(scanArea)}else if(view==='pkg')enterPkg();else enterUpload()}
+  if(!on&&areaMode){areaMode=false;clearArea();clearKnown();[scanMarker,scanBox].forEach(l=>l&&map.removeLayer(l));scanMarker=scanBox=null;
+    layerCtx=loc==='pilot'?null:loc;buildLayerSel();showLocLayers(true);
+    if(savedView)map.setView(savedView[0],savedView[1]);setLayer(view==='pros'?prosLayer():'B04')}}
+async function useLocation(id){go('data');await setLocation(id);$('.panel').scrollTop=0}
+const boxFor=(la,lo,h)=>{const dLa=h/111.0,dLo=h/(111.3*Math.cos(la*Math.PI/180));return [[la-dLa,lo-dLo],[la+dLa,lo+dLo]]};
+function drawBox(la,lo,bounds){
+  if(scanMarker)map.removeLayer(scanMarker);if(scanBox)map.removeLayer(scanBox);
+  scanMarker=L.circleMarker([la,lo],{radius:6,color:'#fff',weight:2,fillColor:css('--accent'),fillOpacity:1}).addTo(map);
+  scanBox=L.rectangle(bounds,{color:css('--accent'),weight:2,dashArray:'6 4',fill:false}).addTo(map);}
+function drawPick(){const la=+$('#scLat').value,lo=+$('#scLon').value,h=+$('#scHalf').value;if(!la||!lo)return;drawBox(la,lo,boxFor(la,lo,h))}
+let mainClickMarker=null;
+map.on('click',async e=>{const la=e.latlng.lat.toFixed(4),lo=e.latlng.lng.toFixed(4);
+  if(view==='scan'){$('#scLat').value=la;$('#scLon').value=lo;drawPick();return}
+  if(view==='upload'&&!upS){$('#upLat').value=la;$('#upLon').value=lo;drawUpBox();return}
+  if(view==='pkg'){pickPkPoint(+la,+lo);return}
+  if(['data','pros','agent'].includes(view)){
+    if(mainClickMarker)map.removeLayer(mainClickMarker);
+    mainClickMarker=L.circleMarker(e.latlng,{radius:8,color:'#fff',weight:2,fillColor:'#6d3fd4',fillOpacity:.9}).addTo(map);
+    const pop=L.popup({maxWidth:360}).setLatLng(e.latlng)
+      .setContent(`<div style="font-size:12.5px"><span class="spin"></span> Analyzing <b>${la}°, ${lo}°</b> across trained Manganese AI models…</div>`)
+      .openOn(map);
+    try{
+      const res=await post('/v1/manganese/predict',{lat:+la,lon:+lo,radius_km:1.5,model_id:mnAiSelectedModel});
+      window._lastMainClickRes=res;
+      const isPot=res.status==='POTENTIAL_MANGANESE',isLow=res.status==='LOW_PROSPECTIVITY';
+      const col=isPot?'#16a34a':isLow?'#64748b':'#d97706';
+      const probPct=(res.calibrated_probability*100).toFixed(1);
+      const accPct=((res.model_test_accuracy||0)*100).toFixed(1);
+      pop.setContent(`
+        <div style="font-size:12.5px;line-height:1.45;min-width:250px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+            <span style="font-weight:700;color:${col}">${esc(res.manganese_present||res.status)}</span>
+            <span class="badge b-mute">${esc(res.region_scope||'Global')}</span>
+          </div>
+          <div style="font-weight:600">${esc(res.site_name)}</div>
+          <div style="font-size:11.5px;color:#666;margin-bottom:6px">${la}°, ${lo}° · ${esc([res.state,res.country].filter(Boolean).join(', '))}</div>
+          <div style="background:rgba(109,63,212,.08);padding:6px 8px;border-radius:6px;margin-bottom:6px">
+            <div><b>Probability:</b> ${probPct}% · <b>Grade proxy:</b> ${esc(res.estimated_grade_range)}</div>
+            <div><b>Model Accuracy:</b> ${accPct}% (${esc(res.model_used)})</div>
+            <div style="font-size:11.5px">${esc(res.model_consensus||'')}</div>
+          </div>
+          <div style="font-size:11.5px;margin-bottom:8px">${esc(res.verdict)}</div>
+          <button class="btn" style="font-size:11.5px;padding:5px 10px;width:100%;justify-content:center" onclick="openClickResultInMnAi()">View Full Models Table &amp; Stored Record →</button>
+        </div>
+      `);
+      if($('#mnAiHistoryTbody'))loadMnAiHistory();
+    }catch(err){
+      pop.setContent(`<div style="color:#c0362c;font-size:12px">Could not analyze point: ${esc(err.message)}</div>`);
+    }
+  }
+});
+function openClickResultInMnAi(){
+  const res=window._lastMainClickRes;
+  go('mn_ai');
+  if(res){
+    setTimeout(()=>{
+      if($('#mnAiInputLat'))$('#mnAiInputLat').value=res.lat.toFixed(4);
+      if($('#mnAiInputLon'))$('#mnAiInputLon').value=res.lon.toFixed(4);
+      renderMnAiPredictionResult(res);
+      loadMnAiHistory();
+      focusMnAiMapPoint(res.lat,res.lon,res.radius_km||1.5,false);
+      $('#mnAiPredictOutput')?.scrollIntoView({behavior:'smooth',block:'start'});
+    },120);
+  }
+}
+['#scLat','#scLon','#scHalf'].forEach(s=>$(s).addEventListener('change',()=>drawPick()));
+$('#scView').onclick=()=>{drawPick();scanBox&&map.flyToBounds(scanBox.getBounds(),{duration:.6})};
+$('#scRun').onclick=async()=>{const b=$('#scRun');
+  const body={lat:+$('#scLat').value,lon:+$('#scLon').value,half_size_km:+$('#scHalf').value,name:$('#scName').value||null};
+  if(!okPoint(body)){toast('Pick a point between latitude -60 and 72');return}
+  b.disabled=true;b.innerHTML='<span class="spin"></span> Scanning…';$('#scOut').innerHTML='';
+  try{const j=await post('/v1/areas/scan',body);pollJob(j.area_id)}catch(e){toast('Could not start the scan');b.disabled=false;b.textContent='Scan this area'}};
+function pollJob(id,o={}){const logSel=o.log||'#scLog';clearInterval(polling);const t0=Date.now();
+  const tick=async()=>{let j;try{j=await api('/v1/areas/jobs/'+id)}catch(e){if(o.onEnd){clearInterval(polling);$(logSel).innerHTML='';o.onEnd('lost')}return}
+    const secs=Math.round((Date.now()-t0)/1000);
+    $(logSel).innerHTML=`<div class="card" style="background:var(--surface-2)"><div class="row" style="justify-content:space-between"><b>${j.status==='running'?'<span class="spin"></span> Working':j.status==='done'?'Done':'Failed'}</b><span class="d" style="font-family:var(--mono);font-size:12px;color:var(--muted)">${secs}s</span></div><div class="tl" style="margin-top:8px">${j.log.map(x=>`<div class="st"><div>${esc(x)}</div></div>`).join('')}</div>${j.error?`<div class="callout warn" style="margin-top:8px"><span class="ic">!</span><div>${esc(j.error)}</div></div>`:''}</div>`;
+    if(j.status!=='running'&&o.onEnd){clearInterval(polling);if(j.status==='done')$(logSel).innerHTML='';o.onEnd(j.status);return}
+    if(j.status!=='running'){clearInterval(polling);const b=$('#scRun');b.disabled=false;b.textContent='Scan this area';if(j.status==='done'){$('#scLog').innerHTML='';openArea(id);loadAreas()}}};
+  tick();polling=setInterval(tick,2500)}
+async function loadAreas(){try{const l=await api('/v1/areas');
+  $('#scList').innerHTML=l.length?l.map(a=>`<div class="src" style="cursor:pointer" onclick="openArea('${a.area_id}')"><div><b>${esc(a.name===a.area_id?`${a.centre.lat.toFixed(3)}N, ${a.centre.lon.toFixed(3)}E`:a.name)}</b><div class="p">${a.half_size_km*2}×${a.half_size_km*2} km · ${a.n_hotspots} hotspots${a.input_mode==='user_upload'?' · your images':''}</div></div><span class="badge ${a.fraction_above_threshold>0.03?'b-warn':'b-mute'}">${(a.fraction_above_threshold*100).toFixed(1)}% hot</span></div>`).join(''):'<div class="empty">None yet</div>'}catch(e){}}
+async function openArea(id,outSel='#scOut'){let d;try{d=await api('/v1/areas/'+id)}catch(e){toast('Could not load area');return}
+  const isScan=outSel==='#scOut';if(isScan)scanArea=id;else upArea=id;
+  layerCtx=id;if(!areaLayersCache){try{areaLayersCache=await api(`/v1/locations/${encodeURIComponent(id)}/layers`)}catch(e){}}
+  buildLayerSel(areaLayersCache||layers);const S=d.summary,R=S.results,ref=S.bharweli_reference;
+  if(isScan){$('#scLat').value=S.centre.lat;$('#scLon').value=S.centre.lon;$('#scHalf').value=String(S.half_size_km);drawPick()}
+  if(scanMarker)map.removeLayer(scanMarker);
+  [hsLayer,areaWork].forEach(l=>l&&map.removeLayer(l));
+  areaWork=L.geoJSON(d.workings,{style:f=>({color:f.properties.is_manganese?'#ffd400':'#9ca3af',weight:2,dashArray:'4 3',fillOpacity:.05})}).bindTooltip(l=>esc((l.feature.properties.name||'Quarry (OSM)')+(l.feature.properties.transfer_score!=null?` · score ${l.feature.properties.transfer_score.toFixed(2)}`:'')),{sticky:true}).addTo(map);
+  hsLayer=L.geoJSON(d.hotspots,{style:f=>({color:'#f97316',weight:2,fillOpacity:.2})}).bindTooltip(l=>`${l.feature.properties.hotspot_id} · ${l.feature.properties.score.toFixed(3)}`,{sticky:true});
+  // old single-site model outlines are not drawn: they do not indicate manganese (control test)
+  await setLayer('B04');                       // real satellite image; the old model's score is not shown by default
+  const b=S.grid.wgs84_bounds;map.flyToBounds([[b[1],b[0]],[b[3],b[2]]],{duration:.6,padding:[20,20]});
+  const novel=R.fraction_pixels_novel_ge3_features,hot=R.fraction_above_bharweli_target_threshold;
+  const oor=Object.entries(R.most_out_of_range_features).filter(([,v])=>v>0.05);
+  const hs=d.hotspots.features.map(f=>f.properties),Q=S.upload_qc;
+  // where IS manganese here? recorded deposits (USGS, location-checked) + the combined answer
+  let ov=null;try{ov=await api(`/v1/locations/${encodeURIComponent(id)}/overview`)}catch(e){}
+  let whereHtml='';
+  if(ov){const ms=ov.mn_status,pr=ms.presence,pv=PRES[(pr&&pr.answer)||(ms.status==='recorded'?'present':'unknown')];
+    const inside=ov.known_deposits.filter(x=>x.inside_area),near=ov.known_deposits.filter(x=>!x.inside_area);
+    ov.known_deposits.forEach(x=>areaWork.addLayer(L.circleMarker([x.lat,x.lon],{radius:x.inside_area?8:6,color:'#14532d',weight:2,fillColor:x.inside_area?'#22c55e':'#facc15',fillOpacity:1})
+      .bindTooltip(`${x.inside_area?'✓ Manganese recorded here':'Manganese recorded nearby'}: ${esc(x.name)} (${esc(x.development_status.toLowerCase())}, USGS)`)));
+    whereHtml=`<div class="card" style="border:2px solid var(--${pv.col})"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600">Where is manganese in this area?</div>
+      <div style="font-size:17px;font-weight:700;margin:4px 0;color:var(--${pv.col==='line'?'ink':pv.col})">${pv.icon} ${pv.head}</div>
+      ${inside.length?`<p class="sub" style="margin:0 0 4px">Recorded manganese <b>inside this area</b> (green dots on the map):</p>${inside.map(x=>`<div class="src" style="cursor:pointer" onclick="map.flyTo([${x.lat},${x.lon}],15,{duration:.6})"><div><b>${esc(x.name)}</b><div class="p">${x.lat.toFixed(4)}, ${x.lon.toFixed(4)}${x.ore_minerals&&x.ore_minerals.length?' · '+esc(x.ore_minerals.slice(0,3).join(', ')):''} · <a href="${esc(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">source ↗</a></div></div><span class="badge ${DEP_STATUS_CLS[x.development_status]||'b-mute'}">${esc(x.development_status.toLowerCase())}</span></div>`).join('')}`
+        :`<p class="sub" style="margin:0">No manganese deposit is recorded inside this area.${near.length?` Nearest recorded: <b>${esc(near[0].name)}</b>, ${fmt(near[0].distance_km,1)} km from the centre (yellow dot).`:''}</p>`}
+      ${pr?presenceReasons(pr):''}
+      <p class="sub" style="margin:8px 0 0">Recorded deposits are the confirmed answer.</p></div>`}
+  let dc=null;try{dc=await api('/v1/detector')}catch(e){}
+  let detRes=null;if(dc&&dc.passes){try{detRes=await api(`/v1/locations/${encodeURIComponent(id)}/detector`)}catch(e){}}
+  if(detRes&&detRes.result){const hl=hlLayer(detRes.highlights);hl.eachLayer(l=>areaWork.addLayer(l))}
+  const detHtml=detRes&&detRes.result?detResultHtml(detRes,dc):!dc||dc.trained===false
+    ?`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Manganese detector</h3><span class="badge b-mute">in training</span></div><p class="sub" style="margin:6px 0 0">It will say <b>present / not present</b> with a probability for every 500 m of this area once it has finished training and passed its accuracy test. Until then only recorded mines answer the question.</p></div>`
+    :dc.passes?`<div class="card" style="border-color:var(--info)"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Manganese detector</h3><span class="badge b-ok">validated</span></div><p class="sub" style="margin:6px 0 8px">Gives a present / not-present probability for every 500 m of this area.</p><button class="btn" onclick="useLocation('${S.area_id||id}')">Open this area and run the detector →</button></div>`
+    :`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Manganese detector</h3><span class="badge b-bad">failed its test, not used</span></div><p class="sub" style="margin:6px 0 0">${esc(dc.verdict_text||'')}</p></div>`;
+  const qcHtml=Q?`<div class="card"><h3>Images used</h3><p class="sub">${Q.n_layers} layers from ${Q.n_files} file(s), converted to the model's units and resampled to 20 m.</p>${Object.entries(Q.layers).map(([k,v])=>`<div class="src"><div><b>${esc(k)}</b><div class="p">${v.source==='uploaded'?`uploaded · ${v.n_scenes} scene${v.n_scenes>1?'s':''}${v.input_units?' · input in '+v.input_units.join('/'):''}`:esc(v.source)}</div></div><span class="badge ${v.source==='uploaded'?'b-ok':'b-info'}">${v.coverage!=null?Math.round(v.coverage*100)+'% covered':'filled'}</span></div>`).join('')}${Q.warnings.length?`<div class="callout warn" style="margin:10px 0 0"><span class="ic">!</span><div>${Q.warnings.map(esc).join('<br>')}</div></div>`:''}</div>`:'';
+  $(outSel).innerHTML=whereHtml+`<div class="card" style="border-color:var(--accent)"><h3>${esc(S.name===S.area_id?`${S.centre.lat.toFixed(4)}N, ${S.centre.lon.toFixed(4)}E`:S.name)}</h3><p class="sub">${S.half_size_km*2}×${S.half_size_km*2} km · ${S.grid.crs} · ${Q?'analysed from your images':'scanned'} ${new Date(S.created_at).toLocaleString()}</p>
+    <div class="row" style="margin:0 0 10px"><button class="btn" onclick="useLocation('${S.area_id||id}')">${loc===(S.area_id||id)?'Active location ✓ open modules':'Show in all modules →'}</button><span class="sub" style="margin:0">Exploration data, prospectivity, resources, agents and production for this place</span></div>
+    <div class="callout info"><span class="ic">?</span><div><b>How much manganese?</b> ${esc(S.how_much_manganese)} <a href="#res" onclick="go('res');setTimeout(()=>$('#resMode [data-m=up]').click(),50)">Open upload →</a></div></div>
+    ${S.osm_quarries_found?`<p class="sub">${S.osm_quarries_found} mapped quarr${S.osm_quarries_found>1?'ies':'y'} found in OpenStreetMap (outlined on the map)${S.osm_manganese_workings_check.length?`, ${S.osm_manganese_workings_check.length} tagged manganese`:', none tagged manganese'}.</p>`:''}</div>
+    ${detHtml}${qcHtml}`;}
+function flyHs(id){hsLayer&&hsLayer.eachLayer(l=>{if(l.feature.properties.hotspot_id===id)map.flyToBounds(l.getBounds(),{maxZoom:15,duration:.6})})}
+
+/* ---------- known Mn locations by place name (USGS MRDS, location-checked) ---------- */
+let knownLayer=null,knownOwner=null;
+function clearKnown(){if(knownLayer)map.removeLayer(knownLayer);knownLayer=null;knownOwner=null}
+const STATUS_CLS={'Producer':'b-ok','Past Producer':'b-acc','Prospect':'b-info','Occurrence':'b-mute'};
+function mountPlaceSearch(p,onPick){
+  const inp=$(`#${p}Q`),list=$(`#${p}QList`),box=$(`#${p}Known`);let sel=-1,items=[],timer=null,last='';
+  const close=()=>{list.hidden=true;sel=-1};
+  const paint=()=>{list.innerHTML=items.map((e,i)=>`<div data-i="${i}" class="${i===sel?'on':''}"><span><span class="k">${e.kind}</span>${esc(e.label)}${e.detail&&e.kind!=='state'?` <small>· ${esc(e.detail)}</small>`:''}</span><small>${e.count} known</small></div>`).join('');list.hidden=!items.length;
+    $$(`#${p}QList div`).forEach(d=>d.onmousedown=ev=>{ev.preventDefault();const e=items[+d.dataset.i];inp.value=e.query||e.label;close();run(inp.value)})};
+  inp.addEventListener('input',()=>{clearTimeout(timer);const q=inp.value.trim();if(q.length<2){items=[];close();return}
+    timer=setTimeout(async()=>{try{items=await api('/v1/places/suggest?q='+encodeURIComponent(q));sel=-1;if(inp.value.trim()===q)paint()}catch(e){items=[];close()}},150)});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'&&items.length){e.preventDefault();sel=(sel+1)%items.length;paint()}
+    else if(e.key==='ArrowUp'&&items.length){e.preventDefault();sel=(sel-1+items.length)%items.length;paint()}
+    else if(e.key==='Enter'){e.preventDefault();if(sel>=0&&!list.hidden)inp.value=items[sel].query||items[sel].label;close();run(inp.value.trim())}
+    else if(e.key==='Escape')close()});
+  inp.addEventListener('blur',()=>setTimeout(close,120));
+  async function run(q){if(q.length<2){toast('Type at least 2 letters');return}if(q===last&&box.innerHTML)return;last=q;
+    box.innerHTML='<div class="skel"></div><div class="skel" style="width:70%"></div>';
+    let r;try{r=await api('/v1/places/search?q='+encodeURIComponent(q))}catch(e){box.innerHTML=errBox('Search failed: '+e.message);last='';return}
+    clearKnown();
+    if(!r.results.length){box.innerHTML=`<div class="callout warn" style="margin-top:10px"><span class="ic">!</span><div>${esc(r.message||`No known manganese deposits within 150 km of "${q}" in the USGS database. You can still enter coordinates manually.`)}</div></div>`;
+      if(r.place)map.flyTo([r.place.lat,r.place.lon],9,{duration:.6});return}
+    const how=r.matched_by==='nearby'?`within 150 km of ${esc((r.place.name||q).split(',').slice(0,2).join(','))}`:`matched by ${r.matched_by} "${esc(q)}"`;
+    const nc=r.excluded.location_conflict.length;
+    box.innerHTML=`<div style="margin-top:10px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:13px">Top ${r.results.length} known manganese locations</b><span class="badge b-mute">USGS MRDS</span></div>
+      <p class="sub" style="margin:0 0 8px">${how}. Producing mines first (status as recorded by USGS, may be out of date). Click one or a map pin to select it.</p>
+      <div class="list">${r.results.map((x,i)=>`<div class="kn" data-i="${i}"><span class="num">${i+1}</span><div class="b">
+        <div class="t"><b>${esc(x.name)}</b><span class="badge ${STATUS_CLS[x.development_status]||'b-mute'}">${esc(x.development_status.toLowerCase())}</span></div>
+        <div class="m">${esc([x.district,x.state].filter(Boolean).join(', '))}${x.distance_km!=null?` · ${fmt(x.distance_km,0)} km away`:''} · ${x.lat.toFixed(4)}N ${x.lon.toFixed(4)}E</div>
+        <div class="m">${x.ore_minerals&&x.ore_minerals.length?esc(x.ore_minerals.slice(0,4).join(', '))+' · ':''}accuracy: ${esc(x.coordinate_accuracy.toLowerCase())}${x.location_status==='verified_state'?' · ✓ state checked':x.location_status==='verified_manual'?' · ✓ checked':' · not checked'} ·<a href="${esc(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">source ↗</a></div></div></div>`).join('')}</div>
+      ${nc?`<div class="callout warn" style="margin:8px 0 0"><span class="ic">!</span><div>${nc} more record${nc>1?'s were':' was'} left out because ${nc>1?'their coordinates are':'its coordinates are'} wrong (outside the state the record names, or failing a documented manual check): ${r.excluded.location_conflict.slice(0,4).map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.note||`recorded ${c.state_recorded||'?'}, point in ${c.state_at_point||'?'}`)}">${esc(c.name)}</a>`).join(', ')}. Hover a name for the reason.</div></div>`:''}
+      <p class="sub" style="margin:8px 0 0">Coordinates in this database are mostly approximate (within a few km). The analysis box covers that.</p></div>`;
+    const pins=r.results.map((x,i)=>L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',html:`<div class="knpin">${i+1}</div>`,iconSize:[22,22],iconAnchor:[11,11]})})
+      .bindTooltip(`${i+1}. ${esc(x.name)} (${esc(x.development_status)})`).on('click',()=>pick(i)));
+    knownLayer=L.layerGroup(pins).addTo(map);knownOwner=p;
+    map.flyToBounds(L.latLngBounds(r.results.map(x=>[x.lat,x.lon])).pad(0.3),{maxZoom:11,duration:.6});
+    function pick(i){const x=r.results[i];$$(`#${p}Known .kn`).forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+      pins.forEach((m,k)=>{const el=m.getElement();el&&el.firstChild.classList.toggle('on',k===i)});
+      onPick(x);toast(`Selected ${x.name}: ${x.lat.toFixed(4)}, ${x.lon.toFixed(4)}`)}
+    $$(`#${p}Known .kn`).forEach(e=>e.onclick=()=>pick(+e.dataset.i))}
+}
+const pickName=x=>[x.name,x.district].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', ').slice(0,80);
+mountPlaceSearch('up',x=>{$('#upLat').value=x.lat.toFixed(4);$('#upLon').value=x.lon.toFixed(4);$('#upName').value=pickName(x);drawUpBox();scanBox&&map.flyToBounds(scanBox.getBounds(),{duration:.6,padding:[30,30]})});
+mountPlaceSearch('lo',pickCandidate);
+mountPlaceSearch('sc',x=>{$('#scLat').value=x.lat.toFixed(4);$('#scLon').value=x.lon.toFixed(4);$('#scName').value=pickName(x);drawPick();scanBox&&map.flyToBounds(scanBox.getBounds(),{duration:.6,padding:[30,30]})});
+
+/* ---------- find Mn from your own images ---------- */
+let upS=null;
+const UPKEY='mn-upload-session';
+const upStore={get(){try{return localStorage.getItem(UPKEY)}catch(e){return null}},set(v){try{v?localStorage.setItem(UPKEY,v):localStorage.removeItem(UPKEY)}catch(e){}}};
+const slotName=s=>!s?'?':s==='dem'?'DEM':s.split('_')[1];
+const errBox=m=>`<div class="callout warn"><span class="ic">!</span><div>${esc(typeof m==='string'?m:JSON.stringify(m))}</div></div>`;
+function drawUpBox(){
+  if(upS){const b=upS.grid.wgs84_bounds;drawBox(upS.centre.lat,upS.centre.lon,[[b[1],b[0]],[b[3],b[2]]]);return}
+  const la=+$('#upLat').value,lo=+$('#upLon').value;if(la&&lo)drawBox(la,lo,boxFor(la,lo,+$('#upHalf').value))}
+['#upLat','#upLon','#upHalf'].forEach(s=>$(s).addEventListener('change',()=>drawUpBox()));
+async function enterUpload(){
+  if(!upS){const id=upStore.get();if(id){try{upS=await api('/v1/uploads/'+id)}catch(e){upStore.set(null)}}}
+  if(view!=='upload')return;
+  drawUpBox();renderUp();
+  if(upS&&upS.status==='done'&&layerCtx!==upS.session_id)openArea(upS.session_id,'#upOut');
+  if(upS&&upS.status==='running')watchUp();}
+function setSteps(n){$$('#upSteps div').forEach((d,i)=>d.className=i+1<n?'done':i+1===n?'on':'')}
+function slotRow(s){const got=s.received>0,w=[...new Set(s.files.flatMap(f=>f.warnings))];
+  return `<div class="slot"><span class="badge ${got?'b-ok':s.required?'b-warn':'b-mute'}">${got?'✓':s.required?'needed':'optional'}</span>
+   <div class="nm">${esc(s.label)}${got?`<div class="p">${s.received} scene${s.received>1?'s':''} · ${Math.round(s.coverage*100)}% of the area · ${esc(s.files.map(f=>(f.member||f.file).split('/').pop()).join(', '))}</div>`:''}${w.map(x=>`<div class="w">⚠ ${esc(x)}</div>`).join('')}</div>
+   <label class="pick">${got?'+ Add':'Choose'}<input type="file" hidden data-slot="${s.slot}" accept=".zip,.tif,.tiff,.jp2"></label>
+   ${got?`<button class="x" title="Remove these files" data-clear="${s.slot}">×</button>`:''}</div>`}
+function renderUp(){
+  if(!upS){setSteps(1);$('#upStep1').hidden=false;$('#upStep2').hidden=true;$('#upOut').innerHTML='';$('#upLog').innerHTML='';renderPkgPicker('#upPkgList');return}
+  $('#upStep1').hidden=true;$('#upStep2').hidden=false;const done=upS.status==='done';setSteps(done?3:2);
+  const R=upS.requirements,b=upS.grid.wgs84_bounds;
+  const groups=R.groups.map(g=>{const sl=upS.slots.filter(s=>s.group===g.group),ok=sl.filter(s=>s.required).every(s=>s.received);
+    return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(g.title)}</h3><span class="badge ${ok?'b-ok':'b-warn'}">${ok?'complete':'needed'}</span></div>
+     <p class="sub" style="margin:6px 0 8px">${esc(g.why)}</p>
+     <div class="callout info" style="margin:0 0 8px"><span class="ic">#</span><div><b>How many:</b> ${esc(g.how_many)}<br><b>Accepted:</b> ${esc(g.accepted)}</div></div>
+     <div style="font-size:12.5px;margin-bottom:6px">Download from: ${g.where.map(w=>`<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.name)}</a>`).join(' · ')}</div>
+     <details><summary>Tips</summary><ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55">${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
+     <div style="margin-top:8px">${sl.map(slotRow).join('')}
+     ${g.group==='sentinel2'?`<div class="slot"><span class="badge b-mute">alt</span><div class="nm">Or one 7-band GeoTIFF, bands in order B02, B03, B04, B05, B08, B11, B12</div><label class="pick">Choose<input type="file" hidden data-slot="s2_stack" accept=".tif,.tiff"></label></div>`:''}</div></div>`}).join('');
+  const images=`<div class="callout warn"><span class="ic">!</span><div><b>Ordinary photos won't work.</b> ${esc(R.not_usable)}</div></div>
+   <label class="drop" id="upDrop"><input type="file" id="upAny" multiple hidden accept=".zip,.tif,.tiff,.jp2"><b>Drop all your files here</b><br><span style="font-size:12px;color:var(--muted)">or click to choose · .zip products, GeoTIFF, JP2 · the band of each file is detected from its name</span></label>
+   <div id="upRes" style="margin:10px 0 0"></div>
+   <div class="row" style="justify-content:space-between;margin-top:12px"><b style="font-size:13px">${upS.n_received} of ${upS.n_required} required layers received</b><span class="badge ${upS.ready?'b-ok':'b-warn'}">${upS.ready?'ready':upS.missing.length+' missing'}</span></div>
+   <div class="meter"><span style="width:${upS.n_received/upS.n_required*100}%"></span></div>${groups}`;
+  $('#upStep2').innerHTML=`
+   <div class="card" style="border-color:var(--accent)">
+     <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(upS.name)}</h3><button class="btn ghost" id="upReset" style="padding:4px 10px">Change place</button></div>
+     <p class="sub" style="margin:4px 0 8px">${upS.half_size_km*2} × ${upS.half_size_km*2} km around ${upS.centre.lat.toFixed(4)}N, ${upS.centre.lon.toFixed(4)}E (dashed box on the map)</p>
+     <label class="f" style="margin-top:0">Download box: west, south, east, north. Every image must cover it.</label>
+     <div class="row" style="flex-wrap:nowrap"><input type="text" readonly class="mono" id="upBbox" value="${b.map(v=>v.toFixed(5)).join(', ')}"><button class="btn ghost" id="upCopy">Copy</button></div>
+     <p class="sub" style="margin:10px 0 0">${esc(R.summary)}</p></div>
+   ${done?`<details class="card"><summary><b>Images used (${upS.n_received}/${upS.n_required})</b>: add more scenes or replace files, then run again</summary><div style="margin-top:10px">${images}</div></details>`:images}
+   <div class="card" style="background:var(--surface-2)"><h3>${done?'Run again':'Run the analysis'}</h3>
+     <label class="f" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="upFill" style="width:auto;margin-top:3px"> If a layer is missing, download it from the public archive automatically (needs internet, adds 1–3 min)</label>
+     <details style="margin-top:8px"><summary>Advanced</summary><label class="f">Sentinel-2 +1000 DN offset (processing baseline 04.00 and later)</label><select id="upOff"><option value="auto">Detect automatically</option><option value="yes">Present in my files</option><option value="no">Not present</option></select></details>
+     <div class="row" style="margin-top:12px"><button class="btn" id="upRun">${done?'Run again':'Run the analysis'}</button></div>
+     <p class="sub" style="margin:8px 0 0">${esc(R.how_much_note)}</p></div>`;
+  $('#upReset').onclick=()=>{if(!confirm('Start again with a new place?'))return;upS=null;upArea=null;upStore.set(null);clearInterval(polling);clearArea();renderUp();drawUpBox()};
+  $('#upCopy').onclick=()=>{try{navigator.clipboard.writeText($('#upBbox').value).then(()=>toast('Box copied'))}catch(e){$('#upBbox').select()}};
+  const d=$('#upDrop');
+  if(d){['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over')}));
+    ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over')}));
+    d.addEventListener('drop',e=>sendFiles([...e.dataTransfer.files]));
+    $('#upAny').onchange=e=>sendFiles([...e.target.files])}
+  $$('#upStep2 input[data-slot]').forEach(i=>i.onchange=e=>sendFiles([...e.target.files],i.dataset.slot));
+  $$('#upStep2 [data-clear]').forEach(x=>x.onclick=async()=>{try{upS=await api(`/v1/uploads/${upS.session_id}/slots/${x.dataset.clear}`,{method:'DELETE'});renderUp()}catch(e){toast('Could not remove')}});
+  $('#upRun').onclick=runUp;}
+$('#upStart').onclick=async()=>{const body={lat:+$('#upLat').value,lon:+$('#upLon').value,half_size_km:+$('#upHalf').value,name:$('#upName').value||null};
+  if(!okPoint(body)){toast('Enter or click a point between latitude -60 and 72');return}
+  try{upS=await post('/v1/uploads',body);upStore.set(upS.session_id);clearArea();clearKnown();drawUpBox();renderUp();scanBox&&map.flyToBounds(scanBox.getBounds(),{duration:.6,padding:[30,30]})}catch(e){toast('Could not start: '+e.message)}};
+function resultsCard(res){const nOk=res.filter(r=>r.ok).length;
+  return `<div class="card" style="background:var(--surface-2);margin-bottom:0"><h3>${nOk} layer${nOk!==1?'s':''} accepted${res.length-nOk?`, ${res.length-nOk} rejected`:''}</h3>${res.map(r=>`<div class="check"><span class="badge ${r.ok?'b-ok':'b-bad'}" style="height:fit-content">${r.ok?esc(slotName(r.slot)):'rejected'}</span><div style="min-width:0"><div style="word-break:break-all">${esc(r.file.split('/').pop())}</div><div class="d" style="font-family:inherit">${r.ok?`${Math.round(r.coverage*100)}% of the area covered`+(r.warnings.length?' · ⚠ '+esc(r.warnings.join(' · ')):''):esc(r.error)}</div></div></div>`).join('')}</div>`}
+/* ---------- Get images (India): pick a place -> fetch -> image_packages/<name>/ + zip ---------- */
+const INDIA_BOX=[[6,68],[37.5,98]];
+function inIndiaBox(la,lo){return la>6&&la<37.5&&lo>68&&lo<98}
+function drawPkBox(){const la=+$('#pkLat').value,lo=+$('#pkLon').value;if(!la||!lo)return;
+  const h=+$('#pkHalf').value+0.5;drawBox(la,lo,boxFor(la,lo,h))}
+async function pickPkPoint(la,lo){
+  if(!inIndiaBox(la,lo)){toast('For now this works inside India only - click a place in India');return}
+  $('#pkLat').value=la.toFixed(4);$('#pkLon').value=lo.toFixed(4);drawPkBox();
+  if(scanBox&&(map.getZoom()<11||!map.getBounds().contains(scanBox.getBounds())))map.flyToBounds(scanBox.getBounds(),{duration:.6,padding:[40,40],maxZoom:14});
+  $('#pkPres').innerHTML='<span class="sub"><span class="spin"></span> Checking this place…</span>';
+  let pr;try{pr=await api(`/v1/presence?lat=${la}&lon=${lo}`)}catch(e){$('#pkPres').innerHTML='';return}
+  const P=PRES[pr.answer];
+  $('#pkPres').innerHTML=`<div style="border-left:4px solid var(--${P.col==='line'?'muted':P.col});padding:4px 0 4px 10px"><div style="font-weight:700;color:var(--${P.col==='line'?'ink':P.col})">${P.icon} ${P.head}</div>${presenceReasons(pr)}</div>`}
+function enterPkg(){renderPkgPicker('#pkList');
+  if($('#pkLat').value&&$('#pkLon').value){drawPkBox();scanBox&&map.flyToBounds(scanBox.getBounds(),{duration:.5,padding:[40,40]})}
+  else map.flyToBounds(INDIA_BOX,{duration:.5})}
+['#pkLat','#pkLon','#pkHalf'].forEach(s=>$(s).addEventListener('change',()=>{const la=+$('#pkLat').value,lo=+$('#pkLon').value;if(la&&lo)pickPkPoint(la,lo)}));
+$('#pkGo').onclick=async()=>{const la=+$('#pkLat').value,lo=+$('#pkLon').value,name=$('#pkName').value.trim();
+  if(!la||!lo){toast('Click a place on the India map first');return}
+  if(!inIndiaBox(la,lo)){toast('Pick a place inside India');return}
+  if(!name){toast('Give the package a name');$('#pkName').focus();return}
+  const b=$('#pkGo');b.disabled=true;b.innerHTML='<span class="spin"></span> Fetching…';
+  let j;try{const r=await fetch('/v1/packages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,lat:la,lon:lo,half_size_km:+$('#pkHalf').value})});
+    j=await r.json();if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail))}
+  catch(e){$('#pkLog').innerHTML=errBox(e.message);b.disabled=false;b.innerHTML='⬇ Fetch images &amp; make zip';return}
+  pollJob(j.area_id,{log:'#pkLog',onEnd:async st=>{b.disabled=false;b.innerHTML='⬇ Fetch images &amp; make zip';
+    if(st!=='done'){if(st==='lost')$('#pkLog').innerHTML=errBox('The job was lost (server restarted?). Try again.');return}
+    let m;try{m=await api('/v1/packages/'+encodeURIComponent(j.package))}catch(e){return}
+    $('#pkLog').innerHTML=`<div class="card" style="border-color:var(--ok)"><h3 style="margin:0;color:var(--ok)">✓ Saved: image_packages/${esc(m.name)}/</h3>
+      <p class="sub" style="margin:4px 0 8px">${m.files.length} images + manifest.json, zipped as <span class="mono">${esc(m.zip)}</span> (${m.zip_mb} MB). Sentinel-2 scene ${esc(m.sentinel2.item)} (${m.sentinel2.cloud_cover_pct.toFixed(1)}% cloud).</p>
+      <div style="font-size:12px;color:var(--ink-2);line-height:1.6">${m.files.map(f=>`<div class="mono" style="font-size:11.5px">${esc(f.file)}</div>`).join('')}</div>
+      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+        <button class="btn" style="background:#4f46e5;color:#fff" onclick="testPackageWithMnAI('${esc(m.name)}')">★ Test with Manganese AI Model →</button>
+        <button class="btn ghost" onclick="usePackage('${esc(m.name)}')">Find manganese with this package →</button>
+        <a class="btn ghost" href="/v1/packages/${encodeURIComponent(m.name)}/zip">⬇ Download zip</a>
+      </div></div>`;
+    renderPkgPicker('#pkList');toast('Images saved in the project folder')}})};
+
+/* start "Find Mn from your images" with a zip from the project folder (image_packages/) */
+async function usePackage(name,autoRun=true){
+  if(view!=='upload')go('upload');
+  $('#upOut').innerHTML='';$('#upLog').innerHTML=`<div class="card" style="background:var(--surface-2)"><span class="spin"></span> Reading image_packages/${esc(name)}/${esc(name)}.zip from the project folder…</div>`;
+  let r;try{r=await post('/v1/uploads/from-package',{name})}catch(e){$('#upLog').innerHTML=errBox('Could not use this package: '+e.message);return}
+  $('#upLog').innerHTML='';upS=r.session;upArea=null;upStore.set(upS.session_id);clearArea();clearKnown();drawUpBox();renderUp();
+  $('#upRes').innerHTML=resultsCard(r.results);
+  scanBox&&map.flyToBounds(scanBox.getBounds(),{duration:.6,padding:[30,30]});
+  if(upS.ready&&autoRun){toast('All images found in the zip. Analysing…');runUp()}
+  else toast(upS.ready?'All images found. Click Run the analysis.':`${upS.missing.length} layer(s) missing from this zip`)}
+async function renderPkgPicker(sel){let l=[];try{l=await api('/v1/packages')}catch(e){}
+  const box=$(sel);if(!box)return;
+  box.innerHTML=l.length?l.map(p=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${esc(p.display_name||p.name)}</b>
+    <div class="p" style="color:var(--muted);font-size:12px">${p.centre.lat.toFixed(4)}, ${p.centre.lon.toFixed(4)} · ${p.half_size_km*2}×${p.half_size_km*2} km · ${p.n_files} files · ${p.zip_mb} MB</div>
+    <div class="mono" style="font-size:11px;color:var(--muted);word-break:break-all">${esc(p.folder)}/${esc(p.zip)}</div>
+    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">
+      <button class="btn" style="background:#4f46e5;color:#fff;font-size:12px;padding:4px 9px" onclick="testPackageWithMnAI('${esc(p.name)}')">★ Test with AI Model →</button>
+      <button class="btn ghost" style="font-size:12px;padding:4px 9px" onclick="usePackage('${esc(p.name)}')">Find manganese →</button>
+      <a class="btn ghost" style="font-size:12px;padding:4px 9px" href="/v1/packages/${encodeURIComponent(p.name)}/zip">⬇ Zip</a>
+    </div></div>`).join('')
+    :'<div class="empty">No image packages in the project folder yet. Make one on <a href="#" onclick="go(\'pkg\');return false">Get images (India)</a>.</div>'}
+function sendFiles(files,slot){if(!files.length)return;
+  const fd=new FormData();files.forEach(f=>fd.append('files',f));if(slot)fd.append('slot',slot);
+  const card=`<div class="card" style="background:var(--surface-2)"><div class="row" style="justify-content:space-between"><b><span class="spin"></span> <span id="upPhase">Uploading ${files.length} file${files.length>1?'s':''}</span></b><span class="mono" id="upPct">0%</span></div><div class="meter" style="margin-bottom:0"><span id="upBar" style="width:0%"></span></div></div>`;
+  if(!$('#upRes')){renderUp();$('#upStep2 details.card')&&($('#upStep2 details.card').open=true)}
+  $('#upRes').innerHTML=card;
+  const x=new XMLHttpRequest();x.open('POST',`/v1/uploads/${upS.session_id}/files`);
+  x.upload.onprogress=e=>{if(!e.lengthComputable||!$('#upBar'))return;const p=e.loaded/e.total*100;$('#upBar').style.width=p+'%';$('#upPct').textContent=p.toFixed(0)+'%';if(p>=100)$('#upPhase').textContent='Checking and reprojecting onto the 20 m grid…'};
+  x.onload=()=>{let j;try{j=JSON.parse(x.responseText)}catch(e){j={detail:x.statusText||'upload failed'}}
+    if(x.status!==200){$('#upRes').innerHTML=errBox(j.detail);return}
+    const wasDone=upS.status==='done';upS=j.session;renderUp();if(wasDone&&$('#upStep2 details.card'))$('#upStep2 details.card').open=true;
+    $('#upRes').innerHTML=resultsCard(j.results);
+    toast(upS.ready?'All required images received. Ready to analyse.':`${upS.missing.length} layer(s) still needed`)};
+  x.onerror=()=>{$('#upRes').innerHTML=errBox('Upload failed (network error).')};
+  x.send(fd)}
+async function runUp(){const b=$('#upRun'),fill=$('#upFill').checked;
+  if(!upS.ready&&!fill){toast(`Still missing: ${upS.missing.map(slotName).join(', ')}. Upload them or tick auto-download.`);return}
+  b.disabled=true;b.innerHTML='<span class="spin"></span> Analysing…';$('#upOut').innerHTML='';
+  try{const r=await fetch(`/v1/uploads/${upS.session_id}/analyse`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({auto_fill_missing:fill,s2_boa_offset:$('#upOff').value})});
+    const j=await r.json();if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail));watchUp()}
+  catch(e){toast(e.message);b.disabled=false;b.textContent='Run the analysis'}}
+function watchUp(){const id=upS.session_id;
+  pollJob(id,{log:'#upLog',onEnd:async st=>{if(!upS||upS.session_id!==id)return;
+    try{upS=await api('/v1/uploads/'+id)}catch(e){}
+    renderUp();
+    if(st==='done'){clearArea();await openArea(id,'#upOut');toast('Done: recorded manganese is shown in green, look-alike areas in orange');$('#upOut').scrollIntoView({behavior:'smooth',block:'start'})}
+    else if(st==='lost')$('#upLog').innerHTML=errBox('The analysis job was lost (server restarted?). Run it again.')}})}
+
+/* ---------- resources: upload ---------- */
+let resMode='syn';
+$$('#resMode button').forEach(b=>b.onclick=()=>{resMode=b.dataset.m;$$('#resMode button').forEach(x=>x.classList.toggle('on',x===b));$('#synForm').hidden=resMode!=='syn';$('#upForm').hidden=resMode!=='up';$('#synthNote').hidden=resMode!=='syn'});
+$('#runUp').onclick=async()=>{const fc=$('#fCollar').files[0],fa=$('#fAssay').files[0],fs=$('#fSurvey').files[0];
+  if(!fc||!fa){toast('Choose a collar and an assay CSV');return}
+  const b=$('#runUp');b.disabled=true;b.innerHTML='<span class="spin"></span> Estimating…';
+  $('#resOut').innerHTML='<div class="card"><div class="skel"></div><div class="skel"></div><div class="skel" style="width:50%"></div></div>';
+  const st=$('#upStrike').value,dp=$('#upDip').value;
+  try{const body={collar_csv:await fc.text(),assay_csv:await fa.text(),survey_csv:fs?await fs.text():null,cutoff_pct:+$('#upCut').value,
+      strike_az_deg:st===''?null:+st,dip_deg:dp===''?null:+dp,default_density_t_m3:+$('#upDens').value,n_real:60};
+    const r=await fetch('/v1/resources/estimate-drillholes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail));
+    lastRes=j;lastVoi=lastVoi||await api('/v1/resources/drilling-voi');drawRes()}
+  catch(e){$('#resOut').innerHTML=`<div class="callout warn"><span class="ic">!</span><div><b>Could not estimate from these files.</b> ${esc(e.message)}</div></div>`}
+  b.disabled=false;b.textContent='Estimate from my data'};
+
+/* ---------- Manganese AI Machine Learning & Detection ---------- */
+let mnAiCurrentModels = [];
+let mnAiSelectedModel = 'ensemble';
+let mnAiMap = null, mnAiBaseLayer = null, mnAiClickPin = null, mnAiClickCircle = null, mnAiHistoryLayer = null;
+let mnHistFilter = 'all', mnHistRecords = [];
+
+async function initMnAI() {
+  initMnAiMap();
+  loadMnAiSummary();
+  loadMnAiModels();
+  loadMnAiPackages();
+  loadMnAiHistory();
+  setTimeout(() => { if (mnAiMap) mnAiMap.invalidateSize(); }, 80);
+}
+
+function initMnAiMap() {
+  const el = $('#mnAiMap');
+  if (!el) return;
+  if (mnAiMap) { mnAiMap.invalidateSize(); return; }
+  mnAiMap = L.map('mnAiMap', { zoomControl: true, attributionControl: true }).setView([21.8, 79.5], 5);
+  mountOfflineVectorBasemap(mnAiMap);
+  const satTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Imagery © Esri' });
+  const osmTile = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' });
+  mnAiBaseLayer = satTile.addTo(mnAiMap);
+
+  $$('#mnAiBaseSeg button').forEach(b => b.onclick = () => {
+    $$('#mnAiBaseSeg button').forEach(x => x.classList.toggle('on', x === b));
+    if (mnAiBaseLayer) { mnAiMap.removeLayer(mnAiBaseLayer); mnAiBaseLayer = null; }
+    if (b.dataset.b !== 'vec') {
+      mnAiBaseLayer = (b.dataset.b === 'osm' ? osmTile : satTile).addTo(mnAiMap);
+      mnAiBaseLayer.bringToBack();
+    }
+  });
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => { if (mnAiMap) mnAiMap.invalidateSize(); }).observe(el);
+  }
+
+  if ($('#btnMnAiFocusIndia')) $('#btnMnAiFocusIndia').onclick = () => mnAiMap.flyTo([21.8, 79.5], 5, { duration: 0.6 });
+  if ($('#btnMnAiFocusGlobal')) $('#btnMnAiFocusGlobal').onclick = () => mnAiMap.flyTo([15.0, 20.0], 2, { duration: 0.6 });
+  if ($('#btnMnAiFocusBharweli')) $('#btnMnAiFocusBharweli').onclick = () => mnAiMap.flyTo([21.848, 80.226], 12, { duration: 0.6 });
+
+  mnAiMap.on('mousemove', ev => {
+    const cur = $('#mnAiMapCursor');
+    if (cur) cur.textContent = `${ev.latlng.lat.toFixed(4)}°, ${ev.latlng.lng.toFixed(4)}°`;
+  });
+
+  mnAiMap.on('click', ev => {
+    const la = ev.latlng.lat, lo = ev.latlng.lng;
+    const rad = +($('#mnAiInputRadius')?.value || 1.5);
+    if ($('#mnAiInputLat')) $('#mnAiInputLat').value = la.toFixed(4);
+    if ($('#mnAiInputLon')) $('#mnAiInputLon').value = lo.toFixed(4);
+    if ($('#mnAiInputSiteName')) $('#mnAiInputSiteName').value = '';
+    focusMnAiMapPoint(la, lo, rad, false);
+    runMnAiPredict();
+  });
+}
+
+function focusMnAiMapPoint(lat, lon, radiusKm = 1.5, fly = true) {
+  if (!mnAiMap) return;
+  if (mnAiClickPin) mnAiMap.removeLayer(mnAiClickPin);
+  if (mnAiClickCircle) mnAiMap.removeLayer(mnAiClickCircle);
+  mnAiClickPin = L.circleMarker([lat, lon], {
+    radius: 8, color: '#ffffff', weight: 2.5, fillColor: '#6d3fd4', fillOpacity: 0.95
+  }).addTo(mnAiMap);
+  mnAiClickCircle = L.circle([lat, lon], {
+    radius: (radiusKm || 1.5) * 1000, color: '#6d3fd4', weight: 2, dashArray: '5 4', fillOpacity: 0.08
+  }).addTo(mnAiMap);
+  if (fly) mnAiMap.flyTo([lat, lon], Math.max(mnAiMap.getZoom(), 9), { duration: 0.6 });
+}
+
+async function loadMnAiPackages() {
+  const sel = $('#mnAiPkgSelect');
+  if (!sel) return;
+  try {
+    const list = await api('/v1/packages');
+    if (list && list.length) {
+      sel.innerHTML = list.map(p => `
+        <option value="${esc(p.name)}">
+          ${esc(p.display_name || p.name)} (${p.centre ? `${p.centre.lat.toFixed(3)}°N, ${p.centre.lon.toFixed(3)}°E` : ''} · ${p.n_files} files)
+        </option>
+      `).join('');
+    } else {
+      sel.innerHTML = '<option value="">No downloaded packages found in image_packages/</option>';
+    }
+  } catch (e) {
+    console.warn('Packages fetch error:', e);
+  }
+}
+
+async function loadMnAiSummary() {
+  try {
+    const s = await api('/v1/manganese/dataset-summary');
+    if ($('#mnAiKpiTotal')) $('#mnAiKpiTotal').textContent = fmt(s.total_samples);
+    if ($('#mnAiKpiMn')) $('#mnAiKpiMn').textContent = fmt(s.verified_manganese_deposits);
+    if ($('#mnAiKpiNeg')) $('#mnAiKpiNeg').textContent = fmt(s.verified_negative_samples);
+    if ($('#mnAiKpiFeats')) $('#mnAiKpiFeats').textContent = fmt(s.feature_count);
+    if (s.data_sources && s.data_sources.length && $('#mnAiSourcesBody')) {
+      $('#mnAiSourcesBody').innerHTML = s.data_sources.map(src => `
+        <tr>
+          <td><b>${esc(src.name)}</b></td>
+          <td>${esc(src.region || 'Global / India')}</td>
+          <td>${esc(src.type || 'Official Geological Record')}</td>
+          <td><span class="badge b-ok">Verified</span></td>
+        </tr>
+      `).join('');
+    }
+  } catch (e) {
+    console.warn('Dataset summary fetch error:', e);
+  }
+}
+
+async function loadMnAiModels() {
+  try {
+    const cards = await api('/v1/manganese/models');
+    mnAiCurrentModels = cards;
+    renderMnAiModelCards(cards);
+    renderMnAiComparisonTable(cards);
+    renderMnAiCompareChart(cards);
+
+    const active = cards.find(c => c.is_selected) || cards.find(c => c.model_id === 'ensemble') || cards[0];
+    if (active) {
+      mnAiSelectedModel = active.model_id;
+      if ($('#mnAiActiveModelTxt')) $('#mnAiActiveModelTxt').textContent = `Active Model: ${active.model_name}`;
+      updateMnAiModelDropdown(cards, active.model_id);
+      if (active.metrics) {
+        renderMnAiConfusionMatrix(active.metrics);
+      }
+      loadMnAiFeatureImportance(active.model_id);
+    }
+  } catch (e) {
+    console.warn('Models fetch error:', e);
+  }
+}
+
+function updateMnAiModelDropdown(models, activeId) {
+  const sel = $('#mnAiSelectModelDropdown');
+  if (!sel) return;
+  sel.innerHTML = models.map(m => `
+    <option value="${m.model_id}" ${m.model_id === activeId ? 'selected' : ''}>
+      ${esc(m.model_name)} ${m.metrics ? `(AUC: ${(m.metrics.roc_auc).toFixed(3)})` : ''}
+    </option>
+  `).join('');
+}
+
+function renderMnAiModelCards(models) {
+  const grid = $('#mnAiModelCardsGrid');
+  if (!grid) return;
+  grid.innerHTML = models.map(m => {
+    const met = m.metrics;
+    const isAct = m.model_id === mnAiSelectedModel || m.is_selected;
+    const aucTxt = met ? (met.roc_auc * 100).toFixed(1) + '%' : '—';
+    const accTxt = met ? (met.test_accuracy * 100).toFixed(1) + '%' : '—';
+    const recTxt = met ? (met.recall * 100).toFixed(1) + '%' : '—';
+    return `
+      <div class="card" style="margin-bottom:0;border-color:${isAct ? 'var(--accent)' : 'var(--line)'};background:var(--surface)">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <b>${esc(m.model_name)}</b>
+          <span class="badge ${m.status === 'trained' ? 'b-ok' : 'b-mute'}">${m.status === 'trained' ? 'Trained ✓' : 'Not Trained'}</span>
+        </div>
+        <p class="sub" style="font-size:11.5px;margin:2px 0 8px;min-height:34px;line-height:1.4">${esc(m.description)}</p>
+        <div class="row" style="gap:12px;font-size:12px;margin-bottom:10px">
+          <div><span style="color:var(--muted)">Test AUC:</span> <b>${aucTxt}</b></div>
+          <div><span style="color:var(--muted)">Acc:</span> <b>${accTxt}</b></div>
+          <div><span style="color:var(--muted)">Recall:</span> <b>${recTxt}</b></div>
+        </div>
+        <div class="row" style="gap:6px">
+          <button class="btn ${isAct ? '' : 'ghost'}" style="font-size:12px;padding:5px 10px;width:100%;justify-content:center" onclick="setMnAiActiveModel('${m.model_id}')">
+            ${isAct ? '★ Active Model' : 'Select as Active'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function setMnAiActiveModel(modelId) {
+  try {
+    await post('/v1/manganese/select-model', { model_id: modelId });
+    mnAiSelectedModel = modelId;
+    toast(`Active model set to ${modelId.toUpperCase()}`);
+    loadMnAiModels();
+  } catch (e) {
+    toast(`Could not select model: ${e.message}`);
+  }
+}
+
+function renderMnAiComparisonTable(models) {
+  const tbody = $('#mnAiComparisonTbody');
+  if (!tbody) return;
+  tbody.innerHTML = models.map(m => {
+    const met = m.metrics;
+    if (!met) {
+      return `<tr><td><b>${esc(m.model_name)}</b></td><td colspan="8" style="color:var(--muted);text-align:center">Not trained yet</td></tr>`;
+    }
+    const isAct = m.model_id === mnAiSelectedModel || m.is_selected;
+    return `
+      <tr style="${isAct ? 'font-weight:600;background:var(--accent-soft)' : ''}">
+        <td><b>${esc(m.model_name)}</b> ${isAct ? '<span class="badge b-acc" style="margin-left:4px">Active</span>' : ''}</td>
+        <td class="n">${(met.train_accuracy * 100).toFixed(1)}%</td>
+        <td class="n">${(met.test_accuracy * 100).toFixed(1)}%</td>
+        <td class="n">${(met.precision * 100).toFixed(1)}%</td>
+        <td class="n">${(met.recall * 100).toFixed(1)}%</td>
+        <td class="n">${(met.f1_score * 100).toFixed(1)}%</td>
+        <td class="n" style="color:var(--ok);font-weight:700">${(met.roc_auc).toFixed(4)}</td>
+        <td class="n">${(met.pr_auc).toFixed(4)}</td>
+        <td class="n">
+          <button class="btn ghost" style="padding:3px 8px;font-size:11.5px" onclick="setMnAiActiveModel('${m.model_id}')">Select</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderMnAiConfusionMatrix(metrics) {
+  const el = $('#mnAiConfusionMatrixVisual');
+  if (!el || !metrics || !metrics.confusion_matrix) return;
+  const cm = metrics.confusion_matrix;
+  const total = metrics.n_test || (cm.true_negative + cm.false_positive + cm.false_negative + cm.true_positive);
+  const tnPct = (cm.true_negative / total * 100).toFixed(1);
+  const fpPct = (cm.false_positive / total * 100).toFixed(1);
+  const fnPct = (cm.false_negative / total * 100).toFixed(1);
+  const tpPct = (cm.true_positive / total * 100).toFixed(1);
+
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;text-align:center">
+      <div style="background:var(--ok-soft);border:1px solid var(--ok);border-radius:8px;padding:8px">
+        <div style="color:var(--ok);font-size:11px;font-weight:600">TRUE NEGATIVE (TN)</div>
+        <div style="font-size:18px;font-weight:700">${cm.true_negative} <small style="font-weight:400;font-size:11px">(${tnPct}%)</small></div>
+        <div style="font-size:11px;color:var(--muted)">Correctly Rejected Barren</div>
+      </div>
+      <div style="background:${cm.false_positive > 0 ? 'var(--bad-soft)' : 'var(--surface)'};border:1px solid ${cm.false_positive > 0 ? 'var(--bad)' : 'var(--line)'};border-radius:8px;padding:8px">
+        <div style="color:${cm.false_positive > 0 ? 'var(--bad)' : 'var(--muted)'};font-size:11px;font-weight:600">FALSE POSITIVE (FP)</div>
+        <div style="font-size:18px;font-weight:700">${cm.false_positive} <small style="font-weight:400;font-size:11px">(${fpPct}%)</small></div>
+        <div style="font-size:11px;color:var(--muted)">False Alarms (Barren as Ore)</div>
+      </div>
+      <div style="background:${cm.false_negative > 0 ? 'var(--warn-soft)' : 'var(--surface)'};border:1px solid ${cm.false_negative > 0 ? 'var(--warn)' : 'var(--line)'};border-radius:8px;padding:8px">
+        <div style="color:${cm.false_negative > 0 ? 'var(--warn)' : 'var(--muted)'};font-size:11px;font-weight:600">FALSE NEGATIVE (FN)</div>
+        <div style="font-size:18px;font-weight:700">${cm.false_negative} <small style="font-weight:400;font-size:11px">(${fnPct}%)</small></div>
+        <div style="font-size:11px;color:var(--muted)">Missed Deposits</div>
+      </div>
+      <div style="background:var(--ok-soft);border:1px solid var(--ok);border-radius:8px;padding:8px">
+        <div style="color:var(--ok);font-size:11px;font-weight:600">TRUE POSITIVE (TP)</div>
+        <div style="font-size:18px;font-weight:700">${cm.true_positive} <small style="font-weight:400;font-size:11px">(${tpPct}%)</small></div>
+        <div style="font-size:11px;color:var(--muted)">Confirmed Ore Discoveries</div>
+      </div>
+    </div>
+    <div style="margin-top:8px;font-size:11.5px;color:var(--muted);text-align:center">
+      Total test samples: ${total} · Spatially independent hold-out (30%)
+    </div>
+  `;
+}
+
+function renderMnAiCompareChart(models) {
+  const chartEl = $('#mnAiChartCompare');
+  if (!chartEl || !window.Plotly || !models || !models.length) return;
+
+  const trained = models.filter(m => m.metrics);
+  if (!trained.length) return;
+
+  const names = trained.map(m => m.model_name.replace(' (Recommended)', ''));
+  const aucs = trained.map(m => m.metrics.roc_auc);
+  const accs = trained.map(m => m.metrics.test_accuracy);
+
+  const traces = [
+    {
+      x: names,
+      y: aucs,
+      name: 'ROC-AUC (Test)',
+      type: 'bar',
+      marker: { color: '#6d3fd4' },
+    },
+    {
+      x: names,
+      y: accs,
+      name: 'Accuracy (Test)',
+      type: 'bar',
+      marker: { color: '#1a7f4b' },
+    }
+  ];
+
+  const layout = plotLayout({
+    title: { text: 'Independent Spatial Test Performance (ROC-AUC vs Accuracy)' },
+    barmode: 'group',
+    yaxis: { title: 'Score (0 - 1.0)', range: [0.5, 1.0] },
+    xaxis: { tickangle: -15 },
+  });
+
+  Plotly.react(chartEl, traces, layout, pcfg);
+}
+
+async function loadMnAiFeatureImportance(modelId) {
+  const listEl = $('#mnAiTopFeaturesList');
+  if (!listEl) return;
+  try {
+    const data = await api(`/v1/manganese/feature-importance/${modelId}`);
+    const topFeats = (data.top_band_ratios || []).concat(data.top_spectral || []).concat(data.top_geological || []);
+    topFeats.sort((a, b) => b.importance - a.importance);
+
+    listEl.innerHTML = topFeats.slice(0, 6).map(f => `
+      <div style="padding:4px 0;border-bottom:1px solid var(--line)">
+        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px">
+          <span>${esc(f.feature)}</span>
+          <b>${(f.importance * 100).toFixed(1)}%</b>
+        </div>
+        <div class="meter" style="margin:2px 0 0;height:4px"><span style="width:${Math.min(100, f.importance * 400)}%"></span></div>
+      </div>
+    `).join('');
+  } catch (e) {
+    listEl.innerHTML = '<div class="empty">Feature importance unavailable for this model.</div>';
+  }
+}
+
+function setMnAiCoord(lat, lon, name, radius = 1.5, autoRun = false) {
+  if ($('#mnAiInputLat')) $('#mnAiInputLat').value = lat.toFixed(4);
+  if ($('#mnAiInputLon')) $('#mnAiInputLon').value = lon.toFixed(4);
+  if ($('#mnAiInputRadius')) $('#mnAiInputRadius').value = radius.toFixed(1);
+  if ($('#mnAiInputSiteName')) $('#mnAiInputSiteName').value = name || '';
+  focusMnAiMapPoint(lat, lon, radius, true);
+  toast(`Selected: ${name}`);
+  if (autoRun) runMnAiPredict();
+}
+
+async function runMnAiPredict() {
+  const lat = +$('#mnAiInputLat').value;
+  const lon = +$('#mnAiInputLon').value;
+  const radius = +$('#mnAiInputRadius').value;
+  const siteName = ($('#mnAiInputSiteName') && $('#mnAiInputSiteName').value.trim()) || '';
+  const modelId = ($('#mnAiSelectModelDropdown') && $('#mnAiSelectModelDropdown').value) || mnAiSelectedModel;
+
+  if (isNaN(lat) || isNaN(lon)) {
+    toast('Please enter valid coordinates');
+    return;
+  }
+
+  focusMnAiMapPoint(lat, lon, radius, false);
+  const out = $('#mnAiPredictOutput');
+  const btn = $('#btnMnAiRunPredict');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> Analyzing…';
+  }
+  if (out) {
+    out.innerHTML = `
+      <div class="card" style="background:var(--surface-2);text-align:center;padding:24px">
+        <span class="spin" style="width:24px;height:24px"></span>
+        <div style="margin-top:10px;font-weight:600">Analyzing ${lat.toFixed(4)}°, ${lon.toFixed(4)}° across all trained ML models…</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Checking Sentinel-2 multispectral ratios, SAM/CEM signatures, geology, and recorded deposits.</div>
+      </div>
+    `;
+  }
+
+  try {
+    const res = await post('/v1/manganese/predict', {
+      lat: lat,
+      lon: lon,
+      radius_km: radius,
+      site_name: siteName,
+      model_id: modelId,
+    });
+    renderMnAiPredictionResult(res);
+    loadMnAiHistory();
+  } catch (e) {
+    if (out) {
+      out.innerHTML = `<div class="callout warn"><span class="ic">!</span><div><b>Prediction failed:</b> ${esc(e.message)}</div></div>`;
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = 'Run Prediction';
+    }
+  }
+}
+
+function renderMnAiPredictionResult(res) {
+  const out = $('#mnAiPredictOutput');
+  if (!out) return;
+
+  const isPot = res.status === 'POTENTIAL_MANGANESE';
+  const isLow = res.status === 'LOW_PROSPECTIVITY';
+  const isUnc = res.status === 'UNCERTAIN';
+  const isOod = res.status === 'OUT_OF_DISTRIBUTION';
+
+  let badgeCls = 'b-ok', badgeTxt = res.manganese_present || 'Yes — Potential Manganese Mineralization Detected';
+  let bannerBorder = 'var(--ok)';
+  if (isLow) { badgeCls = 'b-info'; badgeTxt = res.manganese_present || 'No — Low Prospectivity (Unmineralized)'; bannerBorder = 'var(--line)'; }
+  else if (isUnc) { badgeCls = 'b-warn'; badgeTxt = res.manganese_present || 'Uncertain / Surface Masked'; bannerBorder = 'var(--warn)'; }
+  else if (isOod) { badgeCls = 'b-bad'; badgeTxt = res.manganese_present || 'Out-of-Distribution Anomaly'; bannerBorder = 'var(--bad)'; }
+
+  const probPct = (res.calibrated_probability * 100).toFixed(1);
+  const accPct = res.model_test_accuracy != null ? (res.model_test_accuracy * 100).toFixed(1) + '%' : '—';
+  const aucTxt = res.model_roc_auc != null ? res.model_roc_auc.toFixed(3) : '—';
+  const steps = res.step_scores || {};
+  const s1 = steps.step1_band_ratios || steps.step1_band_alteration || {};
+  const s2 = steps.step2_pca_loadings || {};
+  const sam = steps.step3_sam_endmembers || {};
+  const cem = steps.step4_cem_matched_filter || {};
+  const geo = steps.step5_geology_structure || {};
+  const modelPreds = res.model_predictions || [];
+
+  const modelsTableHtml = modelPreds.length ? `
+    <h4 style="margin:16px 0 8px;font-size:12.5px;text-transform:uppercase;color:var(--muted)">All Models Accuracy &amp; Prediction Breakdown (${esc(res.model_consensus || '')})</h4>
+    <div style="overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:14px">
+      <table>
+        <thead>
+          <tr>
+            <th>Model Architecture</th>
+            <th class="n">Model Test Accuracy</th>
+            <th class="n">ROC-AUC</th>
+            <th class="n">Location Prob.</th>
+            <th>Mn Present?</th>
+            <th>How Much (% Mn Proxy)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${modelPreds.map(mp => {
+            const mpPot = mp.status === 'POTENTIAL_MANGANESE';
+            const mpLow = mp.status === 'LOW_PROSPECTIVITY';
+            const cls = mpPot ? 'b-ok' : mpLow ? 'b-mute' : 'b-warn';
+            return `<tr>
+              <td><b>${esc(mp.model_name)}</b></td>
+              <td class="n"><b>${(mp.test_accuracy * 100).toFixed(1)}%</b></td>
+              <td class="n">${mp.roc_auc.toFixed(3)}</td>
+              <td class="n"><b>${(mp.probability * 100).toFixed(1)}%</b></td>
+              <td><span class="badge ${cls}">${esc(mp.manganese_present)}</span></td>
+              <td>${esc(mp.estimated_grade_range)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  ` : '';
+
+  out.innerHTML = `
+    <div class="card" style="border-color:${bannerBorder};margin-top:14px">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <div>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <span class="badge ${badgeCls}" style="font-size:13px;padding:4px 10px">${esc(badgeTxt)}</span>
+            <span class="badge b-acc">${esc(res.region_scope || 'Global')}</span>
+            ${res.country ? `<span class="badge b-mute">${esc([res.state, res.country].filter(Boolean).join(', '))}</span>` : ''}
+          </div>
+          <h3 style="margin:8px 0 2px">${esc(res.site_name)}</h3>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--muted)">${res.lat.toFixed(4)}°, ${res.lon.toFixed(4)}° · Radius: ${res.radius_km} km · ${esc(res.data_source || 'Satellite Cache')}</div>
+          ${res.recorded_nearby ? `<div style="font-size:12px;color:var(--ink-2);margin-top:3px"><b>Recorded Deposits:</b> ${esc(res.recorded_nearby)}</div>` : ''}
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:28px;font-weight:700;letter-spacing:-.02em;color:${isPot ? 'var(--ok)' : isLow ? 'var(--muted)' : 'var(--warn)'}">
+            ${probPct}%
+          </div>
+          <div style="font-size:11.5px;color:var(--muted)">Manganese Probability</div>
+          <div style="font-size:11.5px;margin-top:2px">Model Accuracy: <b>${accPct}</b> (AUC ${aucTxt})</div>
+        </div>
+      </div>
+
+      <div class="meter" style="height:10px;margin:8px 0 12px"><span style="width:${probPct}%;background:${isPot ? 'linear-gradient(90deg, #10b981, #059669)' : isLow ? '#94a3b8' : '#f59e0b'}"></span></div>
+
+      <div class="callout ${isPot ? 'info' : isLow ? '' : 'warn'}" style="margin-bottom:14px;border-left:4px solid ${bannerBorder}">
+        <div>
+          <b>Explanation:</b> ${esc(res.verdict)}
+          <div style="margin-top:6px;font-size:12px;color:var(--ink-2)">
+            <b>How much Mn may be present (surface grade proxy):</b> ${esc(res.estimated_grade_range)} · <b>Confidence:</b> ${(res.confidence * 100).toFixed(0)}% · <b>Consensus:</b> ${esc(res.model_consensus || res.model_used)}
+          </div>
+        </div>
+      </div>
+
+      ${modelsTableHtml}
+
+      <h4 style="margin:16px 0 8px;font-size:12.5px;text-transform:uppercase;color:var(--muted)">Multi-Method Sub-Scores (5 Steps)</h4>
+      <div class="grid2" style="gap:8px;font-size:12px;margin-bottom:14px">
+        <div style="background:var(--surface-2);padding:10px;border-radius:8px;border:1px solid var(--line)">
+          <div style="color:var(--muted);font-weight:600">STEP 1 &amp; 2: Alteration &amp; PCA</div>
+          <div>Dark Oxide Index: <b>${s1.oxide_dark_index ?? s1.dark_oxide_index ?? '—'}</b> · Albedo: <b>${s1.albedo ?? '—'}</b></div>
+          <div>Ferric Iron Ratio: <b>${s1.ferric_iron ?? s1.ferric_iron_ratio ?? '—'}</b> · NDVI: <b>${s1.ndvi ?? '—'}</b></div>
+          <div>PCA Brightness (PC1): <b>${s2.pca_comp_1 ?? '—'}</b></div>
+        </div>
+        <div style="background:var(--surface-2);padding:10px;border-radius:8px;border:1px solid var(--line)">
+          <div style="color:var(--muted);font-weight:600">STEP 3 &amp; 4: SAM &amp; CEM Endmembers</div>
+          <div>Braunite Ore Similarity: <b>${sam.braunite_ore_similarity != null ? (sam.braunite_ore_similarity * 100).toFixed(1) + '%' : '—'}</b> (Angle: ${sam.braunite_ore_angle_deg != null ? sam.braunite_ore_angle_deg.toFixed(1) + '°' : '—'})</div>
+          <div>Pyrolusite Match: <b>${sam.pyrolusite_similarity != null ? (sam.pyrolusite_similarity * 100).toFixed(1) + '%' : '—'}</b></div>
+          <div>CEM Matched Filter: <b>${cem.cem_detection_score != null ? cem.cem_detection_score.toFixed(3) : '—'}</b></div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-2);padding:10px;border-radius:8px;border:1px solid var(--line);margin-bottom:14px;font-size:12px">
+        <div style="color:var(--muted);font-weight:600;margin-bottom:4px">STEP 5: Host Rock Lithology &amp; Structural Geology</div>
+        <div class="row" style="gap:16px">
+          <div>Lithology: <b>${esc(geo.lithology_class || res.lithology_class)}</b></div>
+          <div>Likelihood Ratio: <b>${geo.likelihood_ratio || res.lithology_favorability_lr}x</b></div>
+          <div>Lineament Density: <b>${geo.lineament_density ?? '—'}</b></div>
+          <div>DEM Slope: <b>${geo.slope_deg != null ? geo.slope_deg + '°' : '—'}</b></div>
+          <div>Elevation: <b>${geo.elevation_m != null ? geo.elevation_m + ' m' : '—'}</b></div>
+        </div>
+      </div>
+
+      <h4 style="margin:16px 0 8px;font-size:12.5px;text-transform:uppercase;color:var(--muted)">Scientific Decision Explanations</h4>
+      <div class="grid2" style="gap:10px;font-size:12.5px">
+        <div class="card" style="background:var(--surface-2);margin-bottom:0">
+          <div style="font-weight:600;color:var(--ok);margin-bottom:6px">✓ Supporting Evidence</div>
+          <ul style="padding-left:18px;margin:0;line-height:1.6">
+            ${(res.spectral_evidence || []).map(e => `<li>${esc(e)}</li>`).join('')}
+            ${(res.geological_evidence || []).map(e => `<li>${esc(e)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="card" style="background:var(--surface-2);margin-bottom:0">
+          <div style="font-weight:600;color:var(--bad);margin-bottom:6px">✕ Conflicting / Disagreeing Evidence</div>
+          <ul style="padding-left:18px;margin:0;line-height:1.6">
+            ${(res.disagreeing_evidence && res.disagreeing_evidence.length) ? 
+              res.disagreeing_evidence.map(e => `<li>${esc(e)}</li>`).join('') : 
+              '<li style="color:var(--muted)">No conflicting signals detected. All features consistently align.</li>'}
+          </ul>
+          ${res.out_of_distribution ? `
+            <div style="margin-top:8px;color:var(--bad);font-weight:600">
+              ⚠️ OOD Alert: Novelty score = ${res.novelty_score} (Extrapolating outside training distribution)
+            </div>
+          ` : ''}
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:16px;gap:8px">
+        <a class="btn" href="${res.downloads.geojson}" download>⬇ Download targets.geojson</a>
+        <a class="btn ghost" href="${res.downloads.csv}" download>⬇ Download summary.csv</a>
+        <a class="btn ghost" href="${res.downloads.json}" target="_blank">View Full JSON Report ↗</a>
+      </div>
+    </div>
+  `;
+}
+
+async function testPackageWithMnAI(pkgName) {
+  if (view !== 'mn_ai') go('mn_ai');
+  const pkgSel = $('#mnAiPkgSelect');
+  if (pkgSel) {
+    pkgSel.value = pkgName;
+  }
+  const out = $('#mnAiPredictOutput');
+  const btn = $('#btnMnAiRunPkgPredict');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> Analyzing Package…';
+  }
+  if (out) {
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    out.innerHTML = `
+      <div class="card" style="background:var(--surface-2);text-align:center;padding:24px">
+        <span class="spin" style="width:24px;height:24px"></span>
+        <div style="margin-top:10px;font-weight:600">Extracting real GeoTIFF bands from image_packages/${esc(pkgName)}/…</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Calibrating Sentinel-2 surface reflectance, computing DEM terrain metrics &amp; evaluating with Manganese AI model.</div>
+      </div>
+    `;
+  }
+
+  try {
+    const res = await post('/v1/manganese/predict-package', {
+      package_name: pkgName,
+      model_id: mnAiSelectedModel,
+    });
+    renderMnAiPredictionResult(res);
+    focusMnAiMapPoint(res.lat, res.lon, res.radius_km || 1.5, true);
+    loadMnAiHistory();
+    toast(`Manganese AI analysis complete for ${pkgName}`);
+  } catch (e) {
+    if (out) {
+      out.innerHTML = `<div class="callout warn"><span class="ic">!</span><div><b>Package analysis failed:</b> ${esc(e.message)}</div></div>`;
+    }
+    toast('Analysis failed: ' + e.message);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '★ Analyze Package with AI Model';
+    }
+  }
+}
+
+/* ---------- Persistent Stored Locations & Manganese Table ---------- */
+async function loadMnAiHistory() {
+  try {
+    const region = mnHistFilter === 'india' ? 'india' : mnHistFilter === 'global' ? 'global' : 'all';
+    const status = mnHistFilter === 'present' ? 'POTENTIAL_MANGANESE' : 'all';
+    const q = ($('#mnHistSearch')?.value || '').trim();
+    const res = await api(`/v1/manganese/locations-history?region=${encodeURIComponent(region)}&status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}`);
+    mnHistRecords = res.records || [];
+
+    if ($('#mnHistTotal')) $('#mnHistTotal').textContent = fmt(res.total_count);
+    if ($('#mnHistPresent')) $('#mnHistPresent').textContent = fmt(res.present_count);
+    if ($('#mnHistIndia')) $('#mnHistIndia').textContent = fmt(res.india_count);
+    if ($('#mnHistGlobal')) $('#mnHistGlobal').textContent = fmt(res.global_count);
+
+    renderMnAiHistoryTable(mnHistRecords);
+    plotMnAiHistoryPins(mnHistRecords);
+  } catch (e) {
+    console.warn('History fetch error:', e);
+  }
+}
+
+function plotMnAiHistoryPins(records) {
+  if (!mnAiMap) return;
+  if (mnAiHistoryLayer) mnAiMap.removeLayer(mnAiHistoryLayer);
+  const pins = (records || []).map(r => {
+    const col = r.status === 'POTENTIAL_MANGANESE' ? '#16a34a' : r.status === 'LOW_PROSPECTIVITY' ? '#64748b' : '#f59e0b';
+    return L.circleMarker([r.lat, r.lon], {
+      radius: 6, color: '#ffffff', weight: 1.5, fillColor: col, fillOpacity: 0.9
+    }).bindTooltip(
+      `<b>${esc(r.site_name)}</b><br>${esc(r.manganese_present)} · ${(r.calibrated_probability * 100).toFixed(1)}%<br>${esc(r.estimated_grade_range)}`,
+      { sticky: true }
+    ).on('click', ev => {
+      L.DomEvent.stopPropagation(ev);
+      viewStoredLocation(r.prediction_id);
+    });
+  });
+  mnAiHistoryLayer = L.layerGroup(pins).addTo(mnAiMap);
+}
+
+function renderMnAiHistoryTable(records) {
+  const tbody = $('#mnAiHistoryTbody');
+  if (!tbody) return;
+  if (!records || !records.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">No stored locations match this filter yet. Click anywhere on the map above to inspect a location!</td></tr>';
+    return;
+  }
+  tbody.innerHTML = records.map(r => {
+    const isPot = r.status === 'POTENTIAL_MANGANESE';
+    const isLow = r.status === 'LOW_PROSPECTIVITY';
+    const badgeCls = isPot ? 'b-ok' : isLow ? 'b-mute' : 'b-warn';
+    const probPct = (Number(r.calibrated_probability || 0) * 100).toFixed(1);
+    const accPct = r.model_test_accuracy ? (Number(r.model_test_accuracy) * 100).toFixed(1) + '%' : '—';
+    const km = r.key_metrics || {};
+    const dt = r.created_at ? new Date(r.created_at).toLocaleString() : '';
+    const locPlaceTxt = [r.state, r.country].filter(Boolean).join(', ');
+    return `
+      <tr>
+        <td style="min-width:165px">
+          <b>${esc(r.site_name)}</b>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px">
+            <span class="badge ${r.region_scope === 'India' ? 'b-acc' : 'b-info'}" style="font-size:10px;padding:1px 6px">${esc(r.region_scope || 'Global')}</span>
+            ${esc(locPlaceTxt)}
+          </div>
+          <div style="font-size:10.5px;color:var(--muted)">${esc(dt)}</div>
+        </td>
+        <td class="mono" style="white-space:nowrap;font-size:11.5px">
+          ${Number(r.lat).toFixed(4)}°<br>${Number(r.lon).toFixed(4)}°
+        </td>
+        <td>
+          <span class="badge ${badgeCls}">${esc(r.manganese_present)}</span>
+          ${r.recorded_nearby ? `<div style="font-size:10.5px;color:var(--muted);margin-top:3px;max-width:140px">${esc(r.recorded_nearby)}</div>` : ''}
+        </td>
+        <td class="n" style="min-width:115px">
+          <b style="color:${isPot ? 'var(--ok)' : isLow ? 'var(--ink)' : 'var(--warn)'}">${probPct}%</b>
+          <div style="font-size:11px;color:var(--muted)">${esc(r.estimated_grade_range)}</div>
+        </td>
+        <td style="min-width:145px;font-size:11.5px">
+          <div><b>${esc(r.model_used)}</b></div>
+          <div style="color:var(--muted)">Acc: <b>${accPct}</b> · AUC: ${r.model_roc_auc ? Number(r.model_roc_auc).toFixed(3) : '—'}</div>
+          ${r.model_consensus ? `<div style="color:var(--accent);font-size:11px">${esc(r.model_consensus)}</div>` : ''}
+        </td>
+        <td style="min-width:190px;font-size:11.5px;line-height:1.4">
+          <div style="color:var(--ink-2)">${esc((r.verdict || '').slice(0, 110))}${(r.verdict || '').length > 110 ? '…' : ''}</div>
+          <div style="color:var(--muted);margin-top:3px">
+            Lith: <b>${esc(r.lithology_class)}</b> · DarkOx: <b>${km.oxide_dark_index ?? '—'}</b> · Fe3: <b>${km.ferric_iron ?? '—'}</b> · NDVI: <b>${km.ndvi ?? '—'}</b>
+          </div>
+        </td>
+        <td class="n" style="white-space:nowrap">
+          <button class="btn ghost" style="padding:3px 6px;font-size:11px" onclick="viewStoredLocation('${esc(r.prediction_id)}')">Details</button>
+          <button class="btn ghost" style="padding:3px 6px;font-size:11px" onclick="focusStoredLocationOnMap(${Number(r.lat)}, ${Number(r.lon)})">Map</button>
+          <button class="btn ghost" style="padding:3px 6px;font-size:11px;color:var(--bad)" onclick="deleteStoredLocation('${esc(r.prediction_id)}')" title="Remove record">✕</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function viewStoredLocation(predictionId) {
+  try {
+    const res = await api(`/v1/manganese/prediction/${encodeURIComponent(predictionId)}`);
+    if ($('#mnAiInputLat')) $('#mnAiInputLat').value = res.lat.toFixed(4);
+    if ($('#mnAiInputLon')) $('#mnAiInputLon').value = res.lon.toFixed(4);
+    renderMnAiPredictionResult(res);
+    focusMnAiMapPoint(res.lat, res.lon, res.radius_km || 1.5, true);
+    $('#mnAiPredictOutput')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    const rec = mnHistRecords.find(r => r.prediction_id === predictionId);
+    if (rec) {
+      focusMnAiMapPoint(rec.lat, rec.lon, rec.radius_km || 1.5, true);
+      toast(`${rec.site_name}: ${rec.manganese_present}`);
+    } else {
+      toast('Could not load saved details');
+    }
+  }
+}
+
+function focusStoredLocationOnMap(lat, lon) {
+  focusMnAiMapPoint(lat, lon, 1.5, true);
+  $('#mnAiPredictSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function deleteStoredLocation(predictionId) {
+  try {
+    await api(`/v1/manganese/locations-history/${encodeURIComponent(predictionId)}`, { method: 'DELETE' });
+    toast('Location record deleted');
+    loadMnAiHistory();
+  } catch (e) {
+    toast('Delete failed: ' + e.message);
+  }
+}
+
+// Hook up training button controls on page ready
+function bindMnAiButtons() {
+  const btnFetch = $('#btnMnAiFetchData');
+  if (btnFetch) btnFetch.onclick = async () => {
+    btnFetch.disabled = true; btnFetch.innerHTML = '<span class="spin"></span> Fetching…';
+    try {
+      await post('/v1/manganese/fetch-training-data');
+      toast('Ground truth data refreshed!');
+      loadMnAiSummary();
+    } catch (e) { toast('Error: ' + e.message); }
+    finally { btnFetch.disabled = false; btnFetch.innerHTML = '↻ Fetch Ground Truth'; }
+  };
+
+  const btnPrep = $('#btnMnAiPrepFeatures');
+  if (btnPrep) btnPrep.onclick = async () => {
+    btnPrep.disabled = true; btnPrep.innerHTML = '<span class="spin"></span> Extracting Features…';
+    try {
+      const res = await post('/v1/manganese/prepare-features');
+      toast(`Extracted ${res.features_count} features for ${res.total_samples} samples!`);
+      loadMnAiSummary();
+    } catch (e) { toast('Feature error: ' + e.message); }
+    finally { btnPrep.disabled = false; btnPrep.innerHTML = '⚙ Prepare Features'; }
+  };
+
+  const btnTrainSel = $('#btnMnAiTrainSelected');
+  if (btnTrainSel) btnTrainSel.onclick = async () => {
+    btnTrainSel.disabled = true; btnTrainSel.innerHTML = '<span class="spin"></span> Training…';
+    try {
+      const card = await post('/v1/manganese/train', { model_id: mnAiSelectedModel });
+      toast(`Model ${card.model_name} trained successfully! AUC: ${(card.metrics.roc_auc).toFixed(4)}`);
+      loadMnAiModels();
+    } catch (e) { toast('Training error: ' + e.message); }
+    finally { btnTrainSel.disabled = false; btnTrainSel.innerHTML = '▶ Train Selected'; }
+  };
+
+  const btnTrainAll = $('#btnMnAiTrainAll');
+  if (btnTrainAll) btnTrainAll.onclick = async () => {
+    btnTrainAll.disabled = true; btnTrainAll.innerHTML = '<span class="spin"></span> Training All 6 Models…';
+    try {
+      await post('/v1/manganese/train-all');
+      toast('All models benchmarked successfully!');
+      loadMnAiModels();
+    } catch (e) { toast('Benchmarking error: ' + e.message); }
+    finally { btnTrainAll.disabled = false; btnTrainAll.innerHTML = '⚡ Train &amp; Compare All'; }
+  };
+
+  const btnRunPred = $('#btnMnAiRunPredict');
+  if (btnRunPred) btnRunPred.onclick = runMnAiPredict;
+
+  const btnRunPkg = $('#btnMnAiRunPkgPredict');
+  if (btnRunPkg) btnRunPkg.onclick = () => {
+    const pkgSel = $('#mnAiPkgSelect');
+    if (pkgSel && pkgSel.value) {
+      testPackageWithMnAI(pkgSel.value);
+    } else {
+      toast('Please select an image package or fetch one on Get images (India)');
+    }
+  };
+
+  $$('#mnHistFilterSeg button').forEach(b => b.onclick = () => {
+    $$('#mnHistFilterSeg button').forEach(x => x.classList.toggle('on', x === b));
+    mnHistFilter = b.dataset.f;
+    loadMnAiHistory();
+  });
+
+  const histSearch = $('#mnHistSearch');
+  if (histSearch) {
+    let t = null;
+    histSearch.addEventListener('input', () => { clearTimeout(t); t = setTimeout(loadMnAiHistory, 200); });
+  }
+
+  const btnRefreshHist = $('#btnMnAiRefreshHistory');
+  if (btnRefreshHist) btnRefreshHist.onclick = loadMnAiHistory;
+}
+setTimeout(bindMnAiButtons, 100);
+
+function redrawCharts(){
+  if(view==='prod')drawProd();
+  if(view==='res')drawRes();
+  if(view==='pros'&&activeTgt)selectTarget(activeTgt);
+  if(view==='mn_ai')renderMnAiCompareChart(mnAiCurrentModels);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "spacing_m": [
+      200,
+      160
+    ],
+    "n_holes": 18,
+    "p50_ore_tonnes": 7508987.011253398,
+    "p90_p10_spread_pct": 21.779099211830612,
+    "abs_error_vs_truth_pct": 4.503759247334902
+  },
+  {
+    "spacing_m": [
+      100,
+      80
+    ],
+    "n_holes": 72,
+    "p50_ore_tonnes": 6892507.527458066,
+    "p90_p10_spread_pct": 6.051626088313414,
+    "abs_error_vs_truth_pct": 3.4570910048661467
+  },
+  {
+    "spacing_m": [
+      50,
+      40
+    ],
+    "n_holes": 264,
+    "p50_ore_tonnes": 7126617.393315206,
+    "p90_p10_spread_pct": 2.3775966315158206,
+    "abs_error_vs_truth_pct": 0.19033243480790857
+  }
+]

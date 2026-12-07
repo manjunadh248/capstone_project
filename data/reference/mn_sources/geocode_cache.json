@@ -1,0 +1,25 @@
+{
+ "tumsar": {
+  "name": "Tumsar City, Tumsar Taluka, Bhandara, Maharashtra, India",
+  "lat": 21.3820399,
+  "lon": 79.7500206,
+  "type": "city",
+  "source": "OpenStreetMap Nominatim"
+ },
+ "xyzzyq": null,
+ "visakhapatnam": {
+  "name": "Visakhapatnam, Visakhapatnam Urban Mandal, Visakhapatnam District, Andhra Pradesh, 530001, India",
+  "lat": 17.6935526,
+  "lon": 83.2921297,
+  "type": "city",
+  "source": "OpenStreetMap Nominatim"
+ },
+ "zzqqxx": null,
+ "world:kakinada": {
+  "name": "Kakinada, Kakinada Urban Mandal, Kakinada District, Andhra Pradesh, 533001, India",
+  "lat": 16.9437385,
+  "lon": 82.2350607,
+  "type": "city",
+  "source": "OpenStreetMap Nominatim"
+ }
+}

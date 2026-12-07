@@ -1,0 +1,715 @@
+site_id,lat,lon,label,kind,country,group,name,ref
+MN_10069644,9.2368,123.64647,1,mn,Philippines,Philippines|2_25,Basac,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069644
+OT_10184328,10.33229,123.72425,0,other,Philippines,Philippines|2_25,Atlas Complex (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10184328
+GR_10069644,9.94619,123.63387,0,ground,Philippines,Philippines|2_25,random ground,
+MN_10061240,20.11116,-75.76192,1,mn,Cuba,Cuba|4_-15,Augusto Luis Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061240
+OT_10107056,20.4703,-74.85328,0,other,Cuba,Cuba|4_-15,Mercedita (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10107056
+GR_10061240,20.1887,-76.03756,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10106767,-0.94836,-52.04917,1,mn,Brazil,Brazil|0_-10,Serro Do Navio Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10106767
+OT_10068383,0.75155,-51.54916,0,other,Brazil,Brazil|0_-10,Amapa Tin Placers (Tin),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10068383
+GR_10106767,-0.54854,-51.79274,0,ground,Brazil,Brazil|0_-10,random ground,
+MN_10183101,-27.32991,22.91822,1,mn,South Africa,South Africa|-5_5,Middleplaats,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10183101
+OT_10207879,-27.5466,23.31822,0,other,South Africa,South Africa|-5_5,Kurumancape Blue Operations (Asbestos),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10207879
+GR_10183101,-26.63941,22.89427,0,ground,South Africa,South Africa|-5_5,random ground,
+MN_10097618,-22.79947,-66.00277,1,mn,Argentina,Argentina|-5_-13,Iral Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097618
+OT_10023614,-23.46863,-66.93168,0,other,Argentina,Argentina|-5_-13,San Antonio (Boron-Borates),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10023614
+GR_10097618,-22.75669,-65.33578,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10084069,36.27509,-82.16707,1,mn,United States,United States|7_-16,Cedar Hill Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10084069
+OT_10152241,35.90759,-82.12204,0,other,United States,United States|7_-16,Feldspar Mine (Feldspar),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10152241
+GR_10084069,36.2092,-81.37702,0,ground,United States,United States|7_-16,random ground,
+MN_10061346,20.17753,-76.45639,1,mn,Cuba,Cuba|4_-15,Condesita,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061346
+OT_10061513,20.96834,-76.26249,0,other,Cuba,Cuba|4_-15,Agrupada (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061513
+GR_10061346,20.7839,-76.78856,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10158116,47.83166,35.16851,1,mn,Ukraine,Ukraine|10_7,Zaporozh'Yefemn,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10158116
+OT_10157866,49.06506,33.41859,0,other,Ukraine,Ukraine|10_7,Poltavskkremenchug (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10157866
+GR_10158116,48.24025,34.50494,0,ground,Ukraine,Ukraine|10_7,random ground,
+MN_10003901,30.58296,-8.03169,1,mn,Morocco,Morocco|6_-2,Tasdremt,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003901
+OT_60000675,32.24955,-7.99832,0,other,Morocco,Morocco|6_-2,Ganntour (Uranium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000675
+GR_10003901,30.71436,-8.4608,0,ground,Morocco,Morocco|6_-2,random ground,
+MN_10255244,42.31511,43.30148,1,mn,Georgia,Georgia|8_9,Darkvetichiaturi,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10255244
+OT_10157848,41.49846,41.6682,0,other,Turkey,Georgia|8_9,Murgul Bakir Istetmesi Muessesesi (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10157848
+GR_10255244,41.80643,42.97524,0,ground,Georgia,Georgia|8_9,random ground,
+MN_10100591,-23.30871,-65.76696,1,mn,Argentina,Argentina|-5_-13,San Juan Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10100591
+OT_10097663,-22.29031,-65.23609,0,other,Argentina,Argentina|-5_-13,Rincon De Cajas Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097663
+GR_10100591,-23.58609,-65.54979,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10099673,6.80091,101.49978,1,mn,Thailand,Thailand|1_20,Ban Mai,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10099673
+OT_10069514,7.0009,100.41648,0,other,Thailand,Thailand|1_20,Hat Yai (Tin),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069514
+GR_10099673,6.52534,101.30849,0,ground,Thailand,Thailand|1_20,random ground,
+MN_10111284,41.83153,120.81577,1,mn,China,China|8_24,Wafangzi Deposit,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10111284
+OT_10304953,40.74014,118.99917,0,other,China,China|8_24,Baizhangzi Gold Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304953
+GR_10111284,41.83359,120.1127,0,ground,China,China|8_24,random ground,
+MN_10102000,46.32517,-113.26509,1,mn,United States,United States|9_-23,Terrid Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10102000
+OT_10217196,45.75127,-115.50538,0,other,United States,United States|9_-23,Arrastre (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10217196
+GR_10102000,45.88344,-113.38807,0,ground,United States,United States|9_-23,random ground,
+MN_10003892,36.99852,128.99895,1,mn,"Korea, South","Korea, South|7_26",Fanggun,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003892
+OT_10099696,37.33182,128.73227,0,other,"Korea, South","Korea, South|7_26",Hamchang (Zinc),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10099696
+GR_10003892,37.32448,128.98,0,ground,"Korea, South","Korea, South|7_26",random ground,
+MN_10049408,30.55018,-107.46725,1,mn,Mexico,Mexico|6_-21,Cuatro Amigos,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049408
+OT_10296342,32.28623,-107.7664,0,other,United States,Mexico|6_-21,Materials Pit 65-2-S (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10296342
+GR_10049408,30.28958,-107.26501,0,ground,Mexico,Mexico|6_-21,random ground,
+MN_60000999,38.70388,-109.89681,1,mn,United States,United States|8_-22,The Needles,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000999
+OT_10071424,38.97636,-110.37323,0,other,United States,United States|8_-22,Porter Shaft Mine (Uranium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10071424
+GR_60000999,38.89771,-109.30535,0,ground,United States,United States|8_-22,random ground,
+MN_10069718,36.83185,128.99895,1,mn,"Korea, South","Korea, South|7_26",Samhan-Janggun,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069718
+OT_10110559,36.49852,127.99898,0,other,"Korea, South","Korea, South|7_26",Uljin Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10110559
+GR_10069718,36.59319,129.02745,0,ground,"Korea, South","Korea, South|7_26",random ground,
+MN_10079108,18.08313,99.08317,1,mn,Thailand,Thailand|4_20,Ban Mae Jong,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10079108
+OT_10133730,16.64993,98.66655,0,other,Thailand,Thailand|4_20,Pa Daeng Mine (nan),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10133730
+GR_10079108,18.11349,98.79413,0,ground,Thailand,Thailand|4_20,random ground,
+MN_10084072,36.35564,-82.07151,1,mn,United States,United States|7_-16,Blue Springs Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10084072
+OT_10025952,35.85703,-82.17874,0,other,United States,United States|7_-16,Mcintosh Mine (Mica),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10025952
+GR_10084072,36.15726,-81.31665,0,ground,United States,United States|7_-16,random ground,
+MN_10019571,46.02212,-112.59256,1,mn,United States,United States|9_-23,Nemo Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10019571
+OT_10216721,44.533,-112.27336,0,other,United States,United States|9_-23,Gravel Pit (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10216721
+GR_10019571,46.00958,-111.82635,0,ground,United States,United States|9_-23,random ground,
+MN_10231125,41.99844,43.00149,1,mn,Georgia,Georgia|8_9,Zestafonifemn,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10231125
+OT_10231039,42.93167,44.40147,0,other,Russia,Georgia|8_9,Kakadur (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10231039
+GR_10231125,41.91655,43.37934,0,ground,Georgia,Georgia|8_9,random ground,
+MN_10077842,38.7296,-122.76218,1,mn,United States,United States|8_-25,Unnamed Location,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10077842
+OT_10259680,40.00877,-121.45526,0,other,United States,United States|8_-25,Sky High (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10259680
+GR_10077842,38.44051,-122.05371,0,ground,United States,United States|8_-25,random ground,
+MN_10100621,-24.40944,-65.9736,1,mn,Argentina,Argentina|-5_-13,Virgen Del Valle Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10100621
+OT_10024153,-25.41693,-67.03556,0,other,Argentina,Argentina|-5_-13,20 De Febrero Mine (Boron-Borates),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10024153
+GR_10100621,-24.44217,-66.23373,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10003686,-25.21334,25.55147,1,mn,Botswana,Botswana|-5_5,Lobatse,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003686
+OT_10038836,-25.56331,27.18478,0,other,South Africa,Botswana|-5_5,Impala Platinum Co. (Palladium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10038836
+GR_10003686,-24.83743,25.18212,0,ground,Botswana,Botswana|-5_5,random ground,
+MN_10159211,-10.69756,23.33467,1,mn,Congo (Kinshasa),Congo (Kinshasa)|-2_5,Kisenge,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10159211
+OT_10183294,-10.83084,24.66806,0,other,Congo (Kinshasa),Congo (Kinshasa)|-2_5,Kambove / Kamfundwa (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10183294
+GR_10159211,-10.81062,23.69026,0,ground,Congo (Kinshasa),Congo (Kinshasa)|-2_5,random ground,
+MN_10069052,-18.28087,-43.98229,1,mn,Brazil,Brazil|-4_-9,Conselheiro Mata Manganese,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069052
+OT_10066475,-18.29754,-43.53228,0,other,Brazil,Brazil|-4_-9,Extracao (Diamond),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066475
+GR_10069052,-18.67834,-44.34309,0,ground,Brazil,Brazil|-4_-9,random ground,
+MN_10105168,20.30531,-76.41971,1,mn,Cuba,Cuba|4_-15,Adriana,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10105168
+OT_10061471,21.38999,-77.81725,0,other,Cuba,Cuba|4_-15,Rafael (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061471
+GR_10105168,20.20883,-76.14734,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10207962,-27.32991,23.00153,1,mn,South Africa,South Africa|-5_5,Gloria,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10207962
+OT_10107305,-28.3799,23.45153,0,other,South Africa,South Africa|-5_5,Finsch Mine (Diamond),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10107305
+GR_10207962,-26.75,23.04668,0,ground,South Africa,South Africa|-5_5,random ground,
+MN_10097627,-22.13087,-65.68276,1,mn,Argentina,Argentina|-4_-13,"Casablanca I, Ii, Iii Mine",https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097627
+OT_10086927,-21.58533,-66.86529,0,other,Bolivia,Argentina|-4_-13,Escala Mine (Silver),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10086927
+GR_10097627,-22.17314,-65.05314,0,ground,Argentina,Argentina|-4_-13,random ground,
+MN_10255097,42.21512,42.93478,1,mn,Georgia,Georgia|8_9,Chkhari-Adzhameti,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10255097
+OT_10304242,42.5151,43.65148,0,other,Georgia,Georgia|8_9,Kvaisi (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304242
+GR_10255097,42.54606,42.86166,0,ground,Georgia,Georgia|8_9,random ground,
+MN_10079682,-1.56495,13.28475,1,mn,Gabon,Gabon|0_3,Moanda,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10079682
+OT_10081073,-1.99824,13.50142,0,other,Gabon,Gabon|0_3,Comuf (Uranium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10081073
+GR_10079682,-2.00115,13.18029,0,ground,Gabon,Gabon|0_3,random ground,
+MN_10078302,46.01879,-112.58006,1,mn,United States,United States|9_-23,Norwich Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10078302
+OT_10182937,45.2552,-111.97306,0,other,United States,United States|9_-23,Pacific Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10182937
+GR_10078302,46.03442,-111.89683,0,ground,United States,United States|9_-23,random ground,
+MN_10206756,48.58159,38.50176,1,mn,Ukraine,Ukraine|10_8,Kramatorsk/Almaz'Femn,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10206756
+OT_10182638,48.56498,39.33505,0,other,Ukraine,Ukraine|10_8,Kommunarsk Bf (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10182638
+GR_10206756,47.98363,38.72745,0,ground,Ukraine,Ukraine|10_8,random ground,
+MN_10256002,5.25121,-2.16526,1,mn,Ghana,Ghana|1_0,Nsutu,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10256002
+OT_10081075,6.23446,-1.64856,0,other,Ghana,Ghana|1_0,Ashanti (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10081075
+GR_10256002,5.04241,-2.12491,0,ground,Ghana,Ghana|1_0,random ground,
+MN_10061200,21.85053,-80.03981,1,mn,Cuba,Cuba|4_-16,Mercedes Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061200
+OT_10061527,22.05052,-80.10981,0,other,Cuba,Cuba|4_-16,Loma Alta (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061527
+GR_10061200,21.99484,-79.94686,0,ground,Cuba,Cuba|4_-16,random ground,
+MN_10057856,-22.55921,-68.4695,1,mn,Chile,Chile|-5_-14,Unidentified Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057856
+OT_10106985,-23.54752,-69.5412,0,other,Chile,Chile|-5_-14,San Cristobal (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10106985
+GR_10057856,-22.80528,-67.98179,0,ground,Chile,Chile|-5_-14,random ground,
+MN_10069487,17.86649,101.81643,1,mn,Thailand,Thailand|4_20,Huai Muang,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069487
+OT_10159277,17.88312,100.00981,0,other,Thailand,Thailand|4_20,Chavanich Mining Co Open Cut 1 (nan),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10159277
+GR_10069487,17.36538,101.54575,0,ground,Thailand,Thailand|4_20,random ground,
+MN_10113443,33.13677,-114.58299,1,mn,United States,United States|7_-23,Clip Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10113443
+OT_10286072,34.83362,-115.07162,0,other,United States,United States|7_-23,Piute (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10286072
+GR_10113443,33.10208,-114.34992,0,ground,United States,United States|7_-23,random ground,
+MN_10003889,-0.33171,36.33453,1,mn,Kenya,Kenya|0_7,Gilgil,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003889
+OT_10069464,0.50155,35.61788,0,other,Kenya,Kenya|0_7,Kerio Valley Fluorspar Mine (Fluorine-Fluorite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069464
+GR_10003889,-0.79489,36.29152,0,ground,Kenya,Kenya|0_7,random ground,
+MN_10207316,60.83119,60.50158,1,mn,Russia,Russia|12_12,Berezovo,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10207316
+OT_10103686,59.47207,59.03963,0,other,Russia,Russia|12_12,Malaia Koswa River (Platinum),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10103686
+GR_10207316,60.62579,61.00568,0,ground,Russia,Russia|12_12,random ground,
+MN_10061203,19.8945,-76.96251,1,mn,Cuba,Cuba|4_-15,Magdalena Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061203
+OT_60000605,20.58388,-75.54969,0,other,Cuba,Cuba|4_-15,Nicaro District (Nickel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000605
+GR_10061203,20.20719,-77.09934,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10077458,37.47908,-121.5788,1,mn,United States,United States|7_-24,Winegar,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10077458
+OT_10029014,38.0038,-120.50211,0,other,United States,United States|7_-24,Mexican (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10029014
+GR_10077458,38.01927,-121.23653,0,ground,United States,United States|7_-24,random ground,
+MN_10021458,3.73443,102.54256,1,mn,Malaysia,Malaysia|1_21,Tasek Chini Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10021458
+OT_10280724,4.20117,101.03309,0,other,Malaysia,Malaysia|1_21,Malayan Tin Dredging Bhd. (Tin),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10280724
+GR_10021458,3.40158,101.94654,0,ground,Malaysia,Malaysia|1_21,random ground,
+MN_10084791,-27.31413,-66.68276,1,mn,Argentina,Argentina|-5_-13,Alto De La Blenda,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10084791
+OT_10005624,-26.51302,-64.8705,0,other,Argentina,Argentina|-5_-13,Tajamar Quarry (Limestone),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10005624
+GR_10084791,-27.71744,-66.57838,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10071348,46.33545,-113.26759,1,mn,United States,United States|9_-23,Headlight Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10071348
+OT_10245700,46.2005,-112.43229,0,other,United States,United States|9_-23,Kit Carson (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10245700
+GR_10071348,45.85055,-113.91377,0,ground,United States,United States|9_-23,random ground,
+MN_10279935,-5.8814,-52.01587,1,mn,Brazil,Brazil|-1_-10,Azul,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10279935
+OT_10060683,-6.79805,-51.16582,0,other,Brazil,Brazil|-1_-10,Velho Guilherme (Tin),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10060683
+GR_10279935,-6.12819,-52.41027,0,ground,Brazil,Brazil|-1_-10,random ground,
+MN_10061261,20.40114,-75.66302,1,mn,Cuba,Cuba|4_-15,Briseida Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061261
+OT_10230128,20.50058,-74.66637,0,other,Cuba,Cuba|4_-15,Moa Bay (Nickel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10230128
+GR_10061261,20.71149,-75.88028,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10024435,5.23454,-1.94856,1,mn,Ghana,Ghana|1_0,Nsuta Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10024435
+OT_60001589,6.23443,-2.26526,0,other,Ghana,Ghana|1_0,Awaso Deposits (Aluminum),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60001589
+GR_10024435,5.84595,-1.9742,0,ground,Ghana,Ghana|1_0,random ground,
+MN_10003772,25.14644,116.10493,1,mn,China,China|5_23,Yanqian,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003772
+OT_10304721,24.49927,114.49942,0,other,China,China|5_23,Lienping Iron Mine (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304721
+GR_10003772,25.0984,116.38607,0,ground,China,China|5_23,random ground,
+MN_10041776,39.92855,-112.69248,1,mn,United States,United States|8_-23,Black Jack Claims,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10041776
+OT_10020427,39.86238,-113.98101,0,other,United States,United States|8_-23,Unknown (Gemstone),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10020427
+GR_10041776,39.84906,-113.04382,0,ground,United States,United States|8_-23,random ground,
+MN_10019474,46.01518,-112.57867,1,mn,United States,United States|9_-23,Nettie Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10019474
+OT_10071356,46.45073,-111.6667,0,other,United States,United States|9_-23,Custer Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10071356
+GR_10019474,45.90399,-113.44548,0,ground,United States,United States|9_-23,random ground,
+MN_10004215,-27.28307,-66.99527,1,mn,Argentina,Argentina|-5_-13,Alto De La Blenda Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004215
+OT_10097609,-28.22689,-65.32883,0,other,Argentina,Argentina|-5_-13,Quimil Mine (Beryllium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097609
+GR_10004215,-27.05721,-67.05951,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10104825,-25.60749,-69.9312,1,mn,Chile,Chile|-5_-14,Carmen Rosa,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10104825
+OT_10059526,-26.59748,-70.30786,0,other,Chile,Chile|-5_-14,San Juan (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10059526
+GR_10104825,-25.89427,-69.67508,0,ground,Chile,Chile|-5_-14,random ground,
+MN_10097588,5.13455,-4.99856,1,mn,Cote D'Ivoire,Cote D'Ivoire|1_-1,Mokta,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097588
+OT_10159262,6.30113,-3.78186,0,other,Cote D'Ivoire,Cote D'Ivoire|1_-1,Asupiri Placer--Afema Project (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10159262
+GR_10097588,5.58671,-4.71116,0,ground,Cote D'Ivoire,Cote D'Ivoire|1_-1,random ground,
+MN_10279400,47.83166,35.16851,1,mn,Ukraine,Ukraine|10_7,Zaporozhye,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10279400
+OT_10182146,48.09834,36.2851,0,other,Ukraine,Ukraine|10_7,Volchansk (Titanium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10182146
+GR_10279400,47.57663,35.50419,0,ground,Ukraine,Ukraine|10_7,random ground,
+MN_10059880,-30.24274,-70.93093,1,mn,Chile,Chile|-6_-14,Toda La Vida,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10059880
+OT_10059606,-29.64079,-71.12621,0,other,Chile,Chile|-6_-14,Cupido (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10059606
+GR_10059880,-30.74475,-70.46423,0,ground,Chile,Chile|-6_-14,random ground,
+MN_10060036,-28.75025,-70.83287,1,mn,Chile,Chile|-6_-14,Algarrobo,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10060036
+OT_10105001,-30.27246,-71.19537,0,other,Chile,Chile|-6_-14,Unidentified Mine (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10105001
+GR_10060036,-28.15164,-70.61664,0,ground,Chile,Chile|-6_-14,random ground,
+MN_10185520,31.39764,-109.84895,1,mn,United States,United States|6_-22,Houghton Development Co,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10185520
+OT_10283458,31.95182,-110.97318,0,other,United States,United States|6_-22,Eagle-Picher Mill Tailing Dump (Tungsten),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10283458
+GR_10185520,31.62837,-109.28613,0,ground,United States,United States|6_-22,random ground,
+MN_10007827,10.36357,-85.76941,1,mn,Costa Rica,Costa Rica|2_-17,Iglesias Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10007827
+OT_10066194,10.03552,-84.36465,0,other,Costa Rica,Costa Rica|2_-17,Tajo Hermanos Alfaro (Volcanic Materials),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066194
+GR_10007827,10.44446,-85.46285,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_10003827,-1.9982,113.99949,1,mn,Indonesia,Indonesia|0_23,Karangnunggal,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003827
+OT_10037849,-3.40752,114.89474,0,other,Indonesia,Indonesia|0_23,Riam Kanan River (Osmium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10037849
+GR_10003827,-1.44328,113.76555,0,ground,Indonesia,Indonesia|0_23,random ground,
+MN_10066887,-10.8895,-40.67311,1,mn,Brazil,Brazil|-2_-8,Fazenda Mandacaru,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066887
+OT_10065428,-10.51174,-40.37893,0,other,Brazil,Brazil|-2_-8,Coitizeiros (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10065428
+GR_10066887,-11.38413,-40.65352,0,ground,Brazil,Brazil|-2_-8,random ground,
+MN_10109389,35.3008,-120.72014,1,mn,United States,United States|7_-24,O'Connor Ranch Deposits,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10109389
+OT_10076705,35.53859,-118.64509,0,other,United States,United States|7_-24,Gold Bar Prospect (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10076705
+GR_10109389,35.80545,-120.71004,0,ground,United States,United States|7_-24,random ground,
+MN_10110629,38.47684,-120.75519,1,mn,United States,United States|8_-24,Cormolis,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10110629
+OT_10086568,39.451,-120.77803,0,other,United States,United States|8_-24,Bayes Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10086568
+GR_10110629,38.57473,-120.30651,0,ground,United States,United States|8_-24,random ground,
+MN_10019469,46.0149,-112.58006,1,mn,United States,United States|9_-23,Creole Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10019469
+OT_10221763,46.78739,-113.66034,0,other,United States,United States|9_-23,Kennebeck (Silver),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10221763
+GR_10019469,45.36296,-112.24065,0,ground,United States,United States|9_-23,random ground,
+MN_10061336,20.24337,-76.41915,1,mn,Cuba,Cuba|4_-15,Charco Redondo Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061336
+OT_10061369,21.01889,-76.13388,0,other,Cuba,Cuba|4_-15,Bad Luck Mine (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061369
+GR_10061336,20.40439,-76.61063,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10059273,-29.91079,-70.87787,1,mn,Chile,Chile|-6_-14,Dolores 1-10,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10059273
+OT_10064991,-30.24746,-71.12426,0,other,Chile,Chile|-6_-14,Colorado (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10064991
+GR_10059273,-29.6733,-70.6642,0,ground,Chile,Chile|-6_-14,random ground,
+MN_10057358,7.79009,-81.50347,1,mn,Panama,Panama|2_-16,Bahia Honda,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057358
+OT_10057115,7.80009,-80.96956,0,other,Panama,Panama|2_-16,Unnamed Limestone (Limestone),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057115
+GR_10057358,7.68978,-81.20525,0,ground,Panama,Panama|2_-16,random ground,
+MN_10097769,10.4955,-85.70413,1,mn,Costa Rica,Costa Rica|2_-17,El Frances Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097769
+OT_10066197,9.95109,-84.33326,0,other,Costa Rica,Costa Rica|2_-17,Rio Grande (Volcanic Materials),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066197
+GR_10097769,10.62237,-85.55807,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_10027553,33.85395,-113.01382,1,mn,United States,United States|7_-23,Manganese 1 & 2 Reed & Rodriguez Prospect,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10027553
+OT_10112429,33.65928,-111.1896,0,other,United States,United States|7_-23,Christmas Gift M S 4587 (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10112429
+GR_10027553,33.75914,-112.46437,0,ground,United States,United States|7_-23,random ground,
+MN_10061258,20.40475,-75.65969,1,mn,Cuba,Cuba|4_-15,Corinto Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061258
+GR_10061258,20.26449,-75.17012,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10061312,20.22281,-76.26804,1,mn,Cuba,Cuba|4_-15,Arcadio Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061312
+OT_10061370,20.79863,-76.1336,0,other,Cuba,Cuba|4_-15,Clemencia Mine (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061370
+GR_10061312,20.44421,-75.88388,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10106588,27.08516,110.65784,1,mn,China,China|5_22,Jiangkou,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10106588
+OT_10183046,27.49902,111.99948,0,other,China,China|5_22,Xin Hua Xi Antimony Mine (Antimony),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10183046
+GR_10106588,27.10581,111.19292,0,ground,China,China|5_22,random ground,
+MN_10300570,39.95524,-112.4722,1,mn,United States,United States|8_-22,Bogan Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10300570
+OT_10227258,39.10305,-113.14721,0,other,United States,United States|8_-22,Long Ridge Sw Borrow Pit No.12 (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10227258
+GR_10300570,39.93882,-113.36319,0,ground,United States,United States|8_-22,random ground,
+MN_10211713,35.91429,-91.90905,1,mn,United States,United States|7_-18,Ernest D.Martin Property,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10211713
+OT_10294046,37.16567,-92.90988,0,other,United States,United States|7_-18,Unknown - Lead & Zinc (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10294046
+GR_10211713,36.14033,-91.76027,0,ground,United States,United States|7_-18,random ground,
+MN_10003738,41.80365,96.40544,1,mn,China,China|8_19,Mazongshan,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003738
+GR_10003738,41.74814,95.82679,0,ground,China,China|8_19,random ground,
+MN_10061793,-19.28091,-57.89926,1,mn,Brazil,Brazil|-4_-12,Jacadigo,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061793
+OT_10006794,-17.77484,-57.77648,0,other,Bolivia,Brazil|-4_-12,La Gaiba-Anai Amethyst District (Quartz),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10006794
+GR_10061793,-19.14483,-58.03499,0,ground,Brazil,Brazil|-4_-12,random ground,
+MN_10024441,-20.5808,-43.83228,1,mn,Brazil,Brazil|-4_-9,Morro Da Mina Deposit,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10024441
+OT_10064757,-19.85305,-43.74589,0,other,Brazil,Brazil|-4_-9,Cuiba (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10064757
+GR_10024441,-21.06131,-44.09874,0,ground,Brazil,Brazil|-4_-9,random ground,
+MN_10057463,-18.05765,-69.1912,1,mn,Chile,Chile|-4_-14,Caquena,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057463
+OT_10088998,-17.74349,-69.93288,0,other,Peru,Chile|-4_-14,Quenane Mina Veta Q-3 (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10088998
+GR_10057463,-18.34456,-69.50182,0,ground,Chile,Chile|-4_-14,random ground,
+MN_10005241,-24.07667,-66.12805,1,mn,Argentina,Argentina|-5_-13,Ana Maria Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10005241
+OT_10097624,-22.44753,-65.57999,0,other,Argentina,Argentina|-5_-13,La Perla Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097624
+GR_10005241,-23.94093,-66.1565,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10061792,-19.26425,-57.61592,1,mn,Brazil,Brazil|-4_-12,"Sao Domingos, Santa Cruz",https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061792
+OT_10006135,-17.6643,-58.16594,0,other,Bolivia,Brazil|-4_-12,La Gaiba Mine (Gemstone),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10006135
+GR_10061792,-19.58243,-57.06717,0,ground,Brazil,Brazil|-4_-12,random ground,
+MN_10101367,10.13441,-85.74163,1,mn,Costa Rica,Costa Rica|2_-17,El Espavelar Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10101367
+OT_10066216,9.98915,-84.04103,0,other,Costa Rica,Costa Rica|2_-17,Constructora Zurqui (Volcanic Materials),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066216
+GR_10101367,10.25661,-85.39778,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_10100616,-24.67194,-66.49,1,mn,Argentina,Argentina|-5_-13,Unnamed Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10100616
+OT_10004580,-23.18502,-65.6986,0,other,Argentina,Argentina|-5_-13,Quebrada Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004580
+GR_10100616,-24.43918,-66.37308,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10049318,27.43359,-112.36736,1,mn,Mexico,Mexico|5_-22,Lucifer,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049318
+OT_10098753,27.48358,-114.31741,0,other,Mexico,Mexico|5_-22,San Jose Ii (Magnesite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098753
+GR_10049318,27.3618,-113.03737,0,ground,Mexico,Mexico|5_-22,random ground,
+MN_10104073,31.44014,-109.92259,1,mn,United States,United States|6_-22,Hendricks Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10104073
+OT_10283609,32.34261,-110.53318,0,other,United States,United States|6_-22,Copper Hill (nan),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10283609
+GR_10104073,30.97055,-109.64836,0,ground,United States,United States|6_-22,random ground,
+MN_10057522,-29.85746,-71.21955,1,mn,Chile,Chile|-6_-14,Arrayanes,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057522
+OT_10059463,-30.36913,-71.16954,0,other,Chile,Chile|-6_-14,Los Panules (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10059463
+GR_10057522,-29.71825,-71.32546,0,ground,Chile,Chile|-6_-14,random ground,
+MN_10003899,29.66635,-8.66505,1,mn,Morocco,Morocco|6_-2,Idikel,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003899
+OT_10110431,30.53295,-6.91502,0,other,Morocco,Morocco|6_-2,Bou Azzer Deposit (Cobalt),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10110431
+GR_10003899,29.55298,-8.95853,0,ground,Morocco,Morocco|6_-2,random ground,
+MN_10207054,40.4159,-3.68142,1,mn,Spain,Spain|8_-1,Hidro Oper,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10207054
+OT_10085384,40.22603,-3.6477,0,other,Spain,Spain|8_-1,Ciudad Rodrigo Ops Mine (Uranium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10085384
+GR_10207054,40.28368,-3.78025,0,ground,Spain,Spain|8_-1,random ground,
+MN_10049525,30.35018,-107.98392,1,mn,Mexico,Mexico|6_-22,Orizabena,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049525
+OT_10098761,29.40438,-108.39227,0,other,Mexico,Mexico|6_-22,Guaynopita (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098761
+GR_10049525,29.89729,-107.79412,0,ground,Mexico,Mexico|6_-22,random ground,
+MN_10004444,-22.69309,-66.94696,1,mn,Argentina,Argentina|-5_-13,Unnamed Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004444
+OT_10004407,-22.82391,-65.53832,0,other,Argentina,Argentina|-5_-13,La Purisima Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004407
+GR_10004444,-22.83776,-66.80695,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10067127,8.16255,-62.01132,1,mn,Venezuela,Venezuela|2_-12,Cerro Abanico,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10067127
+OT_10067088,8.11699,-62.86357,0,other,Venezuela,Venezuela|2_-12,Ancho Caroni (Diamond),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10067088
+GR_10067127,8.5591,-62.56057,0,ground,Venezuela,Venezuela|2_-12,random ground,
+MN_60000566,42.31511,43.30148,1,mn,Georgia,Georgia|8_9,Tchiatura Deposits,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000566
+GR_60000566,41.96744,43.12606,0,ground,Georgia,Georgia|8_9,random ground,
+MN_10109215,39.4457,-122.59025,1,mn,United States,United States|8_-25,K. B. No. 4,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10109215
+OT_10141144,40.50175,-122.47719,0,other,United States,United States|8_-25,Briggsville Limestone Quarry (Stone),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10141144
+GR_10109215,39.79327,-122.41971,0,ground,United States,United States|8_-25,random ground,
+MN_10097661,-24.64167,-66.50333,1,mn,Argentina,Argentina|-5_-13,Gloria Elena Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097661
+OT_10004563,-23.18502,-65.6986,0,other,Argentina,Argentina|-5_-13,Padrioc Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004563
+GR_10097661,-25.19403,-66.00089,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10003824,-1.9982,113.99949,1,mn,Indonesia,Indonesia|0_23,Bargoah,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003824
+GR_10003824,-2.28765,114.06403,0,ground,Indonesia,Indonesia|0_23,random ground,
+MN_10100588,-24.14083,-66.74556,1,mn,Argentina,Argentina|-5_-13,Olacapato Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10100588
+OT_60000121,-24.2006,-66.97476,0,other,Argentina,Argentina|-5_-13,Salina Talisman Area (Halite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000121
+GR_10100588,-23.69512,-67.35822,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10100878,-20.22165,-43.52116,1,mn,Brazil,Brazil|-4_-9,Conta Historia,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10100878
+OT_10066314,-20.43663,-41.88558,0,other,Brazil,Brazil|-4_-9,Francisco Valerio (Mica),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066314
+GR_10100878,-20.20798,-43.93288,0,ground,Brazil,Brazil|-4_-9,random ground,
+MN_10304852,-27.16332,22.83482,1,mn,South Africa,South Africa|-5_5,Paling,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304852
+OT_10134820,-26.11336,23.1682,0,other,South Africa,South Africa|-5_5,Bute (Asbestos),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10134820
+GR_10304852,-27.53799,23.50525,0,ground,South Africa,South Africa|-5_5,random ground,
+MN_10004486,-22.04754,-65.805,1,mn,Argentina,Argentina|-4_-13,Calahoyo Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004486
+OT_10004457,-22.46975,-66.23055,0,other,Argentina,Argentina|-4_-13,El Carmen Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004457
+GR_10004486,-22.21559,-66.322,0,ground,Argentina,Argentina|-4_-13,random ground,
+MN_10007814,10.39274,-85.83191,1,mn,Costa Rica,Costa Rica|2_-17,El Encanto Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10007814
+OT_10107208,9.83303,-84.923,0,other,Costa Rica,Costa Rica|2_-17,Paquera (Halite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10107208
+GR_10007814,10.29538,-85.43526,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_10057183,9.42139,-79.09702,1,mn,Panama,Panama|2_-16,Mine 2,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057183
+OT_10057125,9.15613,-79.26619,0,other,Panama,Panama|2_-16,"Unnamed Sand, Coarse Gravel, and Rubble Quarry (Sand and Gravel)",https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057125
+GR_10057183,9.29317,-78.80287,0,ground,Panama,Panama|2_-16,random ground,
+MN_10005237,-24.35278,-66.39777,1,mn,Argentina,Argentina|-5_-13,Neptuno Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10005237
+OT_10024188,-24.60583,-66.65778,0,other,Argentina,Argentina|-5_-13,Santa Rosa (Boron-Borates),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10024188
+GR_10005237,-24.39805,-66.91931,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10109037,33.43952,-110.75402,1,mn,United States,United States|7_-22,Telfair Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10109037
+OT_10023978,33.0112,-111.42849,0,other,United States,United States|7_-22,Sand and Gravel Quarry (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10023978
+GR_10109037,33.35865,-110.13958,0,ground,United States,United States|7_-22,random ground,
+MN_10258972,33.93505,-114.07608,1,mn,United States,United States|7_-23,Cindy Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10258972
+OT_10262160,34.26193,-115.36272,0,other,United States,United States|7_-23,Cadiz Plant (Calcium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10262160
+GR_10258972,33.77692,-114.1839,0,ground,United States,United States|7_-23,random ground,
+MN_10101040,36.99852,128.99895,1,mn,"Korea, South","Korea, South|7_26",Buncheon,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10101040
+OT_10069721,36.19854,127.44899,0,other,"Korea, South","Korea, South|7_26",Subok (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069721
+GR_10101040,36.9865,129.38311,0,ground,"Korea, South","Korea, South|7_26",random ground,
+MN_10158036,45.16523,28.80183,1,mn,Romania,Romania|9_6,Tulcea Ferroalloy Plant,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10158036
+OT_60000854,44.99853,29.63511,0,other,Romania,Romania|9_6,Chituc Deposit (Garnet),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000854
+GR_10158036,45.82723,28.98716,0,ground,Romania,Romania|9_6,random ground,
+MN_10007817,10.38301,-85.84164,1,mn,Costa Rica,Costa Rica|2_-17,Playa Real Mines,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10007817
+OT_10107214,9.99609,-84.69994,0,other,Costa Rica,Costa Rica|2_-17,Rio Barranca (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10107214
+GR_10007817,10.69315,-85.47143,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_10057518,-28.34191,-70.83704,1,mn,Chile,Chile|-6_-14,Porvenir,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057518
+OT_10078141,-27.17248,-70.36481,0,other,Chile,Chile|-6_-14,Las Adrianitas (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10078141
+GR_10057518,-28.52351,-70.69384,0,ground,Chile,Chile|-6_-14,random ground,
+MN_10069046,-14.69769,-47.53238,1,mn,Brazil,Brazil|-3_-10,Sao Joao Da Alianca Manganese,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069046
+OT_10062075,-13.68495,-48.06129,0,other,Brazil,Brazil|-3_-10,Fiandeira (Quartz),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10062075
+GR_10069046,-14.78605,-47.95607,0,ground,Brazil,Brazil|-3_-10,random ground,
+MN_10103650,-19.95443,-43.58478,1,mn,Brazil,Brazil|-4_-9,Gongo Socco Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10103650
+OT_10182299,-20.08919,-44.06565,0,other,Brazil,Brazil|-4_-9,Casa De Pedra (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10182299
+GR_10103650,-19.47059,-43.86262,0,ground,Brazil,Brazil|-4_-9,random ground,
+MN_10104670,-28.0258,-70.4162,1,mn,Chile,Chile|-6_-14,Los Manganesos,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10104670
+OT_10059586,-27.31969,-69.92452,0,other,Chile,Chile|-6_-14,Victoria (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10059586
+GR_10104670,-27.90823,-70.03008,0,ground,Chile,Chile|-6_-14,random ground,
+MN_10079549,33.92597,-85.49856,1,mn,United States,United States|7_-17,Henderson Deposit,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10079549
+OT_10143976,34.96431,-84.41772,0,other,United States,United States|7_-17,Shaffer Mine (nan),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10143976
+GR_10079549,33.92283,-85.06781,0,ground,United States,United States|7_-17,random ground,
+MN_10047169,38.09635,-114.59612,1,mn,United States,United States|8_-23,Black Metal Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10047169
+OT_10021091,39.14217,-113.43471,0,other,United States,United States|8_-23,Lady Mae Prospect (Molybdenum),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10021091
+GR_10047169,38.19197,-114.7776,0,ground,United States,United States|8_-23,random ground,
+MN_10082532,37.2745,-79.19642,1,mn,United States,United States|7_-16,Mcgehee Mn Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10082532
+OT_10273114,36.41338,-79.96398,0,other,United States,United States|7_-16,Stoneville Mine (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10273114
+GR_10082532,36.74847,-79.19235,0,ground,United States,United States|7_-16,random ground,
+MN_10003682,20.74956,97.23321,1,mn,Burma,Burma|4_19,Hopong,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003682
+OT_10231422,20.99954,96.5499,0,other,Burma,Burma|4_19,Alechaung Deposit (nan),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10231422
+GR_10003682,21.20721,97.19545,0,ground,Burma,Burma|4_19,random ground,
+MN_10044085,40.44851,-116.81622,1,mn,United States,United States|8_-23,Southern Pacific Lease,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10044085
+OT_10246420,39.61242,-116.26371,0,other,United States,United States|8_-23,Lone Mtn Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10246420
+GR_10044085,40.48368,-116.32232,0,ground,United States,United States|8_-23,random ground,
+MN_10303920,60.83119,60.50158,1,mn,Russia,Russia|12_12,Yurkin,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10303920
+OT_10103689,59.51846,59.10435,0,other,Russia,Russia|12_12,Obodranny - Lojok (Platinum),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10103689
+GR_10303920,61.08416,59.47213,0,ground,Russia,Russia|12_12,random ground,
+MN_10182326,54.19814,43.03518,1,mn,Russia,Russia|11_9,Tulafemn,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10182326
+GR_10182326,54.12324,43.37592,0,ground,Russia,Russia|11_9,random ground,
+MN_10027712,36.6261,-113.97692,1,mn,United States,United States|7_-23,Black Diamond Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10027712
+OT_10102569,35.42279,-114.20663,0,other,United States,United States|7_-23,Juno Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10102569
+GR_10027712,36.66951,-114.22387,0,ground,United States,United States|7_-23,random ground,
+MN_10183189,-27.32991,23.00153,1,mn,South Africa,South Africa|-5_5,Smartt,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10183189
+OT_10231503,-28.12988,23.11823,0,other,South Africa,South Africa|-5_5,Manganore Mine (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10231503
+GR_10183189,-26.92861,22.44866,0,ground,South Africa,South Africa|-5_5,random ground,
+MN_10067152,6.24113,-63.52671,1,mn,Venezuela,Venezuela|1_-13,Sierra El Lindero,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10067152
+OT_10060433,5.82461,-63.0358,0,other,Venezuela,Venezuela|1_-13,Rio Chiguao Placers (Diamond),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10060433
+GR_10067152,6.32019,-63.99032,0,ground,Venezuela,Venezuela|1_-13,random ground,
+MN_10061345,20.1817,-76.44416,1,mn,Cuba,Cuba|4_-15,Carrera,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061345
+OT_10061363,20.65474,-75.30635,0,other,Cuba,Cuba|4_-15,La Victoria (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061363
+GR_10061345,20.73919,-76.3006,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10110382,-13.96436,-40.21559,1,mn,Brazil,Brazil|-3_-8,Fazenda Castanhao Iron-Manganese,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10110382
+OT_10068362,-13.58104,-41.83228,0,other,Brazil,Brazil|-3_-8,Rio De Contas Sn Occurrence (Tin),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10068362
+GR_10110382,-13.49587,-40.61095,0,ground,Brazil,Brazil|-3_-8,random ground,
+MN_10004887,-36.04748,-68.54943,1,mn,Argentina,Argentina|-7_-14,Jorge Alberto,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004887
+OT_10106615,-34.56414,-68.59944,0,other,Argentina,Argentina|-7_-14,Los Reunos (Kaolin),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10106615
+GR_10004887,-35.80681,-68.72156,0,ground,Argentina,Argentina|-7_-14,random ground,
+MN_10098747,30.44045,-110.89234,1,mn,Mexico,Mexico|6_-22,La Virgen Morena,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098747
+OT_10259099,31.54123,-111.33849,0,other,United States,Mexico|6_-22,Ajax Mine Group (Silver),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10259099
+GR_10098747,30.04421,-111.35233,0,ground,Mexico,Mexico|6_-22,random ground,
+MN_10061239,20.11088,-75.71414,1,mn,Cuba,Cuba|4_-15,Boston Group,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061239
+OT_10105181,19.93838,-75.57441,0,other,Cuba,Cuba|4_-15,California (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10105181
+GR_10061239,20.41282,-76.24572,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10003739,28.60171,109.70509,1,mn,China,China|6_22,Minle,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003739
+OT_10158628,28.49894,110.18281,0,other,China,China|6_22,Xixi Phosphate Mine (Phosphorus-Phosphates),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10158628
+GR_10003739,28.68849,110.13643,0,ground,China,China|6_22,random ground,
+MN_10050238,26.05035,-100.51704,1,mn,Mexico,Mexico|5_-20,Pena Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10050238
+OT_10109910,25.67815,-100.67454,0,other,Mexico,Mexico|5_-20,Road Material Pit (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10109910
+GR_10050238,25.58423,-100.34098,0,ground,Mexico,Mexico|5_-20,random ground,
+MN_10049392,30.33352,-107.53391,1,mn,Mexico,Mexico|6_-22,Apache,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049392
+OT_10013931,31.64458,-108.66034,0,other,United States,Mexico|6_-22,Winkler Anticline Fluorspar Deposits (Fluorine-Fluorite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10013931
+GR_10049392,30.02093,-107.19769,0,ground,Mexico,Mexico|6_-22,random ground,
+MN_10304101,60.86459,60.43488,1,mn,Russia,Russia|12_12,Polunochnoye,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304101
+OT_10038590,59.50819,58.5902,0,other,Russia,Russia|12_12,Tepeletz (Platinum),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10038590
+GR_10304101,61.53103,60.5439,0,ground,Russia,Russia|12_12,random ground,
+MN_10003732,22.80773,111.50922,1,mn,China,China|5_22,Lianzhou,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003732
+OT_10304090,24.41597,111.51619,0,other,China,China|5_22,Zhanggongling Gold Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304090
+GR_10003732,22.98215,111.51987,0,ground,China,China|5_22,random ground,
+MN_10158441,47.91498,40.66839,1,mn,Russia,Russia|10_8,Grushveka,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10158441
+OT_10280082,48.14827,40.835,0,other,Russia,Russia|10_8,Dorogomilova (Titanium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10280082
+GR_10158441,47.88967,39.88524,0,ground,Russia,Russia|10_8,random ground,
+MN_10066962,-11.21448,-40.46976,1,mn,Brazil,Brazil|-2_-8,Mina Do Padre,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066962
+OT_10069058,-11.63113,-42.03229,0,other,Brazil,Brazil|-2_-8,Morro Do Gomes Lead (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069058
+GR_10066962,-11.35452,-40.48991,0,ground,Brazil,Brazil|-2_-8,random ground,
+MN_10135012,-26.09661,27.76815,1,mn,South Africa,South Africa|-5_6,Krugersdorp Operation,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10135012
+OT_60000642,-25.66334,27.25145,0,other,South Africa,South Africa|-5_6,Merensky Reef: Western Bushveld (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000642
+GR_10135012,-25.76962,27.958,0,ground,South Africa,South Africa|-5_6,random ground,
+MN_10019468,46.0124,-112.58839,1,mn,United States,United States|9_-23,Burlington Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10019468
+OT_10019259,46.41795,-113.16341,0,other,United States,United States|9_-23,Princeton Mine (Silver),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10019259
+GR_10019468,45.7104,-113.35351,0,ground,United States,United States|9_-23,random ground,
+MN_10109007,31.41403,-109.90509,1,mn,United States,United States|6_-22,Danville-Hanchetta Claims,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10109007
+OT_10126461,32.20593,-108.99983,0,other,United States,United States|6_-22,Charles Mine (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10126461
+GR_10109007,31.30053,-109.99239,0,ground,United States,United States|6_-22,random ground,
+MN_10218687,42.50558,-72.94342,1,mn,United States,United States|9_-15,Frizzell Pit,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10218687
+OT_10083581,41.03778,-74.28152,0,other,United States,United States|9_-15,Brown Mine (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10083581
+GR_10218687,42.52622,-73.44394,0,ground,United States,United States|9_-15,random ground,
+MN_10057889,-23.03586,-68.5245,1,mn,Chile,Chile|-5_-14,El Bordo,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057889
+OT_10068634,-23.33086,-69.83286,0,other,Chile,Chile|-5_-14,Baguedano Cu Mine (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10068634
+GR_10057889,-23.54791,-68.37773,0,ground,Chile,Chile|-5_-14,random ground,
+MN_10049322,26.85028,-111.96735,1,mn,Mexico,Mexico|5_-22,El Gavilan,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049322
+OT_10049291,28.35022,-112.90488,0,other,Mexico,Mexico|5_-22,El Corsario (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049291
+GR_10049322,26.82444,-112.14546,0,ground,Mexico,Mexico|5_-22,random ground,
+MN_10134163,47.58168,34.61851,1,mn,Ukraine,Ukraine|10_7,Marganets,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10134163
+OT_10135383,48.49837,34.06855,0,other,Ukraine,Ukraine|10_7,Malyshevo (Titanium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10135383
+GR_10134163,47.20958,34.66288,0,ground,Ukraine,Ukraine|10_7,random ground,
+MN_10003925,-21.33026,18.16816,1,mn,Namibia,Namibia|-4_4,Otjosondu,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003925
+OT_10038989,-22.38021,17.36818,0,other,Namibia,Namibia|-4_4,Otjihase (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10038989
+GR_10003925,-20.79529,18.30619,0,ground,Namibia,Namibia|-4_4,random ground,
+MN_10231521,-25.46331,30.96811,1,mn,South Africa,South Africa|-5_6,Nelspruit Work,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10231521
+OT_60000960,-24.76335,30.16811,0,other,South Africa,South Africa|-5_6,Ug2 Chromite Layer (Eastern Bushveld) (Palladium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000960
+GR_10231521,-25.26835,30.79192,0,ground,South Africa,South Africa|-5_6,random ground,
+MN_10104463,-22.55754,-68.4595,1,mn,Chile,Chile|-5_-14,Unidentified Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10104463
+OT_10057682,-23.21086,-69.14952,0,other,Chile,Chile|-5_-14,San Jose (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10057682
+GR_10104463,-22.70107,-68.58605,0,ground,Chile,Chile|-5_-14,random ground,
+MN_10049233,26.97722,-112.0779,1,mn,Mexico,Mexico|5_-22,La Azteca,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049233
+OT_10049294,28.1669,-113.50072,0,other,Mexico,Mexico|5_-22,La Otilia (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049294
+GR_10049233,26.96947,-112.35616,0,ground,Mexico,Mexico|5_-22,random ground,
+MN_10049261,27.47527,-109.05478,1,mn,Mexico,Mexico|5_-22,San Pedro,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049261
+OT_10049735,28.20025,-108.66727,0,other,Mexico,Mexico|5_-22,Nuevo Almaden (Mercury),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049735
+GR_10049261,27.49376,-109.26262,0,ground,Mexico,Mexico|5_-22,random ground,
+MN_10118427,47.56508,34.41851,1,mn,Ukraine,Ukraine|10_7,Nikopol Basin,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10118427
+OT_10158468,47.84839,33.33514,0,other,Ukraine,Ukraine|10_7,Krivoy Rog South (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10158468
+GR_10118427,47.42936,34.58745,0,ground,Ukraine,Ukraine|10_7,random ground,
+MN_10046350,34.25338,-113.74884,1,mn,United States,United States|7_-23,Black Burro Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10046350
+OT_10259062,32.93088,-114.16658,0,other,United States,United States|7_-23,Unknown (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10259062
+GR_10046350,34.60503,-113.94768,0,ground,United States,United States|7_-23,random ground,
+MN_10279471,48.04793,71.0841,1,mn,Kazakhstan,Kazakhstan|10_14,Bol'Shoy Ktay,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10279471
+OT_10133764,48.24792,72.91744,0,other,Kazakhstan,Kazakhstan|10_14,Akjal (Zinc),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10133764
+GR_10279471,47.96304,71.85627,0,ground,Kazakhstan,Kazakhstan|10_14,random ground,
+MN_10069072,-10.44785,-40.18226,1,mn,Brazil,Brazil|-2_-8,Senhor Do Bonfim Manganese,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069072
+OT_10099657,-10.11869,-39.9406,0,other,Brazil,Brazil|-2_-8,Fazenda Lajedo (Gemstone),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10099657
+GR_10069072,-10.77069,-40.1145,0,ground,Brazil,Brazil|-2_-8,random ground,
+MN_10182533,59.16548,9.66948,1,mn,Norway,Norway|12_2,Pea,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10182533
+OT_10038236,58.60575,7.88858,0,other,Norway,Norway|12_2,Flaat Nickel Mine (Nickel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10038236
+GR_10182533,58.94781,9.19581,0,ground,Norway,Norway|12_2,random ground,
+MN_10033355,44.5543,-117.86964,1,mn,United States,United States|9_-24,Pinky Manganese,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10033355
+OT_10051935,43.93708,-117.66768,0,other,United States,United States|9_-24,Quarry (Stone),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10051935
+GR_10033355,44.25081,-117.87571,0,ground,United States,United States|9_-24,random ground,
+MN_10007864,9.98581,-85.20273,1,mn,Costa Rica,Costa Rica|2_-17,Pavones Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10007864
+OT_10066191,10.18469,-84.31549,0,other,Costa Rica,Costa Rica|2_-17,Se of Zarcero (Volcanic Materials),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066191
+GR_10007864,10.62525,-85.27815,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_10058223,-17.71433,-69.63288,1,mn,Chile,Chile|-4_-14,Sicuni,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10058223
+OT_10111287,-18.86013,-68.82869,0,other,Bolivia,Chile|-4_-14,Susana Prospect (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10111287
+GR_10058223,-17.05997,-69.84306,0,ground,Chile,Chile|-4_-14,random ground,
+MN_10011346,39.53356,-113.00803,1,mn,United States,United States|8_-23,Guy Load,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10011346
+OT_10108550,40.32783,-112.20267,0,other,United States,United States|8_-23,Snyder Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10108550
+GR_10011346,39.60335,-112.65314,0,ground,United States,United States|8_-23,random ground,
+MN_60001850,20.83386,-98.73361,1,mn,Mexico,Mexico|4_-20,Molango,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60001850
+OT_10230119,19.41733,-99.16702,0,other,Mexico,Mexico|4_-20,Vanandium Operation (Vanadium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10230119
+GR_60001850,21.3454,-98.60293,0,ground,Mexico,Mexico|4_-20,random ground,
+MN_10021249,39.93244,-112.6597,1,mn,United States,United States|8_-23,Deer Trail,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10021249
+OT_10088649,40.68133,-112.08524,0,other,United States,United States|8_-23,Utah Department of Highways Gravel Pit Number 18093 (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10088649
+GR_10021249,40.25688,-112.53817,0,ground,United States,United States|8_-23,random ground,
+MN_10004624,-24.00472,-65.57331,1,mn,Argentina,Argentina|-5_-13,Maria Remedios Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004624
+OT_10004474,-22.29198,-65.56887,0,other,Argentina,Argentina|-5_-13,Nuevo De Julio Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004474
+GR_10004624,-23.96864,-64.94898,0,ground,Argentina,Argentina|-5_-13,random ground,
+MN_10007818,10.37746,-85.80691,1,mn,Costa Rica,Costa Rica|2_-17,El Sesteo Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10007818
+GR_10007818,10.97579,-85.49338,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_10098436,33.34875,132.5489,1,mn,Japan,Japan|7_27,Setto,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098436
+OT_10098434,33.96539,133.71554,0,other,Japan,Japan|7_27,Aigawa Placer (nan),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098434
+GR_10098436,33.44982,132.23712,0,ground,Japan,Japan|7_27,random ground,
+MN_10049256,28.05025,-109.2645,1,mn,Mexico,Mexico|6_-22,Oviachic,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049256
+OT_10182846,28.33354,-109.61732,0,other,Mexico,Mexico|6_-22,El Tungsteno (Tungsten),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10182846
+GR_10049256,28.10353,-109.94223,0,ground,Mexico,Mexico|6_-22,random ground,
+MN_10085242,-19.41107,133.36423,1,mn,Australia,Australia|-4_27,Groote Eylandt Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10085242
+OT_10133736,-19.48009,133.9323,0,other,Australia,Australia|-4_27,White Devil (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10133736
+GR_10085242,-19.40493,133.178,0,ground,Australia,Australia|-4_27,random ground,
+MN_10003708,23.20768,106.60796,1,mn,China,China|5_21,Dongping,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003708
+OT_10069576,22.13277,105.56633,0,other,Vietnam,China|5_21,Cho-Dien (Zinc),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10069576
+GR_10003708,23.23575,106.45683,0,ground,China,China|5_21,random ground,
+MN_10061289,20.20559,-76.50194,1,mn,Cuba,Cuba|4_-15,San Bernardo,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061289
+OT_10061362,20.59363,-75.31663,0,other,Cuba,Cuba|4_-15,La Tibera (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061362
+GR_10061289,20.56307,-76.56884,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10003719,39.70376,97.70817,1,mn,China,China|8_20,Heixiakou,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003719
+OT_60000963,38.0,98.0,0,other,China,China|8_20,Ma District (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000963
+GR_10003719,39.96345,97.9695,0,ground,China,China|8_20,random ground,
+MN_10003876,32.73824,54.19884,1,mn,Iran,Iran|7_11,Ab-Band,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003876
+OT_10230873,31.98211,55.55103,0,other,Iran,Iran|7_11,Zirakan (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10230873
+GR_10003876,32.42232,54.5328,0,ground,Iran,Iran|7_11,random ground,
+MN_10245821,46.32909,-113.27372,1,mn,United States,United States|9_-23,Mullen Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10245821
+OT_10245975,45.5955,-112.50648,0,other,United States,United States|9_-23,Cooper (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10245975
+GR_10245821,46.9652,-113.43992,0,ground,United States,United States|9_-23,random ground,
+MN_10061297,20.18698,-76.37138,1,mn,Cuba,Cuba|4_-15,Amelia,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061297
+OT_10061457,21.43832,-77.72169,0,other,Cuba,Cuba|4_-15,La Victoria (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061457
+GR_10061297,20.27699,-75.86073,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10003725,29.50717,102.96915,1,mn,China,China|6_21,Jiaodingshan,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003725
+OT_10183348,29.34886,102.69972,0,other,China,China|6_21,Shuitonggou Phosphate Mine (Phosphorus-Phosphates),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10183348
+GR_10003725,30.12729,102.84697,0,ground,China,China|6_21,random ground,
+MN_10061237,20.10643,-75.74553,1,mn,Cuba,Cuba|4_-15,Espana Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061237
+OT_10061355,20.46808,-74.60356,0,other,Cuba,Cuba|4_-15,Amores (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061355
+GR_10061237,20.0551,-75.31844,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10082530,37.3695,-79.03947,1,mn,United States,United States|7_-16,Piedmont Manganese Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10082530
+OT_10300697,37.83785,-78.14472,0,other,United States,United States|7_-16,Cassell's Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10300697
+GR_10082530,37.82518,-79.57756,0,ground,United States,United States|7_-16,random ground,
+MN_10003779,27.70732,106.9746,1,mn,China,China|6_21,Zunyi,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003779
+OT_10184380,27.549,106.83291,0,other,China,China|6_21,Chuanzhu Miao Bauxite Mine (Aluminum),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10184380
+GR_10003779,27.40162,106.60321,0,ground,China,China|6_21,random ground,
+MN_10097585,-1.9982,113.99949,1,mn,Indonesia,Indonesia|0_23,Djuratok,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097585
+OT_10110043,-3.49807,114.74946,0,other,Indonesia,Indonesia|0_23,Cempaka-Danau Seran Paleochannels (Diamond),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10110043
+GR_10097585,-1.83477,113.82532,0,ground,Indonesia,Indonesia|0_23,random ground,
+MN_10003748,28.33228,109.08287,1,mn,China,China|6_22,Rongxi,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003748
+GR_10003748,28.54693,109.004,0,ground,China,China|6_22,random ground,
+MN_10049266,27.20027,-112.08401,1,mn,Mexico,Mexico|5_-22,Eureka Claim,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049266
+OT_10023577,28.66689,-111.91736,0,other,Mexico,Mexico|5_-22,San Clemente (Halite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10023577
+GR_10049266,26.65358,-112.57425,0,ground,Mexico,Mexico|5_-22,random ground,
+MN_10007819,10.37607,-85.8458,1,mn,Costa Rica,Costa Rica|2_-17,La Esperanza Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10007819
+OT_10066200,9.95248,-84.3366,0,other,Costa Rica,Costa Rica|2_-17,Tajo Hermanos Carvajal (Volcanic Materials),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066200
+GR_10007819,10.98394,-85.59148,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_60000581,-26.24661,27.01816,1,mn,South Africa,South Africa|-5_5,Western Transvaal Manganese Deposits,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60000581
+OT_10038843,-26.92992,26.7848,0,other,South Africa,South Africa|-5_5,Vaal Reefs (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10038843
+GR_60000581,-26.16602,26.89627,0,ground,South Africa,South Africa|-5_5,random ground,
+MN_10003726,24.66593,116.2327,1,mn,China,China|5_23,Jiaoling,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003726
+OT_10239756,25.66589,116.66606,0,other,China,China|5_23,Liancheng Pb/Zn Mine (Zinc),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10239756
+GR_10003726,24.72994,116.41675,0,ground,China,China|5_23,random ground,
+MN_10232425,39.75183,-114.62866,1,mn,United States,United States|8_-23,Gold Crown Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10232425
+OT_10008884,39.19995,-113.40082,0,other,United States,United States|8_-23,House Range Deposits (Tungsten),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10008884
+GR_10232425,39.79563,-115.39054,0,ground,United States,United States|8_-23,random ground,
+MN_10263609,39.29639,-106.37841,1,mn,United States,United States|8_-21,Upper Wilkesbarre Tunnel,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10263609
+OT_10263581,38.91109,-106.64982,0,other,United States,United States|8_-21,Thunderbird Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10263581
+GR_10263609,39.90135,-106.15383,0,ground,United States,United States|8_-21,random ground,
+MN_10207551,-28.07988,23.00154,1,mn,South Africa,South Africa|-6_5,Lohathla Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10207551
+OT_10304819,-27.37991,23.28482,0,other,South Africa,South Africa|-6_5,Wandrag Asbestos (Asbestos),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304819
+GR_10207551,-27.98067,22.83815,0,ground,South Africa,South Africa|-6_5,random ground,
+MN_10106135,-10.68089,23.1847,1,mn,Congo (Kinshasa),Congo (Kinshasa)|-2_5,Kisenge,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10106135
+GR_10106135,-10.13603,22.92432,0,ground,Congo (Kinshasa),Congo (Kinshasa)|-2_5,random ground,
+MN_10079685,-13.99719,136.49898,1,mn,Australia,Australia|-3_27,Groote Eylandt,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10079685
+OT_10079689,-12.29733,136.74898,0,other,Australia,Australia|-3_27,Gove (Aluminum),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10079689
+GR_10079685,-13.81728,136.56371,0,ground,Australia,Australia|-3_27,random ground,
+MN_10082889,42.96028,-90.45594,1,mn,United States,United States|9_-18,Jones and Snow Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10082889
+OT_10132811,42.75061,-88.24564,0,other,United States,United States|9_-18,Wuttke Pit (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10132811
+GR_10082889,42.58955,-89.80986,0,ground,United States,United States|9_-18,random ground,
+MN_10061324,20.19226,-76.33054,1,mn,Cuba,Cuba|4_-15,Gaceta Prospect,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061324
+GR_10061324,20.53931,-76.72891,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10024458,-13.99719,136.49898,1,mn,Australia,Australia|-3_27,Groote Eylandt Manganese Deposits,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10024458
+GR_10024458,-14.10938,136.65975,0,ground,Australia,Australia|-3_27,random ground,
+MN_10043987,40.59851,-117.22845,1,mn,United States,United States|8_-23,Black Rock Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10043987
+OT_10310407,39.99777,-115.4985,0,other,United States,United States|8_-23,White Pine Gold Mine (Silver),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10310407
+GR_10043987,40.38711,-117.98367,0,ground,United States,United States|8_-23,random ground,
+MN_10059577,-25.90916,-70.04286,1,mn,Chile,Chile|-5_-14,Pampa Sierra Overa,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10059577
+OT_10059022,-25.84249,-70.59955,0,other,Chile,Chile|-5_-14,Gaviota-Maria (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10059022
+GR_10059577,-26.04701,-70.046,0,ground,Chile,Chile|-5_-14,random ground,
+MN_10058234,-17.99764,-69.49954,1,mn,Chile,Chile|-4_-14,Pascual,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10058234
+OT_10056284,-17.77683,-69.91233,0,other,Peru,Chile|-4_-14,Fortunata Mina (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10056284
+GR_10058234,-17.79459,-69.71178,0,ground,Chile,Chile|-4_-14,random ground,
+MN_10304238,-5.54812,-50.19913,1,mn,Brazil,Brazil|-1_-10,Carajas Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304238
+OT_10304192,-5.9314,-50.16583,0,other,Brazil,Brazil|-1_-10,Carajas-Serra Norte (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304192
+GR_10304238,-5.73769,-50.32828,0,ground,Brazil,Brazil|-1_-10,random ground,
+MN_10061306,20.22337,-76.2986,1,mn,Cuba,Cuba|4_-15,Los Negros,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061306
+GR_10061306,20.21941,-76.95403,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10061310,20.17309,-76.31388,1,mn,Cuba,Cuba|4_-15,Sonia,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061310
+OT_10061372,20.95278,-76.2261,0,other,Cuba,Cuba|4_-15,Bob and Junior Mine (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061372
+GR_10061310,20.18647,-75.78247,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10003893,30.83294,-7.33168,1,mn,Morocco,Morocco|6_-1,Imini,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003893
+OT_10263906,31.68957,-7.49834,0,other,Morocco,Morocco|6_-1,Tessaout (Barium-Barite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10263906
+GR_10003893,30.70263,-7.16697,0,ground,Morocco,Morocco|6_-1,random ground,
+MN_10084139,37.85839,-80.26089,1,mn,United States,United States|8_-16,Waggoner Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10084139
+OT_10076347,37.24535,-81.32065,0,other,United States,United States|8_-16,Bluefield Quarry Number 1 (Limestone),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10076347
+GR_10084139,37.65137,-80.20631,0,ground,United States,United States|8_-16,random ground,
+MN_10020908,40.44605,-111.94635,1,mn,United States,United States|8_-22,Evans Limestone Quarry,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10020908
+OT_10087338,41.62576,-111.21745,0,other,United States,United States|8_-22,Unknown Mine (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10087338
+GR_10020908,40.76349,-112.02914,0,ground,United States,United States|8_-22,random ground,
+MN_10239568,39.25359,-106.27781,1,mn,United States,United States|8_-21,Fairview Hill,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10239568
+OT_10264146,39.77439,-105.59309,0,other,United States,United States|8_-21,Paragon (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10264146
+GR_10239568,38.93872,-106.11637,0,ground,United States,United States|8_-21,random ground,
+MN_10048954,26.48363,-111.55066,1,mn,Mexico,Mexico|5_-22,Santa Isabel San Nicolas,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10048954
+OT_10098740,28.20024,-110.96733,0,other,Mexico,Mexico|5_-22,Virgen De Guadalupe (Tungsten),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098740
+GR_10048954,25.9768,-111.35781,0,ground,Mexico,Mexico|5_-22,random ground,
+MN_10003757,33.49997,107.00514,1,mn,China,China|7_21,Tiantaishan,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003757
+OT_10206827,33.81996,107.17317,0,other,China,China|7_21,Taibai Gold Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10206827
+GR_10003757,34.03698,106.79764,0,ground,China,China|7_21,random ground,
+MN_10255402,47.71508,34.33512,1,mn,Ukraine,Ukraine|10_7,Chkalovsk,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10255402
+GR_10255402,47.69332,33.9044,0,ground,Ukraine,Ukraine|10_7,random ground,
+MN_10056415,-22.16411,-46.51566,1,mn,Brazil,Brazil|-4_-9,Jacutinga,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10056415
+OT_10099553,-21.91162,-46.45316,0,other,Brazil,Brazil|-4_-9,Madama (Zirconium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10099553
+GR_10056415,-22.26895,-46.41084,0,ground,Brazil,Brazil|-4_-9,random ground,
+MN_10098698,48.08312,-123.99879,1,mn,United States,United States|10_-25,Helen Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098698
+OT_10228586,48.56841,-121.81063,0,other,United States,United States|10_-25,Unnamed Pit (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10228586
+GR_10098698,47.44099,-124.26827,0,ground,United States,United States|10_-25,random ground,
+MN_10303822,48.08127,66.50095,1,mn,Kazakhstan,Kazakhstan|10_13,Ushkatyn,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10303822
+OT_10230942,47.79797,67.40092,0,other,Kazakhstan,Kazakhstan|10_13,Akchi-Spasskii Mine (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10230942
+GR_10303822,48.15039,66.72086,0,ground,Kazakhstan,Kazakhstan|10_13,random ground,
+MN_10049258,27.47944,-109.04227,1,mn,Mexico,Mexico|5_-22,Los Huesos,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049258
+OT_10049512,27.47528,-108.55892,0,other,Mexico,Mexico|5_-22,Agua Caliente (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049512
+GR_10049258,27.83224,-108.68217,0,ground,Mexico,Mexico|5_-22,random ground,
+MN_10059442,-30.18413,-70.92371,1,mn,Chile,Chile|-6_-14,Tres Mosqueteros,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10059442
+OT_10100884,-30.11413,-71.27927,0,other,Chile,Chile|-6_-14,Tarapaca (Phosphorus-Phosphates),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10100884
+GR_10059442,-30.5578,-70.88084,0,ground,Chile,Chile|-6_-14,random ground,
+MN_10007816,10.38996,-85.8333,1,mn,Costa Rica,Costa Rica|2_-17,La Seba Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10007816
+OT_10106731,10.81021,-85.49996,0,other,Costa Rica,Costa Rica|2_-17,Loma Camastro (Diatomite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10106731
+GR_10007816,10.05148,-85.46152,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_10186237,34.31174,-113.56967,1,mn,United States,United States|7_-23,Priceless Group,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10186237
+OT_10186831,33.76506,-113.54017,0,other,United States,United States|7_-23,Blue Eagle Et Al Mines (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10186831
+GR_10186237,33.97062,-113.64831,0,ground,United States,United States|7_-23,random ground,
+MN_10049260,27.49194,-109.05894,1,mn,Mexico,Mexico|5_-22,El Refugio,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049260
+OT_10098726,28.63356,-109.95064,0,other,Mexico,Mexico|5_-22,Tecoripa (Tungsten),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098726
+GR_10049260,27.09698,-108.97731,0,ground,Mexico,Mexico|5_-22,random ground,
+MN_10049319,27.20027,-112.08401,1,mn,Mexico,Mexico|5_-22,Eureka,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049319
+OT_10098728,28.05579,-113.38544,0,other,Mexico,Mexico|5_-22,El Arco (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098728
+GR_10049319,26.82122,-112.64058,0,ground,Mexico,Mexico|5_-22,random ground,
+MN_10101054,-37.41418,-70.48281,1,mn,Argentina,Argentina|-7_-14,Don Oscar Virginia,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10101054
+OT_10004948,-35.89749,-69.71614,0,other,Argentina,Argentina|-7_-14,Maria Del Carmen (Strontium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004948
+GR_10101054,-37.86603,-69.83794,0,ground,Argentina,Argentina|-7_-14,random ground,
+MN_10061234,20.12504,-75.55275,1,mn,Cuba,Cuba|4_-15,Quinto Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061234
+OT_10061351,20.48447,-74.90661,0,other,Cuba,Cuba|4_-15,Loro (Chromium),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061351
+GR_10061234,20.18976,-76.04454,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10183225,-27.16332,22.83482,1,mn,South Africa,South Africa|-5_5,Belgravia,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10183225
+OT_10231527,-27.82989,23.50152,0,other,South Africa,South Africa|-5_5,Kurumangriqualand Expl.Operations (Asbestos),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10231527
+GR_10183225,-26.97712,23.3878,0,ground,South Africa,South Africa|-5_5,random ground,
+MN_10134392,47.58168,34.38512,1,mn,Ukraine,Ukraine|10_7,Nikopolfemn,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10134392
+OT_10134050,47.9984,33.30185,0,other,Ukraine,Ukraine|10_7,Krivoy Rog Central (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10134050
+GR_10134392,47.58877,34.73385,0,ground,Ukraine,Ukraine|10_7,random ground,
+MN_10024440,-19.13091,-57.54925,1,mn,Brazil,Brazil|-4_-12,Urucum Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10024440
+GR_10024440,-19.51104,-57.16276,0,ground,Brazil,Brazil|-4_-12,random ground,
+MN_10222308,39.08661,-118.70927,1,mn,United States,United States|8_-24,Bullion Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10222308
+OT_10076599,37.33883,-118.52094,0,other,United States,United States|8_-24,White Caps (Tungsten),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10076599
+GR_10222308,39.15403,-118.98191,0,ground,United States,United States|8_-24,random ground,
+MN_10269020,37.54837,-90.64481,1,mn,United States,United States|8_-18,Unknown - Iron-Manganese,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10269020
+OT_10269785,38.73175,-91.45124,0,other,United States,United States|8_-18,Unknown - Ls. (Stone),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10269785
+GR_10269020,37.16572,-89.88742,0,ground,United States,United States|8_-18,random ground,
+MN_10160831,31.69343,-110.06986,1,mn,United States,United States|6_-22,Anchor Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10160831
+OT_10101443,32.1668,-108.98952,0,other,United States,United States|6_-22,Carbonate Hill Mine Extension (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10101443
+GR_10160831,31.10182,-109.7046,0,ground,United States,United States|6_-22,random ground,
+MN_10004485,-22.11976,-65.6911,1,mn,Argentina,Argentina|-4_-13,Marita Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004485
+OT_10097616,-22.24448,-66.43251,0,other,Argentina,Argentina|-4_-13,Penas Quina Mine (Silver),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10097616
+GR_10004485,-21.99187,-65.44634,0,ground,Argentina,Argentina|-4_-13,random ground,
+MN_10004402,-22.4056,-66.56584,1,mn,Argentina,Argentina|-4_-13,Unnamed Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10004402
+OT_10024195,-22.99751,-66.49945,0,other,Argentina,Argentina|-4_-13,San Marcos (Boron-Borates),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10024195
+GR_10004402,-22.85557,-67.07987,0,ground,Argentina,Argentina|-4_-13,random ground,
+MN_10049227,28.85021,-112.3507,1,mn,Mexico,Mexico|6_-22,Isla Tiburon,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049227
+OT_10104179,29.16688,-110.80066,0,other,Mexico,Mexico|6_-22,El Saturno (Tungsten),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10104179
+GR_10049227,28.6117,-111.75519,0,ground,Mexico,Mexico|6_-22,random ground,
+MN_10061290,20.20615,-76.48722,1,mn,Cuba,Cuba|4_-15,Toledo,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10061290
+OT_10105182,19.97727,-75.66164,0,other,Cuba,Cuba|4_-15,Folia (Iron),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10105182
+GR_10061290,20.02711,-76.38338,0,ground,Cuba,Cuba|4_-15,random ground,
+MN_10048884,30.44184,-110.91178,1,mn,Mexico,Mexico|6_-22,Los Dardanelos,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10048884
+OT_10026827,31.5593,-110.88151,0,other,United States,Mexico|6_-22,Tyndall Placers  Mine (Gold),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10026827
+GR_10048884,30.60567,-110.33826,0,ground,Mexico,Mexico|6_-22,random ground,
+MN_10283301,33.26979,-111.071,1,mn,United States,United States|7_-22,Grand Pacific,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10283301
+OT_10136757,31.88933,-109.97036,0,other,United States,United States|7_-22,Sorin Camp Mine (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10136757
+GR_10283301,33.63904,-111.67221,0,ground,United States,United States|7_-22,random ground,
+MN_10305155,-25.24667,25.75146,1,mn,South Africa,South Africa|-5_5,Gopane Gopani,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10305155
+OT_60001748,-25.74664,26.10147,0,other,South Africa,South Africa|-5_5,Marico Fluorspar Quarry (Fluorine-Fluorite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=60001748
+GR_10305155,-25.62887,25.48973,0,ground,South Africa,South Africa|-5_5,random ground,
+MN_10007854,10.11914,-85.76246,1,mn,Costa Rica,Costa Rica|2_-17,La Victoria Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10007854
+OT_10066228,9.71888,-84.32299,0,other,Costa Rica,Costa Rica|2_-17,San Miguel De Turrucares (Diatomite),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10066228
+GR_10007854,10.02362,-85.38161,0,ground,Costa Rica,Costa Rica|2_-17,random ground,
+MN_10098437,33.34875,132.78223,1,mn,Japan,Japan|7_27,Kagiyama,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10098437
+OT_10040011,32.94877,131.88225,0,other,Japan,Japan|7_27,Tsurumi Group (nan),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10040011
+GR_10098437,33.29817,133.03338,0,ground,Japan,Japan|7_27,random ground,
+MN_10003735,25.41168,109.5051,1,mn,China,China|5_22,Longtou,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003735
+OT_10304000,26.29911,110.29952,0,other,China,China|5_22,Qibaoshan Cu/Pb/Zn Mine (Copper),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304000
+GR_10003735,25.49638,109.63488,0,ground,China,China|5_22,random ground,
+MN_10048883,30.66683,-111.02985,1,mn,Mexico,Mexico|6_-22,Las Antillas,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10048883
+OT_10112540,31.53014,-110.29896,0,other,United States,Mexico|6_-22,Charleston Pit (Sand and Gravel),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10112540
+GR_10048883,31.31691,-111.16512,0,ground,Mexico,Mexico|6_-22,random ground,
+MN_10207613,-27.16332,22.83482,1,mn,South Africa,South Africa|-5_5,Bishop,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10207613
+GR_10207613,-27.32499,22.28689,0,ground,South Africa,South Africa|-5_5,random ground,
+MN_10263724,-29.72974,30.60147,1,mn,South Africa,South Africa|-6_6,Cato Ridge Works,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10263724
+OT_10080050,-29.02982,28.88481,0,other,Lesotho,South Africa|-6_6,Letseng La Terai (Diamond),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10080050
+GR_10263724,-29.70072,30.41909,0,ground,South Africa,South Africa|-6_6,random ground,
+MN_10255058,48.04797,67.06764,1,mn,Kazakhstan,Kazakhstan|10_13,Promezhutochnoy,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10255058
+OT_10207005,47.79797,67.40092,0,other,Kazakhstan,Kazakhstan|10_13,Yuzhnyy Zhaur (Tungsten),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10207005
+GR_10255058,47.95233,66.59773,0,ground,Kazakhstan,Kazakhstan|10_13,random ground,
+MN_10024444,47.24837,35.70178,1,mn,Ukraine,Ukraine|9_7,Bolshe Tokmak Deposits,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10024444
+GR_10024444,46.83497,35.96863,0,ground,Ukraine,Ukraine|9_7,random ground,
+MN_10157935,42.5484,43.38478,1,mn,Georgia,Georgia|9_9,Shkhmericiaturi,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10157935
+OT_10304269,42.84838,44.05147,0,other,Russia,Georgia|9_9,Kholtinsk (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304269
+GR_10157935,41.94048,42.91445,0,ground,Georgia,Georgia|9_9,random ground,
+MN_10279761,48.03124,70.83411,1,mn,Kazakhstan,Kazakhstan|10_14,Karadzhal West,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10279761
+GR_10279761,48.62204,70.71251,0,ground,Kazakhstan,Kazakhstan|10_14,random ground,
+MN_10006290,-17.70848,-66.49141,1,mn,Bolivia,Bolivia|-4_-13,Edma-Bella Esperanza Prospect,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10006290
+OT_10006494,-17.02267,-65.62278,0,other,Bolivia,Bolivia|-4_-13,Elena Mine (Asbestos),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10006494
+GR_10006290,-17.89725,-66.26625,0,ground,Bolivia,Bolivia|-4_-13,random ground,
+MN_10049247,30.65849,-111.03401,1,mn,Mexico,Mexico|6_-22,Abra Negra,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049247
+OT_10039392,32.07512,-110.01149,0,other,United States,Mexico|6_-22,Texas Arizona Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10039392
+GR_10049247,30.78066,-110.55426,0,ground,Mexico,Mexico|6_-22,random ground,
+MN_10003829,-1.9982,113.99949,1,mn,Indonesia,Indonesia|0_23,Kliripan,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10003829
+GR_10003829,-1.71931,114.2564,0,ground,Indonesia,Indonesia|0_23,random ground,
+MN_10049254,30.41656,-109.64925,1,mn,Mexico,Mexico|6_-22,Nacozari,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10049254
+OT_10136699,32.06543,-109.77285,0,other,United States,Mexico|6_-22,Unknown (Geothermal),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10136699
+GR_10049254,30.40543,-109.2086,0,ground,Mexico,Mexico|6_-22,random ground,
+MN_10182717,60.83119,60.50158,1,mn,Russia,Russia|12_12,Northern Urals,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10182717
+GR_10182717,60.91239,59.0637,0,ground,Russia,Russia|12_12,random ground,
+MN_10040036,33.34875,132.6989,1,mn,Japan,Japan|7_27,Nomura Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10040036
+OT_10040012,32.9321,131.83225,0,other,Japan,Japan|7_27,Oita Group (nan),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10040012
+GR_10040036,33.49098,132.7973,0,ground,Japan,Japan|7_27,random ground,
+MN_10084840,0.98487,-52.04917,1,mn,Brazil,Brazil|0_-10,Serro Do Novio,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10084840
+OT_10023522,-0.49838,-52.36585,0,other,Brazil,Brazil|0_-10,Rio Jari (Kaolin),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10023522
+GR_10084840,1.25964,-52.47473,0,ground,Brazil,Brazil|0_-10,random ground,
+MN_10005286,-24.46417,-66.53527,1,mn,Argentina,Argentina|-5_-13,Carlos Mine,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10005286
+OT_10056614,-24.185,-66.39444,0,other,Argentina,Argentina|-5_-13,Concordia Mine (Lead),https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10056614
+GR_10005286,-24.22332,-66.52653,0,ground,Argentina,Argentina|-5_-13,random ground,
+IN_00,21.9661,80.467,1,india_check,India,India|check,"Ukwa mine, Balaghat",
+IN_01,21.8161,80.1837,1,india_check,India,India|check,"Bharweli mine, Balaghat",
+IN_02,21.6828,79.7503,1,india_check,India,India|check,"Tirodi mine, Balaghat",
+IN_03,18.2748,83.5503,1,india_check,India,India|check,"Kodur-Garbham mines, Vizianagaram",
+IN_04,21.3995,79.2604,1,india_check,India,India|check,"Mansar mine, Nagpur",
+IN_05,22.1161,85.3502,1,india_check,India,India|check,"Barbil, Keonjhar",
+IN_06,30.9,75.85,0,india_check,India,India|check,Punjab alluvial plain (Ludhiana),
+IN_07,26.95,70.85,0,india_check,India,India|check,Thar desert (Jaisalmer),
+IN_08,18.62,74.25,0,india_check,India,India|check,Deccan basalt plateau (Pune),
+IN_09,31.11,75.67,0,india_check,India,India|check,Jalandhar farmland,
+IN_10,26.45,80.2,0,india_check,India,India|check,Ganga plain (Kanpur),
+IN_11,12.42,75.74,0,india_check,India,India|check,Western Ghats forest (Kodagu),

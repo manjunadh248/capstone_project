@@ -1,0 +1,17 @@
+{
+  "dataset_version": "d6-manganese-ai-v2.0",
+  "n_samples": 693,
+  "n_features": 65,
+  "n_manganese": 238,
+  "n_negative": 455,
+  "spatial_groups": 107,
+  "feature_groups": {
+    "spectral_band_stats": 35,
+    "band_ratios": 12,
+    "sam_scores": 8,
+    "pca_components": 4,
+    "cem_detection": 1,
+    "geological_features": 7
+  },
+  "file_path": "D:\\capstone_project\\data\\manganese_ai\\dataset.parquet"
+}

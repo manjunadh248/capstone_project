@@ -1,0 +1,29 @@
+# geospatial + data access
+numpy>=1.26
+pandas>=2.2
+pyarrow>=15
+scipy>=1.13
+rasterio>=1.3.10
+pyproj>=3.6
+shapely>=2.0
+geopandas>=0.14
+xarray>=2024.1
+odc-stac>=0.3.10
+pystac-client>=0.8
+planetary-computer>=1.0
+matplotlib>=3.8
+# modelling + explainability
+scikit-learn>=1.4
+xgboost>=2.0
+shap>=0.45
+joblib>=1.3
+# service
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+httpx>=0.27
+requests>=2.31          # OpenStreetMap lookup in the area scan
+playwright>=1.45        # optional: scripts/screenshot_ui.py
+pytest>=8.0
+# optional: LLM briefing in the agent module (set MN_ENABLE_LLM=1)
+anthropic>=0.70

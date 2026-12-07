@@ -1,0 +1,33 @@
+{
+  "_note": "Officially reported figures, copied verbatim from IBM documents. These are the lessee's declared reserves/resources, NOT estimates produced by this project.",
+  "MOIL_Balaghat_Mine": {
+    "mine_code": "40MPR01002",
+    "operator": "MOIL Ltd",
+    "villages": ["Bharweli", "Awlajhari", "Tawejhari", "Manjhara", "Manegaon", "Hirapur"],
+    "lease_area_ha": 182.3004,
+    "lease_expiry": "2032-06-30",
+    "mining_method": "Underground cut and fill with hydraulic sand stowing",
+    "first_opened": 1901,
+    "reserves_t_2023_04_01": 13959581,
+    "resources_unfc_211_332_t_2023_04_01": 10520861,
+    "depletion_t_2023_24": 382383,
+    "reserves_t_2024_04_01": 13577198,
+    "resources_t_2024_04_01": 11285361,
+    "exploration_2023_24": {"boreholes": 26, "metres": 11140.0, "expenditure_lakh_inr": 334.20},
+    "ore_grades_sold": {"1st grade LP lumpy": 48.0, "SM grades": [20.0, 25.0, 30.0]},
+    "reject_threshold_mn_pct": 10.0,
+    "source": "IBM MCDR Inspection Report, Jabalpur RO, inspection 28/11/2024, https://ibm.gov.in/writereaddata/files/1748946720683ecf2058f67mcdr_Balaghat_182.300_hect..pdf"
+  },
+  "MOIL_Bharveli_Mine_76ha": {
+    "mine_code": "40MPR01087",
+    "lease_area_ha": 76.406,
+    "type": "Underground",
+    "first_opened": "2016-09-16",
+    "source": "IBM MCDR report (inspection 29-Apr-2021), https://www.ibm.gov.in/writereaddata/files/12012021113827mcdr_rep_revised_Bharveli.pdf"
+  },
+  "India_reserves_resources_000t_2020_04_01": {
+    "all_india_reserves": 75041, "all_india_remaining_resources": 428583, "all_india_total": 503624,
+    "madhya_pradesh_reserves": 19558, "madhya_pradesh_remaining_resources": 40499, "madhya_pradesh_total": 60057,
+    "source": "IBM IMYB 2022 Manganese Ore, Table 1"
+  }
+}

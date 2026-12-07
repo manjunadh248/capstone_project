@@ -1,0 +1,54 @@
+{
+  "overall": "PASS_WITH_GAPS",
+  "n_fail": 1,
+  "checks": {
+    "s2_min_valid_observations": {
+      "status": "PASS",
+      "detail": "min valid S2 obs in AOI = 14 (need >= 3)"
+    },
+    "s2_B02_range": {
+      "status": "PASS",
+      "detail": "p1=0.0291 p99=0.1093 (expect 0-0.8)"
+    },
+    "s2_B03_range": {
+      "status": "PASS",
+      "detail": "p1=0.0442 p99=0.1354 (expect 0-0.8)"
+    },
+    "s2_B04_range": {
+      "status": "PASS",
+      "detail": "p1=0.0290 p99=0.1663 (expect 0-0.8)"
+    },
+    "s2_B08_range": {
+      "status": "PASS",
+      "detail": "p1=0.1507 p99=0.3513 (expect 0-0.8)"
+    },
+    "s2_B11_range": {
+      "status": "PASS",
+      "detail": "p1=0.1197 p99=0.3447 (expect 0-0.8)"
+    },
+    "s2_B12_range": {
+      "status": "PASS",
+      "detail": "p1=0.0554 p99=0.2558 (expect 0-0.8)"
+    },
+    "ndvi_plausible": {
+      "status": "PASS",
+      "detail": "median NDVI=0.421"
+    },
+    "s1_vv_range": {
+      "status": "PASS",
+      "detail": "VV p1=-11.7 p99=-3.3 dB"
+    },
+    "dem_range": {
+      "status": "PASS",
+      "detail": "elevation 293-629 m"
+    },
+    "all_layers_coverage_ge_99pct": {
+      "status": "PASS",
+      "detail": "finite fraction >= 99% for every layer"
+    },
+    "geology_vectors_present": {
+      "status": "FAIL",
+      "detail": "No GSI 1:50k lithology/fault vectors available - structural features are DEM proxies only"
+    }
+  }
+}

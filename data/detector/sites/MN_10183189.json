@@ -1,0 +1,1 @@
+{"site_id": "MN_10183189", "ok": false, "error": "APIError: HTTPSConnectionPool(host='earth-search.aws.element84.com', port=443): Max retries exceeded with url: /v1 (Caused by NameResolutionError(\"HTTPSConnection(host='earth-search.aws.element84.com', port=443): Failed to resolve 'earth-search.aws.element84.com' ([Errno 11001] getaddrinfo failed)\")", "seconds": 6.0}
