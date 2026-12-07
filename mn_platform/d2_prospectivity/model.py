@@ -263,7 +263,12 @@ def main():
                             "No lithology/fault/geochemistry/geophysics inputs (not publicly available)",
                             "A high score is NOT evidence that manganese is present underground"]}
     (MODELS / "prospectivity_model_card.json").write_text(json.dumps(card, indent=2))
-    joblib.dump({fs: f for fs, f in fitted_sets.items()}, MODELS / "prospectivity_ensemble.joblib")
+    joblib.dump({fs: f for fs, f in fitted_sets.items()}, MODELS / "prospectivity_ensemble.joblib", compress=3)
+    parts_dir = MODELS / "prospectivity_parts"
+    parts_dir.mkdir(parents=True, exist_ok=True)
+    for fs, lst in fitted_sets.items():
+        for i, (nm, m) in enumerate(lst):
+            joblib.dump((nm, m), parts_dir / f"{fs}__{i:02d}__{nm}.joblib", compress=3)
     print("Validation verdict:", verdict, best)
     print(f"Targets: {len(targets)}  (threshold score {thr:.3f})")
     for t in targets[:8]:

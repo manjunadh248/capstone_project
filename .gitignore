@@ -11,16 +11,16 @@ __pycache__/
 /scratch/
 /sample_uploads/
 
-# Regenerable raw/processed rasters and large local downloads
+# Regenerable raw/processed tables and large local downloads
 data/raw/
-data/processed/
+data/processed/tables/
 data/agent_runs/
 data/areas/
 data/manganese_ai/predictions/
 outputs/
 image_packages/
 
-# Over-100MB legacy ensemble artifact (rebuilt by python run_pipeline.py)
+# Full monolithic ensemble (>32 MB duplicate); runtime loads sharded models/prospectivity_parts/
 models/prospectivity_ensemble.joblib
 
 # Large raw source archives (compiled fast caches in data/reference/mn_sources/ are kept)

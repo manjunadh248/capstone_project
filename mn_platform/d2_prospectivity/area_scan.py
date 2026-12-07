@@ -17,7 +17,9 @@ What it cannot do
 """
 from __future__ import annotations
 
+import gc
 import json
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -34,6 +36,7 @@ from .model import FEATURE_SETS, MODALITY, MODEL_VERSION
 TRANSFER_SEMANTICS = ("percentile of the Bharweli reference score distribution (0-1); "
                       "0.97 = as high as Bharweli's top 3 %; model transfer, unvalidated")
 REF_FILE = MODELS / "bharweli_reference_scores.npz"
+PARTS_DIR = MODELS / "prospectivity_parts"
 QGRID = np.linspace(0, 1, 1001)
 MAX_HALF_KM = 8.0
 
@@ -43,7 +46,61 @@ def area_id_for(lat: float, lon: float, half_km: float) -> str:
 
 
 def _ensemble():
-    return joblib.load(MODELS / "prospectivity_ensemble.joblib")
+    ens_path = MODELS / "prospectivity_ensemble.joblib"
+    if ens_path.exists():
+        return joblib.load(ens_path)
+    if PARTS_DIR.exists():
+        return {
+            fs: [joblib.load(p) for p in sorted(PARTS_DIR.glob(f"{fs}__*.joblib"))]
+            for fs in FEATURE_SETS
+        }
+    raise FileNotFoundError(f"Missing model artifacts: neither {ens_path} nor {PARTS_DIR} exists")
+
+
+def _trim_memory():
+    """Run Python GC and nudge glibc malloc_trim on Linux so container RSS drops immediately."""
+    gc.collect()
+    try:
+        import ctypes
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
+
+
+def _iter_models(fs: str, fitted_sets=None):
+    """Yield (index, model) one at a time; loads and frees sharded files when fitted_sets is None."""
+    if fitted_sets is not None:
+        for k, (_, m) in enumerate(fitted_sets[fs]):
+            yield k, m
+        return
+    if PARTS_DIR.exists():
+        paths = sorted(PARTS_DIR.glob(f"{fs}__*.joblib"))
+        if paths:
+            for k, p in enumerate(paths):
+                _, m = joblib.load(p)
+                try:
+                    yield k, m
+                finally:
+                    del m
+                    _trim_memory()
+            return
+    for k, (_, m) in enumerate(_ensemble()[fs]):
+        yield k, m
+
+
+def _xgb_only(fitted_sets=None) -> dict:
+    """Return just the single XGBoost explainer model per feature set (~3 MB total vs ~250 MB full ensemble)."""
+    if fitted_sets is not None:
+        return {fs: [("xgb", [m for nm, m in f if nm == "xgb"][0])] for fs, f in fitted_sets.items()}
+    if PARTS_DIR.exists():
+        out = {}
+        for fs in FEATURE_SETS:
+            paths = sorted(PARTS_DIR.glob(f"{fs}__*__xgb.joblib"))
+            if paths:
+                out[fs] = [joblib.load(paths[0])]
+        if len(out) == len(FEATURE_SETS):
+            return out
+    return _xgb_only(_ensemble())
 
 
 def reference(fitted_sets=None) -> dict:
@@ -105,19 +162,27 @@ def _osm_quarries(bbox):
 
 def score_features(feats: dict[str, np.ndarray], fitted_sets=None, ref=None) -> dict:
     """Transfer-score a feature stack (any grid). Returns 2-D arrays."""
-    fitted_sets = fitted_sets or _ensemble()
     ref = ref or reference(fitted_sets)
     shape = next(iter(feats.values())).shape
     all_f = FEATURE_SETS["surface_analogue"]
     stack = np.stack([feats[f].ravel() for f in all_f], 1)
     valid = np.isfinite(stack).all(1)
     out = {}
-    for fs, fitted in fitted_sets.items():
+    low_mem = os.getenv("MN_LOW_MEM") == "1"
+    for fs in FEATURE_SETS:
         cols = [all_f.index(f) for f in FEATURE_SETS[fs]]
         X = stack[valid][:, cols]
         P = []
-        for k, (_, m) in enumerate(fitted):
-            P.append(np.interp(m.predict_proba(X)[:, 1], ref["quantiles"][fs][k], QGRID))
+        batch_sz = 200000 if low_mem else len(X)
+        for k, m in _iter_models(fs, fitted_sets):
+            if low_mem and hasattr(m, "n_jobs") and getattr(m, "n_jobs", 1) == -1:
+                m.n_jobs = min(2, os.cpu_count() or 1)
+            if batch_sz and len(X) > batch_sz:
+                probs = np.concatenate([m.predict_proba(X[i:i + batch_sz])[:, 1]
+                                        for i in range(0, len(X), batch_sz)])
+            else:
+                probs = m.predict_proba(X)[:, 1]
+            P.append(np.interp(probs, ref["quantiles"][fs][k], QGRID))
         P = np.vstack(P)
         for name, arr in (("score", P.mean(0)), ("std", P.std(0))):
             full = np.full(stack.shape[0], np.nan, np.float32)
@@ -142,16 +207,16 @@ def score_features(feats: dict[str, np.ndarray], fitted_sets=None, ref=None) -> 
 
 
 def _hotspots(grid, S, U, N, fitted_sets, feats, thr, max_n=10, min_px=6):
+    import xgboost as xgb
     from pyproj import Transformer
     from rasterio.features import shapes
     from shapely.geometry import mapping, shape
     from shapely.ops import transform, unary_union
-    import shap
     hot = np.nan_to_num(S) >= thr
     lab, n = ndi.label(hot, structure=np.ones((3, 3)))
     to_wgs = Transformer.from_crs(grid.crs, WGS84, always_xy=True).transform
     all_f = FEATURE_SETS["surface_analogue"]
-    explainers = {fs: shap.TreeExplainer([m for nm, m in f if nm == "xgb"][0]) for fs, f in fitted_sets.items()}
+    boosters = {fs: [m for nm, m in f if nm == "xgb"][0].get_booster() for fs, f in fitted_sets.items()}
     out = []
     for k in range(1, n + 1):
         m = lab == k
@@ -168,9 +233,10 @@ def _hotspots(grid, S, U, N, fitted_sets, feats, thr, max_n=10, min_px=6):
             sel = np.random.default_rng(0).choice(len(rows), 400, replace=False)
             rows, cols = rows[sel], cols[sel]
         contrib = pd.Series(0.0, index=all_f)
-        for fs, ex in explainers.items():
+        for fs, booster in boosters.items():
             X = np.stack([feats[f][rows, cols] for f in FEATURE_SETS[fs]], 1)
-            contrib = contrib.add(pd.Series(np.asarray(ex.shap_values(X)).mean(0), index=FEATURE_SETS[fs]), fill_value=0)
+            sv = booster.predict(xgb.DMatrix(X), pred_contribs=True)[:, :-1]
+            contrib = contrib.add(pd.Series(sv.mean(0), index=FEATURE_SETS[fs]), fill_value=0)
         res.append({"type": "Feature", "geometry": mapping(transform(to_wgs, geom)),
                     "properties": {"hotspot_id": f"HS_{i:02d}", "score": round(score, 4),
                                    "uncertainty": round(float(np.nanmean(U[m])), 4),
@@ -242,9 +308,11 @@ def analyse_raw(aid, base, grid, lat, lon, half_km, name, sources, progress=prin
     feats = compute_features(raw)
     for f, arr in feats.items():
         write_layer(f, arr, units="", description=f, out_dir=rasters, grid=grid)
-    fitted = _ensemble()
-    ref = reference(fitted)
-    sc = score_features(feats, fitted, ref)
+    gc.collect()
+    ref = reference()
+    sc = score_features(feats, ref=ref)
+    xgb_only = _xgb_only()
+    gc.collect()
     layer_desc = {"prospectivity_transfer": TRANSFER_SEMANTICS,
                   "prospectivity_transfer_uncertainty": "spread between models and between the two feature sets",
                   "prospectivity_transfer_surface": "surface-analogue model, Bharweli-referenced percentile",
@@ -256,7 +324,9 @@ def analyse_raw(aid, base, grid, lat, lon, half_km, name, sources, progress=prin
         write_layer(nm, sc[key], units="", description=layer_desc[nm], out_dir=rasters, grid=grid)
     progress("Step 6/6 - outlining look-alike areas and checking OpenStreetMap for mines already mapped here")
     thr = ref["target_threshold"]
-    hs = _hotspots(grid, sc["combined"], sc["uncertainty"], sc["novelty"], fitted, feats, thr)
+    hs = _hotspots(grid, sc["combined"], sc["uncertainty"], sc["novelty"], xgb_only, feats, thr)
+    del xgb_only, feats
+    gc.collect()
     (base / "hotspots.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": hs}))
     wq = _osm_quarries(grid.bounds_wgs84())
     # sanity check: score of OSM manganese workings inside the new area
