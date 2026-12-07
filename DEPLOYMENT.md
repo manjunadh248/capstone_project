@@ -46,9 +46,9 @@ Once finished, Cloud Run prints a public `https://...run.app` URL.
 
 ## Option 3: Render / Railway
 
-### Render (Blueprint)
-1. Push your repo to GitHub/GitLab (track `models/*.joblib` with `git lfs track "models/*.joblib"` so `prospectivity_ensemble.joblib` uploads cleanly).
-2. In Render Dashboard, choose **New + -> Blueprint** and select this repository. [render.yaml](render.yaml) configures the Docker build and `/health` check automatically.
+### Render (Free Tier Blueprint — \$0/month)
+1. Push your repo to GitHub/GitLab (all ML models in `models/manganese_ai/` are under 4 MB, and the app is tuned via `MN_LOW_MEM=1` to fit within Render's 512 MB Free tier).
+2. In Render Dashboard, choose **New + -> Blueprint** and select this repository. [render.yaml](render.yaml) configures `plan: free`, Docker build, and `/health` check automatically.
 
 ### Railway
 ```bash

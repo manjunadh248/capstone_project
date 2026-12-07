@@ -16,12 +16,13 @@ import pandas as pd
 class ModelExplainer:
     """Provides SHAP and feature importance explanations for trained models."""
 
-    def __init__(self, model: Any, feature_names: List[str], X_background: Optional[np.ndarray] = None):
+    def __init__(self, model: Any, feature_names: List[str], X_background: Optional[np.ndarray] = None, eager_shap: bool = False):
         self.model = model
         self.feature_names = feature_names
         self.X_background = X_background
         self.explainer = None
-        self._init_explainer()
+        if eager_shap:
+            self._init_explainer()
 
     def _init_explainer(self):
         try:

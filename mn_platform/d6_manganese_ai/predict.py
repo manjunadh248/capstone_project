@@ -13,8 +13,10 @@ Analyzes any requested (lat, lon) or AOI:
 """
 from __future__ import annotations
 
+import gc
 import json
 import math
+import os
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -48,9 +50,11 @@ BAND_MEANS = [f"{b}__mean" for b in BANDS]
 EPS = 1e-6
 
 
-def _get_cached_bundle(model_id: str) -> Dict[str, Any]:
+def _get_cached_bundle(model_id: str, cache_enabled: bool = True) -> Dict[str, Any]:
     """Load model bundle with mtime-aware in-memory caching for instant map clicks."""
     m_id = model_id.lower().strip()
+    if not cache_enabled or (os.environ.get("MN_LOW_MEM") == "1" and m_id != get_selected_model_id()):
+        return load_model_bundle(m_id)
     model_file = AI_MODELS_DIR / f"{m_id}.joblib"
     mtime = model_file.stat().st_mtime if model_file.exists() else 0.0
     cached = _BUNDLE_MEM_CACHE.get(m_id)

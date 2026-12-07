@@ -75,17 +75,20 @@ def build_svm(hyperparameters: Optional[Dict[str, Any]] = None, random_state: in
 
 
 # ----------------------------------------------------------------------
-# CNN: 1D Spectral-Spatial Convolutional Neural Network
+# CNN: 1D Spectral-Spatial Neural Network (lazy PyTorch optional)
 # ----------------------------------------------------------------------
-class _Spectral1DNet:
-    """Top-level PyTorch Module to ensure clean joblib pickling."""
-    pass
+SpectralTorchNet = None
 
-try:
+
+def _get_torch_net_cls():
+    """Lazily define SpectralTorchNet so torch (~200 MB RAM) is not imported unless explicitly needed."""
+    global SpectralTorchNet
+    if SpectralTorchNet is not None:
+        return SpectralTorchNet
     import torch
     import torch.nn as nn
 
-    class SpectralTorchNet(nn.Module):
+    class _TorchNet(nn.Module):
         def __init__(self, in_features: int):
             super().__init__()
             self.conv1 = nn.Conv1d(1, 16, kernel_size=3, padding=1)
@@ -106,8 +109,9 @@ try:
             x = self.relu(self.fc1(x))
             x = self.dropout(x)
             return self.fc2(x)
-except ImportError:
-    SpectralTorchNet = None
+
+    SpectralTorchNet = _TorchNet
+    return SpectralTorchNet
 
 
 class Spectral1DCNN(BaseEstimator, ClassifierMixin):
@@ -127,8 +131,20 @@ class Spectral1DCNN(BaseEstimator, ClassifierMixin):
         self.is_fitted_ = False
 
     def fit(self, X: np.ndarray, y: np.ndarray):
-        if SpectralTorchNet is None:
-            self.model_ = LogisticRegression(class_weight="balanced", random_state=self.random_state)
+        import os
+        use_torch = os.environ.get("MN_USE_TORCH") == "1"
+        if not use_torch:
+            from sklearn.neural_network import MLPClassifier
+
+            self.classes_ = np.unique(y)
+            self.model_ = MLPClassifier(
+                hidden_layer_sizes=(64, 32),
+                activation="relu",
+                alpha=1e-3,
+                max_iter=300,
+                early_stopping=True,
+                random_state=self.random_state,
+            )
             self.model_.fit(self.scaler.fit_transform(X), y)
             self.is_fitted_ = True
             return self
@@ -145,7 +161,7 @@ class Spectral1DCNN(BaseEstimator, ClassifierMixin):
         pos_weight = float((y == 0).sum()) / max(float((y == 1).sum()), 1.0)
         class_weights = torch.tensor([1.0, pos_weight], dtype=torch.float32)
 
-        net = SpectralTorchNet(X_sc.shape[1])
+        net = _get_torch_net_cls()(X_sc.shape[1])
         criterion = nn.CrossEntropyLoss(weight=class_weights)
         optimizer = optim.Adam(net.parameters(), lr=self.lr, weight_decay=1e-4)
 
@@ -170,10 +186,10 @@ class Spectral1DCNN(BaseEstimator, ClassifierMixin):
         if not self.is_fitted_:
             raise RuntimeError("Model not fitted")
 
-        import torch
-        if not isinstance(self.model_, torch.nn.Module):
+        if hasattr(self.model_, "predict_proba"):
             return self.model_.predict_proba(self.scaler.transform(X))
 
+        import torch
         self.model_.eval()
         X_sc = self.scaler.transform(X)
         t_X = torch.tensor(X_sc, dtype=torch.float32).unsqueeze(1)

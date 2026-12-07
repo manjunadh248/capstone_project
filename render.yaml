@@ -2,9 +2,15 @@ services:
   - type: web
     name: manganese-exploration-platform
     runtime: docker
-    plan: standard
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
       - key: PORT
         value: "10000"
+      - key: MN_LOW_MEM
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
